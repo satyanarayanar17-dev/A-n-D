@@ -1,0 +1,129 @@
+/*
+ * A&D design tokens.
+ *
+ * Attribute-scoped by side: any page, section or dialog opts in with data-side="both|angels|demons".
+ *  - both   : the core A&D palette (black, charcoal, ivory, gold, burgundy, deep red) for pages that
+ *             belong to neither side.
+ *  - angels : ivory, warm white, champagne, soft gold, beige.
+ *  - demons : black, burgundy, crimson, deep wine, dark charcoal.
+ * Gold is decorative; text accents use a darker/lighter variant chosen to pass WCAG AA
+ * (checked by tests/contrast.test.ts, which reads this file).
+ */
+:root {
+  --ad-font-serif: Cormorant, 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ad-font-sans: DM, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --ad-gutter: clamp(20px, 4.2vw, 76px);
+  --ad-max: 1600px;
+  --ad-header-h: 76px;
+  --ad-radius: 2px;
+  --ad-radius-lg: 12px;
+
+  --ad-ease: cubic-bezier(.22, 1, .36, 1);
+  --ad-dur-fast: 180ms;
+  --ad-dur: 320ms;
+  --ad-dur-slow: 640ms;
+
+  --ad-fs-label: 11px;
+  --ad-fs-small: 12.5px;
+  --ad-fs-body: 15px;
+  --ad-fs-lead: clamp(16px, 1.4vw, 19px);
+  --ad-fs-h3: clamp(24px, 2.2vw, 32px);
+  --ad-fs-h2: clamp(34px, 4vw, 60px);
+  --ad-fs-h1: clamp(46px, 6.2vw, 96px);
+  --ad-fs-display: clamp(38px, 7vw, 116px);
+  --ad-track-label: .18em;
+  --ad-track-brand: .14em;
+}
+
+/* Core A&D: dark, neutral. */
+[data-side='both'] {
+  --ad-bg: #0c0a0a;
+  --ad-surface: #151111;
+  --ad-surface-2: #1e1818;
+  --ad-ink: #efe7d6;
+  --ad-muted: #b3a79a;
+  --ad-accent: #d8b46a;
+  --ad-deco: #b88a44;
+  --ad-burgundy: #6b1424;
+  --ad-crimson: #b4384a;
+  --ad-line: rgb(239 231 214 / .16);
+  --ad-button-bg: #efe7d6;
+  --ad-button-ink: #0c0a0a;
+  --ad-mark-angel: #efe7d6;
+  --ad-mark-dagger: #efe7d6;
+  --ad-mark-demon: #efe7d6;
+  --ad-glow-a: rgb(216 180 106 / .10);
+  --ad-glow-b: rgb(107 20 36 / .22);
+}
+
+/* Angels: warmth, balance, clarity. Warm light, ivory, champagne, muted gold, soft shadow. */
+[data-side='angels'] {
+  --ad-bg: #f1ebdf;
+  --ad-surface: #e6dece;
+  --ad-surface-2: #dcd2bf;
+  --ad-ink: #2a241d;
+  --ad-muted: #6a5e4f;
+  --ad-accent: #745530;
+  --ad-deco: #c9a15a;
+  --ad-burgundy: #6b1424;
+  --ad-crimson: #9d2c3d;
+  --ad-line: rgb(42 36 29 / .18);
+  --ad-button-bg: #2a241d;
+  --ad-button-ink: #f1ebdf;
+  --ad-mark-angel: #a67c2e;
+  --ad-mark-dagger: #2a241d;
+  --ad-mark-demon: rgb(42 36 29 / .28);
+  --ad-glow-a: rgb(214 178 108 / .30);
+  --ad-glow-b: rgb(255 244 222 / .55);
+}
+
+/* Demons: intensity, rebellion, release. Black, burgundy, crimson, deep wine, dark charcoal. */
+[data-side='demons'] {
+  --ad-bg: #0f0a0c;
+  --ad-surface: #1d0f15;
+  --ad-surface-2: #2a121b;
+  --ad-ink: #efe3dc;
+  --ad-muted: #c2adaa;
+  --ad-accent: #d9707c;
+  --ad-deco: #8e1b2c;
+  --ad-burgundy: #5d1020;
+  --ad-crimson: #c43d52;
+  --ad-line: rgb(239 227 220 / .16);
+  --ad-button-bg: #efe3dc;
+  --ad-button-ink: #0f0a0c;
+  --ad-mark-angel: rgb(239 227 220 / .28);
+  --ad-mark-dagger: #efe3dc;
+  --ad-mark-demon: #c43d52;
+  --ad-glow-a: rgb(142 27 44 / .34);
+  --ad-glow-b: rgb(93 16 32 / .45);
+}
+
+/* The surface itself and the aliases that let legacy account, bag and checkout markup re-tint unchanged. */
+.ad-surface {
+  position: relative;
+  min-height: 100svh;
+  background: var(--ad-bg);
+  color: var(--ad-ink);
+  font: var(--ad-fs-body) / 1.7 var(--ad-font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--ad-dur-slow) var(--ad-ease), color var(--ad-dur-slow) var(--ad-ease);
+}
+
+[data-side] {
+  --paper: var(--ad-bg);
+  --stage: var(--ad-surface);
+  --ink: var(--ad-ink);
+  --muted: var(--ad-muted);
+  --accent: var(--ad-accent);
+  --line: var(--ad-line);
+  --button: var(--ad-button-bg);
+  --button-ink: var(--ad-button-ink);
+  --gutter: var(--ad-gutter);
+}
+
+.ad-surface ::selection { background: var(--ad-accent); color: var(--ad-bg); }
+.ad-surface :focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 3px; }
+.ad-surface a { color: inherit; }
+.ad-surface h1, .ad-surface h2, .ad-surface h3 { font-family: var(--ad-font-serif); font-weight: 400; margin: 0; }
+.ad-surface p { margin: 0; }

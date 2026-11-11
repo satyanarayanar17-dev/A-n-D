@@ -1,8 +1,7 @@
-import { RealmSurface } from '@/components/realm-surface';
+import { PageShell } from '@/components/site/page-shell';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { catalog } from '@angels-demons/catalog';
-import { Header, Footer } from '@/components/shell';
 import { ActionForm } from '@/components/action-form';
 import { AddressFields } from '@/components/address-fields';
 import { PaymentSimulator } from '@/components/payment-simulator';
@@ -24,7 +23,7 @@ export default async function CheckoutPage() {
   const hasDelivery = !!order?.shippingLines.length;
   const currentStep = !hasAddress ? 1 : !hasDelivery ? 2 : 3;
 
-  return <RealmSurface><Header /><main id="main-content" className="customer-page checkout-page">
+  return <PageShell chrome="minimal" landmark={false}><main id="main-content" className="customer-page checkout-page">
     <div className="section-heading">
       <div><p className="eyebrow">Checkout</p><h1>Make it <em>yours.</em></h1></div>
       <Link href="/cart" className="text-link">Back to your bag ↗</Link>
@@ -101,9 +100,9 @@ export default async function CheckoutPage() {
             <div><dt>Delivery</dt><dd>{hasDelivery ? money(order.shippingWithTax, order.currencyCode) : 'Choose a method'}</dd></div>
             <div className="checkout-total"><dt>Total</dt><dd>{money(order.totalWithTax, order.currencyCode)}</dd></div>
           </dl>
-          <p className="purchase-note">Prices, taxes, inventory and delivery are local test fixtures. All totals are calculated by the commerce server. This is not a live sale.</p>
+          <p className="purchase-note">Prices, taxes, inventory and delivery are local test fixtures. All totals are calculated by the commerce server. No real order is placed.</p>
         </CheckoutSummary>
       </div>
     </>}
-  </main><Footer /></RealmSurface>;
+  </main></PageShell>;
 }

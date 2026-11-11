@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "drops": [
+    {
+      "slug": "freedom",
+      "number": 1,
+      "name": "Freedom",
+      "status": "live",
+      "angelLine": "Freedom to become",
+      "demonLine": "Freedom to break",
+      "idea": "Freedom is not one feeling. Sometimes it is opening up and letting people see who you are becoming. Sometimes it is putting down an expectation you have carried for too long. One word, two directions.",
+      "pairs": ["unbound", "bloom", "fall-bloom"]
+    },
+    {
+      "slug": "identity",
+      "number": 2,
+      "name": "Identity",
+      "status": "live",
+      "angelLine": "Who I am",
+      "demonLine": "Who I refuse to be",
+      "idea": "Identity is made of what you say yes to and what you will not become. One piece states who you are. Its counterpart marks the edge of it.",
+      "pairs": ["symmetry", "origin"]
+    },
+    {
+      "slug": "desire",
+      "number": 3,
+      "name": "Desire",
+      "status": "live",
+      "angelLine": "What I want",
+      "demonLine": "What I should not want",
+      "idea": "Wanting something is simple. Wanting something you were told to resist is where it gets interesting. One piece wears the want openly. The other leans into the one you keep quiet.",
+      "pairs": ["appetite"]
+    },
+    {
+      "slug": "control",
+      "number": 4,
+      "name": "Control",
+      "status": "live",
+      "angelLine": "The side I hold together",
+      "demonLine": "The side I let loose",
+      "idea": "Most days you hold yourself together. Some days you let go. Neither is the real you. Both are.",
+      "pairs": ["inner"]
+    }
+  ],
+  "pairs": {
+    "unbound": {
+      "name": "Unbound",
+      "angel": "angels-awakening",
+      "demon": "demons-rapture",
+      "idea": "Two ways to be free: opening up, and breaking open.",
+      "angelStory": "The Awakening is freedom as becoming. A lotus unfolding at its own pace: the quiet decision to let people see you as you change.",
+      "demonStory": "Fracture is freedom as release. A sphere split along a bright line: the relief of letting go of what you were holding in."
+    },
+    "bloom": {
+      "name": "Bloom",
+      "angel": "angels-dawn-bloom",
+      "demon": "demons-bloom",
+      "idea": "The same flower, in two kinds of light.",
+      "angelStory": "Dawn Bloom opens in full light. Soft edges, fine gold, nothing hidden.",
+      "demonStory": "Night Bloom opens after dark. Oversized, sculptural, a little dangerous: beauty that does not ask permission."
+    },
+    "fall-bloom": {
+      "name": "Fall & Bloom",
+      "angel": "angels-bloom",
+      "demon": null,
+      "idea": "After the fall, something grows.",
+      "angelStory": "Fall & Bloom is a softer kind of bloom. A feather and small flowers that arrive after a hard season.",
+      "demonStory": null
+    },
+    "symmetry": {
+      "name": "Symmetry",
+      "angel": "angels-halo",
+      "demon": "demons-wicked",
+      "idea": "Who you are, drawn twice: as a ring of light and as a pair of wings.",
+      "angelStory": "Gilded Symmetry is identity as balance. A golden ring with fine rays, calm and exact: the self you show when you are sure.",
+      "demonStory": "Dark Symmetry is identity as edge. A moth with its wings spread, made of the dark and drawn to the light: what you refuse to flatten."
+    },
+    "origin": {
+      "name": "Origin",
+      "angel": "angels-divine",
+      "demon": "demons-tempt",
+      "idea": "Where you come from, and what pulls at you.",
+      "angelStory": "Pearl Origin is identity as where you began. A shell, a pearl, an ivory calm that needs no explanation.",
+      "demonStory": "Quiet Allure is identity as what you will not hide. A deep red rose, slow and certain: the pull you stopped apologising for."
+    },
+    "appetite": {
+      "name": "Appetite",
+      "angel": "angels-heaven",
+      "demon": "demons-sin",
+      "idea": "What you want, and what you are told not to.",
+      "angelStory": "Cloud Nine is desire as lightness. A wide sky of clouds on washed navy: the want that feels easy to say out loud.",
+      "demonStory": "Sweet Hunger is desire as appetite. A bitten apple, one bright drop: the want you keep to yourself, and enjoy anyway."
+    },
+    "inner": {
+      "name": "Inner",
+      "angel": "angels-light",
+      "demon": "demons-fire",
+      "idea": "The part of you that holds, and the part that burns.",
+      "angelStory": "Inner Radiance is control as calm. A sculpted star of light on terracotta: what you hold together on an ordinary day.",
+      "demonStory": "Inner Fire is control let loose. A red heart held in an engraved frame: what comes out when you stop holding it in."
+    }
+  },
+  "pieces": {
+    "angels-awakening": {
+      "displayName": "The Awakening",
+      "legacyTitle": "The Awakening",
+      "artworkNote": "Sage green with a cream lotus.",
+      "shortLine": "A lotus opening on sage green. Freedom to become."
+    },
+    "angels-halo": {
+      "displayName": "Gilded Symmetry",
+      "legacyTitle": "Halo Theory",
+      "artworkNote": "Dusty blue with a golden ring and fine radiating lines.",
+      "shortLine": "A golden ring on dusty blue. Who I am, drawn with balance."
+    },
+    "angels-light": {
+      "displayName": "Inner Radiance",
+      "legacyTitle": "Inner Radiance",
+      "artworkNote": "Terracotta with a sculpted star of light.",
+      "shortLine": "A star of light on terracotta. The side I hold together."
+    },
+    "angels-heaven": {
+      "displayName": "Cloud Nine",
+      "legacyTitle": "Heaven Worn",
+      "artworkNote": "Washed navy with an intricate cream cloud composition.",
+      "shortLine": "A wide sky of cream clouds on washed navy. What I want."
+    },
+    "angels-divine": {
+      "displayName": "Pearl Origin",
+      "legacyTitle": "Divine Origin",
+      "artworkNote": "Ivory with an engraved shell and pearl.",
+      "shortLine": "A shell and pearl on ivory. Who I am, from the start."
+    },
+    "angels-bloom": {
+      "displayName": "Fall & Bloom",
+      "legacyTitle": "Fall & Bloom",
+      "artworkNote": "Warm peach with an ivory floral and feather composition.",
+      "shortLine": "Flowers and a feather on warm peach. After the fall, something grows."
+    },
+    "angels-dawn-bloom": {
+      "displayName": "Dawn Bloom",
+      "legacyTitle": "Dawn Bloom",
+      "artworkNote": "Ivory with a flowing floral composition and fine gold accents.",
+      "shortLine": "A flowing bloom on ivory with fine gold. Open in full light."
+    },
+    "demons-fire": {
+      "displayName": "Inner Fire",
+      "legacyTitle": "Inner Fire",
+      "artworkNote": "Washed black with a red heart held in an engraved frame.",
+      "shortLine": "A red heart in an engraved frame on washed black. The side I let loose."
+    },
+    "demons-wicked": {
+      "displayName": "Dark Symmetry",
+      "legacyTitle": "Wicked Symmetry",
+      "artworkNote": "Burgundy with a dark winged moth.",
+      "shortLine": "A winged moth on burgundy. Who I refuse to be."
+    },
+    "demons-sin": {
+      "displayName": "Sweet Hunger",
+      "legacyTitle": "Sweet Sin",
+      "artworkNote": "Bone with an engraved dark apple.",
+      "shortLine": "An engraved apple on bone. What I should not want."
+    },
+    "demons-tempt": {
+      "displayName": "Quiet Allure",
+      "legacyTitle": "Quiet Temptation",
+      "artworkNote": "Espresso with a deep red rose.",
+      "shortLine": "A deep red rose on espresso. The pull I stopped apologising for."
+    },
+    "demons-rapture": {
+      "displayName": "Fracture",
+      "legacyTitle": "Rapture",
+      "artworkNote": "Washed charcoal with a fractured blue and ivory orb.",
+      "shortLine": "A fractured orb on washed charcoal. Freedom to break."
+    },
+    "demons-bloom": {
+      "displayName": "Night Bloom",
+      "legacyTitle": "Night Bloom",
+      "artworkNote": "Washed black with an oversized sculptural orchid.",
+      "shortLine": "An oversized orchid on washed black. Open after dark."
+    }
+  }
+}

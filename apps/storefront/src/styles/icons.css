@@ -1,0 +1,10 @@
+/* Interface icons (Solar by 480 Design, CC BY 4.0: credited at /credits). Masked so they take the text colour. */
+.ui-icon { display: inline-block; width: 22px; height: 22px; flex: none; background: currentColor; mask: var(--icon) center / contain no-repeat; -webkit-mask: var(--icon) center / contain no-repeat; vertical-align: middle; }
+.ui-icon-search { --icon: url('/media/icons/search.svg'); }
+.ui-icon-user { --icon: url('/media/icons/user.svg'); }
+.ui-icon-bag { --icon: url('/media/icons/bag.svg'); }
+.ui-icon-menu { --icon: url('/media/icons/menu.svg'); }
+.ui-icon-close { --icon: url('/media/icons/close.svg'); }
+.ui-icon-eye { --icon: url('/media/icons/eye.svg'); }
+.ui-icon-eyeClosed { --icon: url('/media/icons/eyeClosed.svg'); }
+.ui-icon-arrow { --icon: url('/media/icons/arrow.svg'); }

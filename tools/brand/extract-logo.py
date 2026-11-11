@@ -425,7 +425,7 @@ def main() -> None:
 
     manifest: dict = {
         "version": 1,
-        "source": str(args.source.relative_to(ROOT)) if args.source.is_relative_to(ROOT) else args.source.name,
+        "source": args.source.relative_to(ROOT).as_posix() if args.source.is_relative_to(ROOT) else args.source.name,
         "sourceSha256": sha256(args.source),
         "sourceSize": [board.width, board.height],
         "variants": {},

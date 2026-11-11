@@ -1,6 +1,8 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 import { catalog } from '@angels-demons/catalog';
+import { pairIndex } from '@angels-demons/catalog/pairs';
+import { describeLine, type LineDisplay } from './order-lines.ts';
 import { cache } from 'react';
 import { mapCommerceProduct, offlineProduct, validProductSlug, type Product, type ShopProduct, type LineProduct } from './product-data';
 export type { Product, ShopProduct, Variant } from './product-data';
@@ -9,7 +11,7 @@ const endpoint = process.env.COMMERCE_API_URL || 'http://127.0.0.1:3001/shop-api
 const secure = process.env.NODE_ENV === 'production';
 const sessionCookie = secure ? '__Host-ad-cart' : 'ad-cart';
 
-export type Order = { id: string; code: string; state: string; totalQuantity: number; currencyCode: string; subTotalWithTax: number; lines: { id: string; quantity: number; unitPriceWithTax: number; linePriceWithTax: number; featuredAsset: { preview: string } | null; productVariant: { id: string; name: string; product: LineProduct } }[] };
+export type Order = { id: string; code: string; state: string; totalQuantity: number; currencyCode: string; subTotalWithTax: number; lines: { id: string; quantity: number; unitPriceWithTax: number; linePriceWithTax: number; featuredAsset: { preview: string } | null; productVariant: { id: string; name: string; product: LineProduct }; display?: LineDisplay }[] };
 type ErrorResult = { errorCode: string; message: string; __typename: string };
 type GraphQLPayload<T> = { data?: T; errors?: { message: string }[] };
 
@@ -51,10 +53,10 @@ export async function getProducts(): Promise<{ products: Product[]; online: bool
       if (data.products.items.length < 100 || published.length >= total) break;
     }
     const seen = new Set<string>();
-    const products = published.map(item => mapCommerceProduct(item, catalog)).filter((item): item is Product => !!item).filter(item => !seen.has(item.id) && !!seen.add(item.id));
+    const products = published.map(item => mapCommerceProduct(item, catalog, pairIndex)).filter((item): item is Product => !!item).filter(item => !seen.has(item.id) && !!seen.add(item.id));
     return { products, online: true, limited: total > published.length };
   } catch {
-    return { products: catalog.map(offlineProduct), online: false, limited: false };
+    return { products: catalog.map(item => offlineProduct(item, pairIndex)), online: false, limited: false };
   }
 }
 
@@ -63,18 +65,24 @@ export const getProduct = cache(async (slug: string): Promise<{ product: Product
   const original = catalog.find(item => item.id === slug);
   try {
     const data = await request<{ product: ShopProduct | null }>(`query StorefrontProduct($slug: String!) { product(slug: $slug) { ${productFields} } }`, { slug });
-    return { product: data.product ? mapCommerceProduct(data.product, catalog) : null, online: true };
+    return { product: data.product ? mapCommerceProduct(data.product, catalog, pairIndex) : null, online: true };
   } catch {
-    return { product: original ? offlineProduct(original) : null, online: false };
+    return { product: original ? offlineProduct(original, pairIndex) : null, online: false };
   }
 });
+
+/** Adds display names, sides and drops to order lines so client components never need the overlay. */
+function decorate<T extends Order | ErrorResult | null>(value: T): T {
+  if (!value || !('lines' in value)) return value;
+  return { ...value, lines: value.lines.map(line => ({ ...line, display: describeLine(pairIndex, line) })) } as T;
+}
 
 export async function getOrder(): Promise<{ order: Order | null; online: boolean }> {
   // An absent cookie means no customer cart exists: do not create anonymous sessions on every page view.
   if (!(await cookies()).has(sessionCookie)) return { order: null, online: true };
   try {
     const data = await request<{ activeOrder: Order | null }>(`query CurrentBag { activeOrder { ${orderFields} } }`, {}, { session: true });
-    return { order: data.activeOrder, online: true };
+    return { order: decorate(data.activeOrder), online: true };
   } catch { return { order: null, online: false }; }
 }
 
@@ -83,5 +91,5 @@ export async function changeOrder(action: 'add' | 'adjust' | 'remove', id: strin
   const variables = action === 'remove' ? { id } : { id, quantity };
   const declarations = action === 'remove' ? '$id: ID!' : '$id: ID!, $quantity: Int!';
   const data = await request<{ result: Order | ErrorResult }>(`mutation ChangeBag(${declarations}) { result: ${mutation} { __typename ... on Order { ${orderFields} } ... on ErrorResult { errorCode message } } }`, variables, { session: true, writeSession: true });
-  return data.result;
+  return decorate(data.result);
 }

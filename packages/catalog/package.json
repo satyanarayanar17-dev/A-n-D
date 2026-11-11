@@ -3,5 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./index.ts", "./catalog.json": "./catalog.json" }
+  "exports": {
+    ".": "./index.ts",
+    "./catalog.json": "./catalog.json",
+    "./pairs": "./pairs.ts",
+    "./pair-index": "./pair-index.ts",
+    "./pairs.json": "./pairs.json"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
 }
