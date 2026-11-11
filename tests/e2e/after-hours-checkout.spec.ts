@@ -95,7 +95,7 @@ test('checkout realm changes preserve drafts, totals and a pending address submi
       const fallback = thumbnail.locator('.media-placeholder');
       if (await fallback.count()) expect((await fallback.boundingBox())!.height).toBeLessThanOrEqual((await thumbnail.boundingBox())!.height);
       await page.evaluate(() => window.scrollTo(0, 0));
-      if (width === 390 || width === 1440) await page.screenshot({ path: `design-review/after-hours-checkout-${width}.png`, fullPage: true });
+      if (width === 390 || width === 1440) await page.screenshot({ path: `eed/design-review/after-hours-checkout-${width}.png`, fullPage: true });
     }
 
     await page.evaluate(() => window.scrollTo(0, 0));

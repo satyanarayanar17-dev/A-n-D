@@ -2,7 +2,7 @@
 
 > Historical first-milestone record. The [current end-to-end implementation and runbook](./e2e.md) supersedes the scope and remaining-work statements below.
 
-Development has been approved. This milestone establishes the local application structure and a repeatable development workflow for the owned commerce route. It does not complete the production gates in the [architecture report](../../architecture-report/index.html).
+Development has been approved. This milestone establishes the local application structure and a repeatable development workflow for the owned commerce route. It does not complete the production gates in the architecture report (`eed/architecture-report/index.html`, local-only archive).
 
 ## Scope and boundaries
 

@@ -11,8 +11,8 @@ The living wardrobe with a working local end-to-end commerce platform. The origi
 | [packages/catalog](./packages/catalog/) | Shared approved artwork metadata; not an authority for prices or stock |
 | [tools](./tools/) | Development setup, source verification and tests |
 | [docs/development](./docs/development/) | Implementation status, local runbook and remaining release gates |
-| [architecture-report](./architecture-report/index.html) | Researched architecture proposal and implementation milestones |
-| [design-review](./design-review/index.html) | Approved living-wardrobe visual study and video references |
+| [assets/3d](./assets/3d/) | Editable Blender masters, textures and render QA for the garment models |
+| `eed/` | **Local-only archive, ignored by git.** Design reviews, concept images, reference videos, the architecture report and historical validation records, kept out of the codebase. See `eed/README.md` |
 | [dist](./dist/) | Preserved original source and assets — **never clean this directory as build output** |
 
 ## Local development
@@ -58,4 +58,4 @@ Development was approved on 31 October 2026. The local journey now includes cust
 
 The durable PostgreSQL-backed job queue is used for the initial local slice; Redis/BullMQ deployment remains an infrastructure milestone. The current native admin login is local bootstrap access, not the proposed production MFA integration. Production startup must remain blocked until those release gates are implemented.
 
-For existing databases run `npm run db:migrate` before starting the updated app; do not rerun empty-database initialization. See the [current E2E runbook](./docs/development/e2e.md), [architecture report](./architecture-report/index.html) and [interactive wardrobe runbook](./docs/development/interactive-wardrobe.md). Live provider integration, workforce MFA, production hosting/backup/security controls and approval against physical garment samples remain release gates. Vendure licensing and distribution/commercial terms also need resolution before production handoff.
+For existing databases run `npm run db:migrate` before starting the updated app; do not rerun empty-database initialization. See the [current E2E runbook](./docs/development/e2e.md), architecture report (`eed/architecture-report/index.html`, local-only archive) and [interactive wardrobe runbook](./docs/development/interactive-wardrobe.md). Live provider integration, workforce MFA, production hosting/backup/security controls and approval against physical garment samples remain release gates. Vendure licensing and distribution/commercial terms also need resolution before production handoff.

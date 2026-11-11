@@ -41,7 +41,7 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: width < 760 ? 844 : 1000 });
     await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: `design-review/eclipse-implementation/signed-in-account-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
+    await page.screenshot({ path: `eed/design-review/eclipse-implementation/signed-in-account-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
   }
   await page.setViewportSize({ width: 390, height: 844 }); await checkLayout(page);
   await page.screenshot({ path: 'test-results/account-mobile.png' });
@@ -98,7 +98,7 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
     await page.setViewportSize({ width, height: 1000 }); await checkLayout(page);
     if (width === 390 || width === 1440) {
       await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); scrollTo(0, 0); });
-      await page.screenshot({ path: `design-review/eclipse-implementation/order-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
+      await page.screenshot({ path: `eed/design-review/eclipse-implementation/order-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
     }
   }
   await page.screenshot({ path: 'test-results/order-desktop.png' });

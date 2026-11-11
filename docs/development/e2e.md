@@ -25,7 +25,7 @@ This is the current implementation status, superseding the [first milestone](./p
 - Operations during development: <http://127.0.0.1:3002/dashboard/operations>
 - Built operations dashboard, served by the API after a build: <http://127.0.0.1:3001/dashboard/operations>
 
-The generated local administrator identifier/password are in [apps/commerce/.env](../../apps/commerce/.env). Keep that file private. Existing original design references remain at [design-review](../../design-review/index.html).
+The generated local administrator identifier/password are in [apps/commerce/.env](../../apps/commerce/.env). Keep that file private. Existing original design references remain at design-review (`eed/design-review/index.html`, local-only archive).
 
 ## Start or upgrade locally
 
@@ -88,4 +88,4 @@ Verified on 31 October 2026: 61 unit/guard/model tests passed; all 9 Playwright 
 
 To accept real orders, still confirm the merchant entity/country, live gateway and credentials, prices/stock/tax, shipping/returns policy, transactional email provider, hosting region and budget. Replace simulator-only payments with the approved gateway adapter plus signed durable webhook ingestion/reconciliation and the corresponding stock-hold policy. Add workforce MFA, shared rate limits, production HTTPS/CSP/session policy, backups/restore exercises, monitoring/on-call and independent security review. Media storage/CDN procurement and approval of the garment visualizations against physical samples remain separate from this local commerce implementation.
 
-See the [security baseline](./security-baseline.md) for remaining dependency findings and the [architecture report](../../architecture-report/index.html) for deployment and recovery targets. Local completion is not a production launch or a claim that external integrations have been exercised.
+See the [security baseline](./security-baseline.md) for remaining dependency findings and the architecture report (`eed/architecture-report/index.html`, local-only archive) for deployment and recovery targets. Local completion is not a production launch or a claim that external integrations have been exercised.

@@ -1,6 +1,6 @@
 # Instinct storefront, interactive wardrobe and Blender assets
 
-Updated 1 November 2026 for the Instinct rebuild. The current validation record is [Instinct storefront validation](instinct-validation-2026-11-01.md). Earlier After Hours and Eclipse records describe historical releases.
+Updated 1 November 2026 for the Instinct rebuild. The current validation record is Instinct storefront validation (`eed/docs/validation/instinct-validation-2026-11-01.md`, local-only archive). Earlier After Hours and Eclipse records describe historical releases.
 
 The customer storefront now opens with the approved male-and-female campaign direction, one realm at a time. Angels uses warm ivory, stone and bronze; Demons uses near-black, wine and muted crimson. Cormorant Garamond 500 and a restrained italic accent form the display hierarchy; DM Sans carries controls, prices and forms. Vendure remains authoritative for published products, variants, prices, stock, accounts and orders. The staff dashboard is unchanged.
 
@@ -65,7 +65,7 @@ Checkout has a compact, expandable mobile order summary; its authoritative conte
 
 The header has Shop and Our story links, Account/Bag utilities, one independently centred sculpture and a mobile menu. Search is absent from home; collection and product pages open a borderless search panel directly below the navigation, with focus restoration and Escape dismissal. The former inline collection search field has been removed. The footer has Shop, Your account and Customer care groups, real help destinations and icon attribution. `/help` describes the actual preview's sizing, delivery, returns, payment simulator and local email behaviour; it does not invent production policies. Solar interface icons by 480 Design are used under CC BY 4.0, with attribution at `/help#credits` and `/media/icons/ATTRIBUTION.txt`.
 
-The final creative direction is [Instinct](../design/instinct-direction-2026-11-01.md). Rendered evidence and the page matrix are under `design-review/instinct-rebuild/final/`. The older design boards remain archival and link to the live preview.
+The final creative direction is Instinct (`eed/docs/design/instinct-direction-2026-11-01.md`, local-only archive). Rendered evidence and the page matrix are under `eed/design-review/instinct-rebuild/final/`. The older design boards remain archival and link to the live preview.
 
 ## Run the local preview
 
@@ -86,7 +86,7 @@ node ../../node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 300
 Pop-Location
 ```
 
-See the [current validation record](instinct-validation-2026-11-01.md) for checks performed on this implementation. Run `node tools/check-instinct-preview.mjs` for the normal-motion production visual pass.
+See the current validation record (`eed/docs/validation/instinct-validation-2026-11-01.md`, local-only archive) for checks performed on this implementation. Run `node tools/check-instinct-preview.mjs` for the normal-motion production visual pass.
 
 ## Campaign imagery and provenance
 
@@ -94,10 +94,10 @@ The campaign photographs were generated with the built-in image-generation tool 
 
 | Asset | Location |
 | --- | --- |
-| Generated PNG masters | `assets/campaign/angels.png`, `assets/campaign/demons.png` |
-| Exact prompts and reference paths | `assets/campaign/prompts.json` |
+| Generated PNG masters | `eed/campaign/angels.png`, `eed/campaign/demons.png` |
+| Exact prompts and reference paths | `eed/campaign/prompts.json` |
 | Optimized web photographs | `apps/storefront/public/media/campaign/angels.webp`, `demons.webp` |
-| Earlier concept boards and prompts | `design-review/creative-directions-2026-11-01/` |
+| Earlier concept boards and prompts | `eed/design-review/creative-directions-2026-11-01/` |
 
 The campaign component and account layouts display only the active realm's photograph. Generated campaign prints and people are not replacements for the original garment artwork, specifications or customer endorsements.
 
@@ -168,7 +168,7 @@ Run `node tools/review-garments-browser.mjs` against the preview to assert that 
 
 ## Reference provenance and earlier revision
 
-The exact `WhatsApp Video 2026-10-31 at 11.40.50 AM (1).mp4` was reviewed across all 690 frames: 23 seconds at 30fps. Frame evidence and observed timing remain in [the reference audit](../../design-review/reference-motion-audit.md). Its outer social-video captions are not website content.
+The exact `eed/reference-videos/WhatsApp Video 2026-10-31 at 11.40.50 AM (1).mp4` was reviewed across all 690 frames: 23 seconds at 30fps. Frame evidence and observed timing remain in the reference audit (`eed/design-review/reference-motion-audit.md`, local-only archive). Its outer social-video captions are not website content.
 
 The earlier reference-led revision used a compact centred headline and removed home decoration. The user subsequently chose the After Hours campaign and requested ongoing minimal theme-specific graphics, the single sculptural switch and four product modes. Those latest choices supersede the earlier quiet-home and three-view restrictions; the curved rail and continuity remain the motion foundation.
 

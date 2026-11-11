@@ -21,6 +21,12 @@ coverage/
 playwright-report/
 test-results/
 
+# Local-only archive of non-code material (design reviews, concepts, videos)
+/eed/
+
+# Tool scratch output
+.playwright-mcp/
+
 # Editors / OS
 .DS_Store
 Thumbs.db

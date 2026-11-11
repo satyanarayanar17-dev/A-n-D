@@ -5,7 +5,7 @@ import { chromium, expect } from '@playwright/test';
 import sharp from 'sharp';
 
 const origin = process.env.PREVIEW_URL || 'http://127.0.0.1:3002';
-const output = path.resolve('design-review/instinct-rebuild/final');
+const output = path.resolve('eed/design-review/instinct-rebuild/final');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'chrome' } : {}) });
 const results = [], errors = [], destinations = new Set(), captures = [];
