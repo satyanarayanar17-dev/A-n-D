@@ -32,3 +32,7 @@ test-results/
 Thumbs.db
 
 # IMPORTANT: root dist/ is original source. Never ignore or clean it.
+
+# Logo pipeline virtual environment
+tools/brand/.venv/
+tools/brand/__pycache__/

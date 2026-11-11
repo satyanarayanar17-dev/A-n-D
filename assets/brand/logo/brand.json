@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "source": "assets\\brand\\source\\logo-board-2026-11-11.jpeg",
+  "sourceSha256": "b1db87561dbae6d7c83b7e5e0abd784f6d32e7d69d285c7ba54558c77613a8a5",
+  "sourceSize": [
+    1280,
+    853
+  ],
+  "variants": {
+    "puff": {
+      "threshold": 80,
+      "closing": 1,
+      "size": [
+        594,
+        430
+      ],
+      "pieces": {
+        "angel-wing": [
+          6,
+          57,
+          276,
+          308
+        ],
+        "dagger": [
+          260,
+          6,
+          69,
+          418
+        ],
+        "demon-wing": [
+          310,
+          54,
+          278,
+          309
+        ]
+      }
+    },
+    "embroidery": {
+      "threshold": 60,
+      "closing": 3,
+      "size": [
+        592,
+        428
+      ],
+      "pieces": {
+        "angel-wing": [
+          6,
+          58,
+          273,
+          306
+        ],
+        "dagger": [
+          258,
+          6,
+          70,
+          416
+        ],
+        "demon-wing": [
+          309,
+          54,
+          277,
+          310
+        ]
+      }
+    }
+  },
+  "viewBox": "0 0 594 430",
+  "width": "594",
+  "height": "430",
+  "ids": [
+    "angel-wing",
+    "dagger",
+    "demon-wing"
+  ],
+  "iou": {
+    "full": {
+      "angel-wing": 0.9529,
+      "dagger": 0.9595,
+      "demon-wing": 0.9643
+    },
+    "lite": {
+      "angel-wing": 0.9632,
+      "dagger": 0.9635,
+      "demon-wing": 0.9696
+    }
+  },
+  "svgBytes": {
+    "mark.svg": 122697,
+    "mark-split.svg": 122765,
+    "mark-lite.svg": 23671,
+    "mark-lite-split.svg": 23739
+  }
+}

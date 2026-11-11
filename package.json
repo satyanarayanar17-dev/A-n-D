@@ -18,6 +18,7 @@
     "assets:texture": "node tools/blender/render-texture-studies.mjs",
     "verify:3d": "node tools/verify-garments.mjs",
     "verify:source": "node tools/verify-source.mjs",
+    "assets:brand": "node tools/brand/run.mjs",
     "db:start": "node tools/local-database.mjs start",
     "db:stop": "node tools/local-database.mjs stop",
     "schema:init": "npm run db:init:dev --workspace @angels-demons/commerce",
