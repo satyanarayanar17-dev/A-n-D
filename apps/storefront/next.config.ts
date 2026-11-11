@@ -5,6 +5,10 @@ const config: NextConfig = {
   distDir: process.env.AD_NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   transpilePackages: ['@angels-demons/catalog'],
+  // The old per-side collection pages are now Shop All (the query string, including ?realm=, carries over).
+  async redirects() {
+    return [{ source: '/collections', destination: '/shop', permanent: false }];
+  },
   async headers() {
     return [{ source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

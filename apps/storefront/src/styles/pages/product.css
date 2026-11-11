@@ -1,0 +1,53 @@
+/* Product page: gallery and purchase, the story, THE OTHER SIDE, quality and delivery. */
+.ad-pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: start; padding-block: clamp(20px, 3vw, 44px) clamp(40px, 6vw, 90px); }
+.ad-pdp-info { display: grid; gap: 14px; position: sticky; top: calc(var(--ad-header-h) + 24px); }
+.ad-pdp-title { font-size: clamp(44px, 5vw, 76px); line-height: 1; }
+.ad-pdp-line { font: italic 400 clamp(19px, 1.9vw, 26px) / 1.3 var(--ad-font-serif); color: var(--ad-accent); max-width: 32ch; }
+.ad-printed { font-size: var(--ad-fs-small); color: var(--ad-muted); }
+.ad-printed q { quotes: '“' '”'; color: var(--ad-ink); font-style: italic; }
+.ad-pdp .buy-box { margin-top: 10px; }
+
+.ad-delivery { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--ad-line); display: grid; gap: 12px; }
+.ad-delivery dl { display: grid; gap: 8px; margin: 0; }
+.ad-delivery dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; align-items: baseline; font-size: var(--ad-fs-small); }
+.ad-delivery dt { color: var(--ad-muted); }
+.ad-delivery dd { margin: 0; }
+.ad-delivery-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+
+.ad-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 96px); align-items: start; }
+.ad-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ad-line); }
+.ad-reading { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 3vw, 44px); }
+.ad-reading + .ad-reading { border-left: 1px solid var(--ad-line); }
+.ad-reading[data-current] { background: color-mix(in srgb, var(--ad-ink) 5%, transparent); }
+.ad-reading .ad-h3 { max-width: 20ch; }
+.ad-reading p.ad-muted { max-width: 46ch; }
+
+.ad-swap { color: var(--ad-accent); font-style: normal; padding: 0 .12em; }
+.ad-otherside-product .ad-h2 { max-width: 28ch; margin-bottom: clamp(24px, 3.4vw, 48px); }
+.ad-otherside-card { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; padding: clamp(18px, 2.4vw, 32px); border: 1px solid var(--ad-line); background: var(--ad-surface); }
+.ad-otherside-art { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 10%; background: var(--ad-surface-2); }
+.ad-otherside-art img { width: 100%; height: 100%; object-fit: contain; }
+.ad-otherside-emblem { width: 70%; height: auto; }
+.ad-otherside-price { font-variant-numeric: tabular-nums; }
+.ad-otherside-note { font-size: var(--ad-fs-small); color: var(--ad-accent); }
+.ad-otherside-card .ad-button { width: auto; justify-self: start; }
+
+.ad-quality { margin: 0; border-top: 1px solid var(--ad-line); }
+.ad-quality-item { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: clamp(16px, 4vw, 64px); align-items: baseline; padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--ad-line); }
+.ad-quality dt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font: 400 clamp(22px, 2vw, 28px) / 1.1 var(--ad-font-serif); }
+.ad-quality dd { margin: 0; max-width: 62ch; color: var(--ad-muted); }
+
+.ad-signoff { display: grid; gap: 10px; justify-items: start; }
+.ad-signoff .ad-h2 { margin-bottom: 4px; }
+
+@media (max-width: 960px) {
+  .ad-pdp, .ad-story { grid-template-columns: 1fr; }
+  .ad-pdp-info { position: static; }
+  .ad-readings { grid-template-columns: 1fr; }
+  .ad-reading + .ad-reading { border-left: 0; border-top: 1px solid var(--ad-line); }
+  .ad-otherside-card { grid-template-columns: 1fr; }
+  .ad-otherside-art { max-width: 340px; }
+  .ad-otherside-card .ad-button { width: 100%; justify-self: stretch; }
+}
+@media (max-width: 760px) { .ad-quality-item { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 560px) { .ad-delivery dl > div { grid-template-columns: 1fr; gap: 2px; } }

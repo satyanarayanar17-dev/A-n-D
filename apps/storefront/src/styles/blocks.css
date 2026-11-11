@@ -85,3 +85,9 @@
 
 /* bridge: while legacy pages still mount the old provider, new surfaces own their atmosphere */
 .storefront-root:has([data-side-surface]) > .realm-atmosphere { display: none; }
+
+/* breadcrumbs and prev/next navigation (shared by shop, drops and product pages) */
+.ad-crumbs { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; font-size: var(--ad-fs-small); }
+.ad-crumbs a, .ad-drop-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ad-muted); }
+.ad-crumbs a:hover, .ad-drop-nav a:hover { color: var(--ad-ink); }
+.ad-drop-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(28px, 4vw, 60px); padding-top: 18px; border-top: 1px solid var(--ad-line); font-size: var(--ad-fs-small); }

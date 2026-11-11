@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { cookies } from 'next/headers';
 import { getOrder } from '@/lib/commerce';
-import { RealmProvider } from '@/components/realm-provider';
 import { CartProvider } from '@/components/cart-provider';
 import './globals.css';
 import './shared-shell.css';
 import './customer-pages.css';
-import './realm-experience.css';
 import './eclipse.css';
 import './instinct.css';
 import '../styles/tokens.css';
@@ -30,7 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0c0a0a', colorScheme: 'dark light' };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [preferences, cart] = await Promise.all([cookies(), getOrder()]);
-  const realm = preferences.get('ad-realm')?.value === 'demons' ? 'demons' : 'angels';
-  return <html lang="en"><body id="top"><RealmProvider initialRealm={realm}><CartProvider initialCart={cart}><a className="skip-link" href="#main-content">Skip to content</a>{children}</CartProvider></RealmProvider></body></html>;
+  const cart = await getOrder();
+  // Every page frames itself with <PageShell> (which owns the side and its tokens); this wrapper only anchors the legacy account/bag styles.
+  return <html lang="en"><body id="top"><div className="storefront-root" data-side="both"><CartProvider initialCart={cart}><a className="skip-link" href="#main-content">Skip to content</a>{children}</CartProvider></div></body></html>;
 }

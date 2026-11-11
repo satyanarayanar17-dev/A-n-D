@@ -11,6 +11,4 @@
 export const ALLOWED_PHRASES: readonly string[] = [];
 
 /** Source files still carrying legacy wording, to be deleted by the phase that replaces them. */
-export const LEGACY_COPY_EXEMPT: readonly string[] = [
-  'components/particle-transition.tsx', // shader source; deleted in phase 3
-];
+export const LEGACY_COPY_EXEMPT: readonly string[] = [];

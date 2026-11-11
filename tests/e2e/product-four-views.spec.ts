@@ -1,27 +1,32 @@
 import { test, expect } from '@playwright/test';
 
 test('3D garments follow the mouse without a press and preserve their angle on re-entry', async ({ page }) => {
-  for (const route of ['/products/demons-wicked', '/?realm=angels&piece=angels-heaven&view=3d']) {
-    await page.goto(route);
-    const standalone = route.startsWith('/products/');
-    const stage = page.locator(standalone ? '.product-view-stage' : '.wardrobe-stage');
-    await expect(page.locator(standalone ? '.four-view-gallery' : '.wardrobe-stage')).toHaveAttribute('data-ready', 'true');
-    const bounds = (await stage.boundingBox())!;
-    const modelWidth = bounds.width * (standalone ? 1 : .5);
-    await page.mouse.move(0, 0);
-    await page.mouse.move(bounds.x + modelWidth * .1, bounds.y + bounds.height * .5);
-    await page.mouse.move(bounds.x + modelWidth * .8, bounds.y + bounds.height * .5, { steps: 10 });
-    await expect.poll(async () => Number(await stage.getAttribute('data-rotation'))).toBeGreaterThan(200);
-    const rotation = await stage.getAttribute('data-rotation');
-    await page.mouse.move(bounds.x + modelWidth * .8, bounds.y - 10);
-    await page.mouse.move(bounds.x + modelWidth * .2, bounds.y + bounds.height * .5);
-    await expect(stage).toHaveAttribute('data-rotation', rotation!);
-    const modes = page.locator(standalone ? '.four-view-gallery .product-view-tabs' : '.wardrobe-focus .product-view-tabs');
-    await modes.getByRole('button', { name: 'Front', exact: true }).click();
-    await page.mouse.move(bounds.x + bounds.width * .3, bounds.y + bounds.height * .5);
-    await page.mouse.move(bounds.x + bounds.width * .7, bounds.y + bounds.height * .5, { steps: 5 });
-    await expect(stage).toHaveAttribute('data-rotation', '0');
-  }
+  await page.goto('/products/demons-wicked');
+  const stage = page.locator('.product-view-stage');
+  await expect(page.locator('.four-view-gallery')).toHaveAttribute('data-ready', 'true');
+  const bounds = (await stage.boundingBox())!;
+  await page.mouse.move(0, 0);
+  await page.mouse.move(bounds.x + bounds.width * .1, bounds.y + bounds.height * .5);
+  await page.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .5, { steps: 10 });
+  await expect.poll(async () => Number(await stage.getAttribute('data-rotation'))).toBeGreaterThan(200);
+  const rotation = await stage.getAttribute('data-rotation');
+  await page.mouse.move(bounds.x + bounds.width * .8, bounds.y - 10);
+  await page.mouse.move(bounds.x + bounds.width * .2, bounds.y + bounds.height * .5);
+  await expect(stage).toHaveAttribute('data-rotation', rotation!);
+  await page.locator('.four-view-gallery .product-view-tabs').getByRole('button', { name: 'Front', exact: true }).click();
+  await page.mouse.move(bounds.x + bounds.width * .3, bounds.y + bounds.height * .5);
+  await page.mouse.move(bounds.x + bounds.width * .7, bounds.y + bounds.height * .5, { steps: 5 });
+  await expect(stage).toHaveAttribute('data-rotation', '0');
+});
+
+test('the world rail presents garments without spinning them: rotation belongs to the product page', async ({ page }) => {
+  await page.goto('/angels');
+  const stage = page.locator('.wardrobe-stage');
+  await expect(stage).toHaveAttribute('data-ready', 'true');
+  const bounds = (await stage.boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width * .2, bounds.y + bounds.height * .5);
+  await page.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .5, { steps: 10 });
+  await expect(stage).toHaveAttribute('data-rotation', '0');
 });
 
 test('product has four views, direct full-turn interaction and a persistent canvas', async ({ page }) => {
