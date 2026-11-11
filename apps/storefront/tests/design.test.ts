@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { contrastRatio, parseColor } from '../src/lib/contrast.ts';
 import { MARK_HEIGHT, MARK_IDS, MARK_VIEWBOX, MARK_WIDTH, markSource } from '../src/lib/brand.ts';
 
@@ -55,4 +55,12 @@ test('the three sides stay visually distinct', () => {
   const bg = (side: string) => parseColor(tokens(side)['--ad-bg'])!;
   assert.ok(contrastRatio(bg('angels'), bg('demons')) > 10, 'Angels is light and Demons is dark');
   assert.ok(contrastRatio(bg('both'), bg('demons')) < 1.2, 'neutral and Demons are both dark');
+});
+
+test('stylesheets never hand-write -webkit-backdrop-filter: the CSS pipeline adds the prefix itself and drops the standard property when both are authored', () => {
+  const root = new URL('../src/', import.meta.url);
+  const sheets = (readdirSync(root, { recursive: true }) as string[]).filter(file => file.endsWith('.css'));
+  assert.ok(sheets.length > 5, 'found the stylesheets');
+  const offenders = sheets.filter(file => /-webkit-backdrop-filter/.test(readFileSync(new URL(file, root), 'utf8')));
+  assert.deepEqual(offenders, [], 'write only backdrop-filter; Chrome ignores the -webkit- form and would get no blur');
 });

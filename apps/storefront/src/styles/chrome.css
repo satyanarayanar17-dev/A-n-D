@@ -3,8 +3,8 @@
 .ad-skip:focus { top: 12px; }
 
 /* ---- header ---------------------------------------------------------------------------- */
-.ad-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--ad-bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--ad-line); view-transition-name: ad-header; }
-.ad-header[data-variant='overlay'] { position: absolute; inset: 0 0 auto 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ad-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--ad-bg) 92%, transparent); backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--ad-line); view-transition-name: ad-header; }
+.ad-header[data-variant='overlay'] { position: absolute; inset: 0 0 auto 0; background: transparent; border-bottom-color: transparent; backdrop-filter: none; }
 .ad-header-inner { max-width: var(--ad-max); margin: 0 auto; min-height: var(--ad-header-h); padding: 0 var(--ad-gutter); display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: clamp(14px, 2.4vw, 40px); }
 .ad-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--ad-ink); }
 .ad-brand .ad-mark { width: 44px; height: auto; flex: none; }

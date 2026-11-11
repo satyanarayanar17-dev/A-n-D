@@ -16,7 +16,7 @@
 .ad-toolbar select:hover, .ad-toolbar input:hover { border-color: var(--ad-muted); }
 .ad-toolbar select:focus-visible, .ad-toolbar input:focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 2px; }
 .ad-toolbar-apply { min-height: 48px; padding-inline: 22px; }
-.ad-toolbar-count { align-self: center; justify-self: end; font-size: var(--ad-fs-small); color: var(--ad-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ad-toolbar-count { align-self: end; justify-self: end; display: inline-flex; align-items: center; min-height: 48px; font-size: var(--ad-fs-small); color: var(--ad-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ad-container > .ad-banner { margin-bottom: clamp(16px, 2.4vw, 28px); }
 
 .ad-empty { display: grid; gap: 16px; justify-items: start; padding-block: clamp(48px, 7vw, 100px); }
@@ -30,9 +30,10 @@
 @media (min-width: 961px) { .ad-drop-section[data-pairs='1'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 5vw, 80px); } .ad-drop-section[data-pairs='1'] .ad-pair-list { grid-template-columns: minmax(0, 1fr); } }
 .ad-drop-lines { display: grid; gap: 6px; font: 400 clamp(18px, 1.8vw, 24px) / 1.25 var(--ad-font-serif); }
 .ad-drop-lines .ad-pair-side { display: inline-block; min-width: 5.2em; font-family: var(--ad-font-sans); }
-.ad-pair-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: clamp(28px, 3.4vw, 48px) clamp(20px, 2.4vw, 36px); align-items: start; }
-.ad-pair { display: grid; gap: 14px; }
-.ad-pair-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+/* Each pair spans two rows (head, cards) of the shared grid, so the cards of neighbouring pairs line up whatever the head's text length. */
+.ad-pair-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: clamp(36px, 4.4vw, 64px) clamp(20px, 2.4vw, 36px); align-items: stretch; }
+.ad-pair { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 14px; }
+.ad-pair-head { display: grid; gap: 6px; align-content: start; }
 .ad-pair-idea { font: italic 400 clamp(17px, 1.6vw, 22px) / 1.3 var(--ad-font-serif); color: var(--ad-muted); }
 .ad-pair-title { font: 400 clamp(22px, 2vw, 30px) / 1.1 var(--ad-font-serif); color: var(--ad-ink); }
 .ad-pair-line { font-size: var(--ad-fs-small); color: var(--ad-muted); max-width: 36ch; }
@@ -78,5 +79,14 @@ a.ad-piece-other:hover { background: color-mix(in srgb, var(--ad-ink) 5%, transp
 }
 @media (max-width: 560px) {
   .ad-toolbar { grid-template-columns: 1fr; }
-  .ad-pair-head { display: grid; }
+}
+/* On phones a pair stays side by side: two readings of one idea, not a long list of products. */
+@media (max-width: 720px) {
+  .ad-pair-art { padding: 5%; }
+  .ad-pair-copy { padding: 12px 12px 16px; gap: 4px; }
+  .ad-pair-title { font-size: 19px; }
+  .ad-pair-line { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .ad-pair-price { font-size: 13px; }
+  .ad-pair-missing { min-height: 0; padding: 16px 10px; }
+  .ad-pair-missing p:last-child { font-size: 17px; }
 }

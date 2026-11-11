@@ -64,13 +64,10 @@
 .ad-pair-copy h3 { font: 400 clamp(20px, 1.8vw, 26px) / 1.1 var(--ad-font-serif); }
 .ad-pair-copy p { font-size: var(--ad-fs-small); color: var(--ad-muted); }
 .ad-pair-side { font: 500 10.5px / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; color: var(--ad-accent); }
-.ad-pair-card[data-half='true'] > article:last-child { display: grid; place-content: center; text-align: center; padding: 24px; color: var(--ad-muted); }
 
 /* responsive helpers */
 @media (max-width: 720px) {
   .ad-button { width: 100%; }
-  .ad-pair-card { grid-template-columns: 1fr; }
-  .ad-pair-card > article + article { border-left: 0; border-top: 1px solid var(--ad-line); }
 }
 
 /* policy clauses, newsletter */
