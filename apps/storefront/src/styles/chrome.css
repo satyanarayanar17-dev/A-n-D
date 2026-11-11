@@ -58,7 +58,7 @@
 .ad-footer-group a:hover { color: var(--ad-accent); }
 .ad-footer-letter { margin-top: clamp(32px, 4vw, 56px); padding-top: 28px; border-top: 1px solid var(--ad-line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; align-items: end; }
 .ad-footer-letter h2 { font: 400 clamp(24px, 2.4vw, 34px) / 1.1 var(--ad-font-serif); }
-.ad-footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--ad-line); display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; font-size: var(--ad-fs-small); color: var(--ad-muted); }
+.ad-footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--ad-line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; justify-content: space-between; font-size: var(--ad-fs-small); color: var(--ad-muted); }
 .ad-footer-bottom a { color: var(--ad-muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .ad-footer-bottom a:hover { color: var(--ad-ink); }
 

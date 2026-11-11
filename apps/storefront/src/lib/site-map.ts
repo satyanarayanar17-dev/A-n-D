@@ -17,7 +17,7 @@ export interface SiteLink {
 }
 
 /** Highest revamp phase whose routes exist. Bumped as each phase lands. */
-export const BUILT_PHASE = 1;
+export const BUILT_PHASE = 2;
 
 export const SITE_LINKS: readonly SiteLink[] = [
   { id: 'shop-all', href: '/shop', label: 'Shop All', group: 'shop', phase: 3, primary: true },
@@ -36,6 +36,12 @@ export const SITE_LINKS: readonly SiteLink[] = [
   { id: 'terms', href: '/terms', label: 'Terms', group: 'legal', phase: 5 },
   { id: 'credits', href: '/credits', label: 'Credits', group: 'legal', phase: 5 },
 ];
+
+/** The shop entry point for a side. `/collections` stands in until Shop All (phase 3) exists. */
+export function shopHref(side?: 'angels' | 'demons' | null, built: number = BUILT_PHASE): string {
+  if (built >= 3) return side ? `/shop?side=${side}` : '/shop';
+  return side ? `/collections?realm=${side}` : '/collections';
+}
 
 export const GROUP_TITLES: Record<NavGroup, string> = { shop: 'Shop', ad: 'A&D', help: 'Help', legal: 'Legal' };
 export const GROUP_ORDER: readonly NavGroup[] = ['shop', 'ad', 'help', 'legal'];

@@ -5,7 +5,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GARMENT_HOOK, GARMENT_RAIL_Y, WARDROBE_SPAN, wardrobePresentation } from '@/lib/wardrobe-presentation';
 import type { Realm, GarmentView } from '@/lib/wardrobe-state';
-import { useRealm } from './realm-provider';
 
 export type ScenePiece = { id: string; model: string | null; offset: number };
 type Props = {
@@ -40,7 +39,8 @@ function easeOut(progress: number) {
 
 /** A persistent scene: garments turn on their hangers, then lift out of the same rack. */
 export function WardrobeScene(props: Props) {
-  const { motionPaused, phase, requestedRealm } = useRealm();
+  // Each world is its own page, so there is no in-place realm handover: the scene always starts settled.
+  const motionPaused = false, phase = 'idle' as string, requestedRealm = props.realm;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef({ ...props, motionPaused, phase, requestedRealm });
   const invalidate = useRef<() => void>(() => {});

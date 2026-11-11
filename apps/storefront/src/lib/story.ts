@@ -5,6 +5,8 @@ export type PieceStory = {
   pairSlug: string;
   pairName: string;
   pairIdea: string;
+  /** Position of the pair inside its drop (0-based). */
+  pairPosition: number;
   dropSlug: string;
   dropNumber: number;
   dropName: string;
@@ -33,6 +35,7 @@ export function describePiece(index: PairIndex, id: string): PieceStory | null {
     pairSlug,
     pairName: pair.name,
     pairIdea: pair.idea,
+    pairPosition: Math.max(0, drop.pairs.indexOf(pairSlug)),
     dropSlug: drop.slug,
     dropNumber: drop.number,
     dropName: drop.name,

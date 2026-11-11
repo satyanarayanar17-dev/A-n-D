@@ -124,6 +124,6 @@
 
 .ad-surface ::selection { background: var(--ad-accent); color: var(--ad-bg); }
 .ad-surface :focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 3px; }
-.ad-surface a { color: inherit; }
-.ad-surface h1, .ad-surface h2, .ad-surface h3 { font-family: var(--ad-font-serif); font-weight: 400; margin: 0; }
-.ad-surface p { margin: 0; }
+:where(.ad-surface) :where(a) { color: inherit; }
+:where(.ad-surface) :where(h1, h2, h3) { font-family: var(--ad-font-serif); font-weight: 400; margin: 0; }
+:where(.ad-surface) :where(p) { margin: 0; }

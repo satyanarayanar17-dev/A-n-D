@@ -33,6 +33,9 @@ Thumbs.db
 
 # IMPORTANT: root dist/ is original source. Never ignore or clean it.
 
+# Extra Next.js build directories (AD_NEXT_DIST_DIR)
+apps/storefront/.next-*/
+
 # Logo pipeline virtual environment
 tools/brand/.venv/
 tools/brand/__pycache__/

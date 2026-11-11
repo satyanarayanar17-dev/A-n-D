@@ -1,0 +1,10 @@
+/* Sign-in and register panel: two lights and the emblem. Colour comes from the side tokens. */
+.ad-account-art { background: #0c0a0a; }
+.ad-account-art-field { position: absolute; inset: 0; background: radial-gradient(70% 55% at 20% 82%, rgb(216 180 106 / .34), transparent 70%), radial-gradient(70% 55% at 82% 82%, rgb(150 28 52 / .52), transparent 70%), radial-gradient(60% 40% at 50% 30%, rgb(255 236 190 / .06), transparent 70%); }
+.ad-account-art-mark { position: absolute; left: 50%; top: 38%; translate: -50% -50%; width: clamp(150px, 62%, 280px); height: auto; --ad-mark-angel: #d8b46a; --ad-mark-dagger: #efe7d6; --ad-mark-demon: #c43d52; filter: drop-shadow(0 14px 34px rgb(0 0 0 / .5)); }
+.ad-account-art .account-campaign-caption { color: #efe7d6; }
+@media (max-width: 1000px) { .ad-account-art-mark { top: 42%; width: 120px; } }
+
+/* signed-out state shows the full-bleed panel; its notices still need the page gutter */
+.account-signed-out > .section-heading:not([hidden]) { padding: clamp(44px, 6vw, 88px) var(--ad-gutter) 28px; margin-bottom: 0; }
+.account-signed-out > .empty-bag { margin-inline: var(--ad-gutter); }
