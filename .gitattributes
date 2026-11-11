@@ -1,0 +1,2 @@
+# Preserve exported source byte-for-byte; its SHA-256 manifest is authoritative.
+* -text

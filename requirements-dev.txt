@@ -1,0 +1,4 @@
+# Optional: only needed to rebuild garment outlines and meshes
+numpy
+Pillow
+scipy

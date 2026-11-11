@@ -1,0 +1,314 @@
+[
+  {
+    "id": "angels-awakening",
+    "view": "front",
+    "source": "assets/cutouts/angels-awakening-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      108,
+      109,
+      92
+    ]
+  },
+  {
+    "id": "angels-awakening",
+    "view": "back",
+    "source": "assets/cutouts/angels-awakening-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      108,
+      109,
+      92
+    ]
+  },
+  {
+    "id": "angels-halo",
+    "view": "front",
+    "source": "assets/cutouts/angels-halo-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      128,
+      137,
+      153
+    ]
+  },
+  {
+    "id": "angels-halo",
+    "view": "back",
+    "source": "assets/cutouts/angels-halo-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      128,
+      137,
+      153
+    ]
+  },
+  {
+    "id": "angels-light",
+    "view": "front",
+    "source": "assets/cutouts/angels-light-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      122,
+      66,
+      52
+    ]
+  },
+  {
+    "id": "angels-light",
+    "view": "back",
+    "source": "assets/cutouts/angels-light-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      122,
+      66,
+      52
+    ]
+  },
+  {
+    "id": "angels-heaven",
+    "view": "front",
+    "source": "assets/cutouts/angels-heaven-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      40,
+      47,
+      63
+    ]
+  },
+  {
+    "id": "angels-heaven",
+    "view": "back",
+    "source": "assets/cutouts/angels-heaven-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      40,
+      47,
+      63
+    ]
+  },
+  {
+    "id": "angels-divine",
+    "view": "front",
+    "source": "assets/cutouts/angels-divine-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      210,
+      195,
+      179
+    ]
+  },
+  {
+    "id": "angels-divine",
+    "view": "back",
+    "source": "assets/cutouts/angels-divine-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      210,
+      195,
+      179
+    ]
+  },
+  {
+    "id": "angels-bloom",
+    "view": "front",
+    "source": "assets/cutouts/angels-bloom-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      210,
+      143,
+      105
+    ]
+  },
+  {
+    "id": "angels-bloom",
+    "view": "back",
+    "source": "assets/cutouts/angels-bloom-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      210,
+      143,
+      105
+    ]
+  },
+  {
+    "id": "angels-dawn-bloom",
+    "view": "front",
+    "source": "assets/cutouts/angels-dawn-bloom-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      221,
+      211,
+      198
+    ]
+  },
+  {
+    "id": "angels-dawn-bloom",
+    "view": "back",
+    "source": "assets/cutouts/angels-dawn-bloom-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      221,
+      211,
+      198
+    ]
+  },
+  {
+    "id": "demons-fire",
+    "view": "front",
+    "source": "assets/cutouts/demons-fire-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      38,
+      36,
+      35
+    ]
+  },
+  {
+    "id": "demons-fire",
+    "view": "back",
+    "source": "assets/cutouts/demons-fire-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      38,
+      36,
+      35
+    ]
+  },
+  {
+    "id": "demons-wicked",
+    "view": "front",
+    "source": "assets/cutouts/demons-wicked-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      84,
+      52,
+      58
+    ]
+  },
+  {
+    "id": "demons-wicked",
+    "view": "back",
+    "source": "assets/cutouts/demons-wicked-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      84,
+      52,
+      58
+    ]
+  },
+  {
+    "id": "demons-sin",
+    "view": "front",
+    "source": "assets/cutouts/demons-sin-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      203,
+      186,
+      168
+    ]
+  },
+  {
+    "id": "demons-sin",
+    "view": "back",
+    "source": "assets/cutouts/demons-sin-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      203,
+      186,
+      168
+    ]
+  },
+  {
+    "id": "demons-tempt",
+    "view": "front",
+    "source": "assets/cutouts/demons-tempt-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      55,
+      44,
+      36
+    ]
+  },
+  {
+    "id": "demons-tempt",
+    "view": "back",
+    "source": "assets/cutouts/demons-tempt-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      55,
+      44,
+      36
+    ]
+  },
+  {
+    "id": "demons-rapture",
+    "view": "front",
+    "source": "assets/cutouts/demons-rapture-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      53,
+      51,
+      49
+    ]
+  },
+  {
+    "id": "demons-rapture",
+    "view": "back",
+    "source": "assets/cutouts/demons-rapture-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      53,
+      51,
+      49
+    ]
+  },
+  {
+    "id": "demons-bloom",
+    "view": "front",
+    "source": "assets/cutouts/demons-bloom-front.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      44,
+      43,
+      43
+    ]
+  },
+  {
+    "id": "demons-bloom",
+    "view": "back",
+    "source": "assets/cutouts/demons-bloom-back.webp",
+    "width": 768,
+    "height": 896,
+    "fabric": [
+      44,
+      43,
+      43
+    ]
+  }
+]

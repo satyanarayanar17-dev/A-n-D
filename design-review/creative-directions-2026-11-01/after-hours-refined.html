@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-realm="demons">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angels & Demons — After Hours refined</title>
+<style>
+@font-face{font-family:Cormorant;src:url('../../apps/storefront/public/legacy/preview/fonts/cormorant-garamond-latin-500-normal.woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url('../../apps/storefront/public/legacy/preview/fonts/cormorant-garamond-latin-400-italic.woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url('../../apps/storefront/public/legacy/preview/fonts/dm-sans-latin-400-normal.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('../../apps/storefront/public/legacy/preview/fonts/dm-sans-latin-500-normal.woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#141212;--surface:#1e1819;--ink:#eee9df;--muted:#beb1a8;--line:#eee9df35;--accent:#ba8c75}
+:root[data-realm=angels]{color-scheme:light;--bg:#eee9df;--surface:#e4ded3;--ink:#25221e;--muted:#645c51;--line:#25221e35;--accent:#785b3e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 DM,Arial,sans-serif}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:5px}
+.live-preview-link{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;background:var(--ink);color:var(--bg);font-size:15px;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+header,main,footer{width:min(1536px,94%);margin:auto}
+header{padding:48px 0 28px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:500 clamp(44px,5.5vw,82px)/1.02 Cormorant,Georgia,serif;letter-spacing:-.025em;margin:18px 0 22px;max-width:950px}
+h2{font:500 clamp(34px,3.5vw,48px)/1.1 Cormorant,Georgia,serif;margin:0 0 12px}
+h3{font:500 24px/1.2 Cormorant,Georgia,serif;margin:0 0 12px}
+p{max-width:860px;margin:0 0 18px}
+.muted,.description{color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 3%;background:var(--bg);border-block:1px solid var(--line);flex-wrap:wrap}
+.toolbar nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.toolbar nav a{font-size:14px;min-height:44px;display:flex;align-items:center}
+button{min-height:48px;padding:12px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 14px/1.4 DM,Arial,sans-serif;cursor:pointer}
+section{padding:40px 0 8px;scroll-margin-top:110px}
+figure{margin:24px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figcaption{display:flex;justify-content:space-between;gap:20px;margin-top:12px;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.panel{padding:26px;border:1px solid var(--line);background:var(--surface)}
+.panel p{margin-bottom:0;font-size:15px}
+.specimen{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:38px;border:1px solid var(--line);background:var(--surface)}
+.specimen .display{font:500 clamp(44px,5.7vw,88px)/1.03 Cormorant,Georgia,serif;letter-spacing:-.02em}
+em{font-weight:400}
+.sample-label{font-size:14px;font-weight:500}
+table{width:100%;border-collapse:collapse;text-align:left;margin:24px 0 0}
+th,td{vertical-align:top;border-bottom:1px solid var(--line);padding:16px 14px}
+th{font-weight:500;font-size:14px}
+td:first-child{width:27%;font-weight:500}
+td:nth-child(2){color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+footer{padding:35px 0 42px;margin-top:48px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:720px){header{padding-top:28px}.toolbar nav{gap:16px}.toolbar{position:static}.grid,.specimen{grid-template-columns:1fr}.specimen{padding:24px;gap:24px}figcaption{display:block}figcaption a{display:inline-flex;min-height:44px;align-items:center}th,td{padding:14px 8px}table{font-size:14px}td:first-child{width:31%}section{scroll-margin-top:20px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Selected direction / After Hours / 1 November 2026</div>
+<h1>One realm at a time.<br>A whole world behind it.</h1>
+<p class="description">The male-and-female campaign direction you selected, refined with a single sculptural realm icon, expressive readable typography and garment-specific background movement. The animated switch now extends through home, collection, product and checkout. Four generated concepts show home and product layouts on desktop and mobile; the collection and checkout behaviour is specified below.</p>
+<p><a class="live-preview-link" href="http://127.0.0.1:3002/">Open the live Instinct storefront →</a></p>
+<p class="note">These images preserve the approved static concepts. Open the live storefront above for the current Instinct rebuild: the main section blends into the next theme along a spreading, particle-traced layer; home tells a complete story; collection browsing has its own page; account access, navigation and footer have been redesigned. The visible wardrobe swaps real models on its persistent rail. Search opens at the top of product/collection pages; boxed controls, the testing banner and the pause button are removed. Product modes remain 3D, Front, Back and Texture.</p>
+</header>
+<div class="toolbar">
+<nav aria-label="Design review"><a href="#home">Homepage</a><a href="#product">Product & motion</a><a href="#shopping-switch">Collection & checkout</a><a href="#type">Typography</a><a href="#pages">Every page</a></nav>
+<button id="realm-toggle" type="button" aria-controls="home-boards product-boards">View Angels concepts ↗</button>
+</div>
+<main>
+<section id="home">
+<div class="eyebrow" id="realm-label" aria-live="polite">Currently viewing / Demons</div>
+<h2>A campaign-led arrival</h2>
+<p class="description">Both models belong to the active realm. The header uses one bronze sculpture: a halo and feather for Angels, horns for Demons. The same control changes imagery, palette and collection together.</p>
+<div id="home-boards">
+<figure data-realm-board="demons"><a href="05-after-hours-demons-refined.png"><img src="05-after-hours-demons-refined.png" width="1536" height="1024" alt="Demons homepage concept with adult male and female campaign models, bronze horn toggle, editorial serif headline and mobile adaptation"></a><figcaption><span>Demons / near-black, wine and warm ivory</span><a href="05-after-hours-demons-refined.png" download>Download homepage concept</a></figcaption></figure>
+<figure data-realm-board="angels" hidden><a href="06-after-hours-angels-refined.png"><img src="06-after-hours-angels-refined.png" width="1536" height="1024" alt="Angels homepage concept with adult male and female campaign models, bronze halo toggle, editorial serif headline and mobile adaptation"></a><figcaption><span>Angels / warm ivory, stone and bronze</span><a href="06-after-hours-angels-refined.png" download>Download homepage concept</a></figcaption></figure>
+</div>
+</section>
+<section id="product">
+<h2>The garment comes forward</h2>
+<p class="description">Keep the curved rail interaction from the reference. The selected garment advances; neighbours recede; controls appear beside it on desktop and below it on mobile. Background movement stays behind the product and settles while the customer chooses a size.</p>
+<div id="product-boards">
+<figure data-realm-board="demons"><a href="07-after-hours-product-refined.png"><img src="07-after-hours-product-refined.png" width="1536" height="1024" loading="lazy" alt="Inner Fire product-focus concept with desktop and mobile layouts and browse, focus, inspect and bag motion keyframes"></a><figcaption><span>Inner Fire / wine backdrop, restrained crimson light</span><a href="07-after-hours-product-refined.png" download>Download product concept</a></figcaption></figure>
+<figure data-realm-board="angels" hidden><a href="08-after-hours-product-angels.png"><img src="08-after-hours-product-angels.png" width="1536" height="1024" loading="lazy" alt="Heaven Worn product-focus concept with desktop and mobile layouts and browse, focus, inspect and bag motion keyframes"></a><figcaption><span>Heaven Worn / warm stone, slow cloud shadows</span><a href="08-after-hours-product-angels.png" download>Download product concept</a></figcaption></figure>
+</div>
+</section>
+<section id="motion">
+<h2>The implemented Instinct transition</h2>
+<div class="grid">
+<div class="panel"><h3>01 / Keep the section</h3><p>The centred sculpture turns while the visible main section supplies the outgoing image. Controls stay available and the real form DOM stays mounted.</p><p class="note">Temporary in-memory image / no upload</p></div>
+<div class="panel"><h3>02 / Flow into the next</h3><p>The two real page views blend across an uneven spreading edge. Image-coloured particles travel along that edge. Demons is sharper; Angels returns more gently.</p><p class="note">1.6s into Demons / 1.9s into Angels, after preparation</p></div>
+<div class="panel"><h3>03 / Settle</h3><p>Warm falling flakes or rising embers continue with a slow light drift. The device’s reduced-motion preference controls ambient and switch motion. Reduced motion applies the final state immediately.</p><p class="note">Scrolling or resizing settles the section immediately.</p></div>
+</div>
+</section>
+<section id="shopping-switch">
+<h2>The same switch, through shopping</h2>
+<p class="description">One sculptural icon stays available in the collection and checkout headers, including on mobile. The chosen realm is remembered across pages. Each switch has a short, deliberate animation.</p>
+<div class="grid">
+<div class="panel"><h3>Collection</h3><p>The visible collection blends into the other realm through the same spreading flow. Search, sort and valid filter choices are retained. The homepage no longer repeats the complete grid.</p><p class="note">Dedicated collection / live catalogue</p></div>
+<div class="panel"><h3>Checkout</h3><p>The section changes appearance through the shared flow while entered details, errors, pending requests, delivery choice and authoritative totals stay intact.</p><p class="note">Existing secure forms remain mounted</p></div>
+<div class="panel"><h3>Continuous progress</h3><p>Switching changes checkout’s appearance without submitting it, restarting payment or filtering the order. Fast repeated switches resolve to the latest choice. Reduced motion changes the theme immediately.</p><p class="note">Keyboard and touch / at least 48px for the icon</p></div>
+</div>
+<p class="note" style="margin-top:18px">The collection and checkout now include the shared animated switch in the local storefront. See the <a href="../../docs/development/interactive-wardrobe.md">implementation runbook</a> for current behaviour and validation commands.</p>
+</section>
+<section id="type">
+<h2>Expressive headings. Clear controls.</h2>
+<p class="description">The samples below use the actual local font files, rather than the approximate lettering in generated images.</p>
+<div class="specimen">
+<div class="display">Wear your<br><em id="specimen-word">other</em> side.</div>
+<div><p class="eyebrow">Cormorant Garamond / 500 & italic</p><p>Use a medium-weight editorial serif for the headline, with one expressive italic word and generous space.</p><p class="sample-label">DM Sans / 400 & 500</p><p>Navigation, prices, sizes and form fields stay clear and easy to read. Body and form text start at 16px, with controls at least 44px tall.</p></div>
+</div>
+</section>
+<section id="pages">
+<h2>Carry it through every page</h2>
+<p class="description">The campaign gives the brand its character. Purchasing and account screens use the same palette and type with quiet surfaces and direct controls.</p>
+<table><thead><tr><th scope="col">Page family</th><th scope="col">Layout and behaviour</th></tr></thead><tbody>
+<tr><td>Home & collection</td><td>Active-realm campaign, curved wardrobe, artwork detail and a complete product collection. The shared 3D header switch animates the change of collection and remains accessible while browsing. Two-column mobile catalogue; new products remain supported.</td></tr>
+<tr><td>Product</td><td>Large dimensional garment, front/back and detail, live price, available sizes and Add to bag. A realm switch opens the remembered product from the other collection.</td></tr>
+<tr><td>Bag</td><td>Slide-out drawer plus full bag page, correct quantities and totals. All added products remain visible, including items from both realms.</td></tr>
+<tr><td>Checkout</td><td>The same 3D header switch animates the theme while address, delivery and review sections stay in place. Preserve draft fields, current step, delivery choice, all order items and authoritative totals. Existing validation, stock and payment-simulator disclosures remain visible.</td></tr>
+<tr><td>Sign-in & recovery</td><td>Restrained campaign crop on sign-in; focused forms for registration, recovery, password reset and verification. Forms come first on mobile.</td></tr>
+<tr><td>Profile & addresses</td><td>Simple account navigation, readable fields, clear save feedback and address editing in normal page flow.</td></tr>
+<tr><td>Orders & order detail</td><td>Order status, products and totals first; recorded delivery, payment and return information below. No decorative movement behind order data.</td></tr>
+</tbody></table>
+<p style="margin-top:24px"><a href="../../docs/design/after-hours-refinement-2026-11-01.md">Read the complete route, state and motion plan →</a></p>
+<p class="note">The written plan includes all 13 existing garment background motifs, keyboard and focus behaviour, preference persistence, direct links, missing-model fallbacks and mobile validation.</p>
+</section>
+</main>
+<footer><p>Generated with the built-in image-generation tool. <a href="after-hours-refinement-prompts.json">Exact prompts and reference paths</a> · <a href="index.html">Earlier explorations</a>.</p><p>Generated campaign styling, secondary rail garments and small UI details are illustrative. Implementation will use approved garment artwork, actual available sizes and server prices. The product boards omit pricing; the planned interface retains live prices. These images are not Blender exports or evidence of completed animation.</p></footer>
+<script>
+const root=document.documentElement;
+const toggle=document.getElementById('realm-toggle');
+const label=document.getElementById('realm-label');
+toggle.addEventListener('click',()=>{
+ const realm=root.dataset.realm==='demons'?'angels':'demons';
+ root.dataset.realm=realm;
+ document.querySelectorAll('[data-realm-board]').forEach(board=>{board.hidden=board.dataset.realmBoard!==realm});
+ toggle.textContent=realm==='demons'?'View Angels concepts ↗':'View Demons concepts ↗';
+ label.textContent='Currently viewing / '+(realm==='demons'?'Demons':'Angels');
+ document.getElementById('specimen-word').textContent=realm==='demons'?'other':'lighter';
+});
+</script>
+</body>
+</html>

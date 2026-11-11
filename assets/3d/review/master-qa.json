@@ -1,0 +1,80 @@
+[
+  {
+    "id": "angels-awakening",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-bloom",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-dawn-bloom",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-divine",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-halo",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-heaven",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "angels-light",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-bloom",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-fire",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-rapture",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-sin",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-tempt",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  },
+  {
+    "id": "demons-wicked",
+    "frontOutward": true,
+    "backOutward": true,
+    "packedTextures": true
+  }
+]

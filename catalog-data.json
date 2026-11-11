@@ -1,0 +1,112 @@
+[
+  {
+    "id": "angels-awakening",
+    "realm": "angels",
+    "label": "ANGELS / 01",
+    "title": "The Awakening",
+    "slogan": "Awaken the divine in you.",
+    "description": "Sage green with a cream lotus motif.",
+    "base": "assets/catalog/angels-awakening",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "angels-halo",
+    "realm": "angels",
+    "label": "ANGELS / 02",
+    "title": "Halo Theory",
+    "slogan": "Let your halo shine.",
+    "description": "Dusty blue with a golden halo and radiating lines.",
+    "base": "assets/catalog/angels-halo",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "angels-light",
+    "realm": "angels",
+    "label": "ANGELS / 03",
+    "title": "Inner Radiance",
+    "slogan": "Embrace your light.",
+    "description": "Terracotta with a sculptural star of light.",
+    "base": "assets/catalog/angels-light",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "angels-divine",
+    "realm": "angels",
+    "label": "ANGELS / 05",
+    "title": "Divine Origin",
+    "slogan": "Born to be divine.",
+    "description": "Ivory with an engraved shell and pearl composition.",
+    "base": "assets/catalog/angels-divine",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "angels-bloom",
+    "realm": "angels",
+    "label": "ANGELS / BLOOM",
+    "title": "Fall & Bloom",
+    "slogan": "A softer kind of bloom.",
+    "description": "Warm peach with an ivory floral and feather composition.",
+    "base": "assets/catalog/angels-bloom",
+    "extension": "webp",
+    "type": "bloom"
+  },
+  {
+    "id": "demons-wicked",
+    "realm": "demons",
+    "label": "DEMONS / 02",
+    "title": "Wicked Symmetry",
+    "slogan": "Wear your wicked side.",
+    "description": "Burgundy with a dark winged moth composition.",
+    "base": "assets/catalog/demons-wicked",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "demons-sin",
+    "realm": "demons",
+    "label": "DEMONS / 03",
+    "title": "Sweet Sin",
+    "slogan": "A little sin looks good on you.",
+    "description": "Bone with an engraved dark apple motif.",
+    "base": "assets/catalog/demons-sin",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "demons-tempt",
+    "realm": "demons",
+    "label": "DEMONS / 04",
+    "title": "Quiet Temptation",
+    "slogan": "Born to tempt.",
+    "description": "Espresso with a deep red rose composition.",
+    "base": "assets/catalog/demons-tempt",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "demons-rapture",
+    "realm": "demons",
+    "label": "DEMONS / 05",
+    "title": "Rapture",
+    "slogan": "Let your demons out.",
+    "description": "Washed charcoal with a fractured blue and ivory orb.",
+    "base": "assets/catalog/demons-rapture",
+    "extension": "webp",
+    "type": "slogan"
+  },
+  {
+    "id": "demons-bloom",
+    "realm": "demons",
+    "label": "DEMONS / BLOOM",
+    "title": "Night Bloom",
+    "slogan": "Beauty after dark.",
+    "description": "Washed black with an oversized sculptural orchid.",
+    "base": "assets/catalog/demons-bloom",
+    "extension": "webp",
+    "type": "bloom"
+  }
+]

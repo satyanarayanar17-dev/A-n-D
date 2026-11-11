@@ -1,0 +1,601 @@
+{
+  "origin": "http://127.0.0.1:3002",
+  "normalMotion": true,
+  "results": [
+    {
+      "name": "home",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "angels",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "angels",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "angels",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "angels",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "demons",
+      "width": 320,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "demons",
+      "width": 390,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "demons",
+      "width": 768,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "home",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "collection",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "login",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "register",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "product",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "bag",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "checkout",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    },
+    {
+      "name": "help",
+      "realm": "demons",
+      "width": 1440,
+      "overflow": false,
+      "switchCentreError": 0,
+      "brokenImages": 0
+    }
+  ],
+  "destinations": [
+    "/?realm=angels",
+    "/collections?realm=angels",
+    "/?realm=angels#story",
+    "/account",
+    "/collections?realm=angels&style=slogan",
+    "/collections?realm=angels&style=bloom",
+    "/cart",
+    "/?realm=angels#wardrobe",
+    "/account?mode=register",
+    "/account#orders",
+    "/help#sizing",
+    "/help#delivery",
+    "/help#payments",
+    "/help#preview",
+    "/help#credits",
+    "/?realm=demons",
+    "/collections?realm=demons",
+    "/?realm=demons#story",
+    "/collections?realm=demons&style=slogan",
+    "/collections?realm=demons&style=bloom",
+    "/?realm=demons#wardrobe"
+  ],
+  "captures": [
+    "home-angels-320.png",
+    "home-angels-390.png",
+    "rail-angels-390.png",
+    "collection-angels-390.png",
+    "search-angels-390.png",
+    "login-angels-390.png",
+    "register-angels-390.png",
+    "product-angels-390.png",
+    "bag-angels-390.png",
+    "checkout-angels-390.png",
+    "help-angels-390.png",
+    "home-angels-768.png",
+    "home-angels-1440.png",
+    "rail-angels-1440.png",
+    "collection-angels-1440.png",
+    "search-angels-1440.png",
+    "login-angels-1440.png",
+    "register-angels-1440.png",
+    "product-angels-1440.png",
+    "bag-angels-1440.png",
+    "checkout-angels-1440.png",
+    "help-angels-1440.png",
+    "home-demons-320.png",
+    "home-demons-390.png",
+    "rail-demons-390.png",
+    "collection-demons-390.png",
+    "search-demons-390.png",
+    "login-demons-390.png",
+    "register-demons-390.png",
+    "product-demons-390.png",
+    "bag-demons-390.png",
+    "checkout-demons-390.png",
+    "help-demons-390.png",
+    "home-demons-768.png",
+    "home-demons-1440.png",
+    "rail-demons-1440.png",
+    "collection-demons-1440.png",
+    "search-demons-1440.png",
+    "login-demons-1440.png",
+    "register-demons-1440.png",
+    "product-demons-1440.png",
+    "bag-demons-1440.png",
+    "checkout-demons-1440.png",
+    "help-demons-1440.png",
+    "flow-to-demons-390.png",
+    "flow-to-angels-390.png",
+    "garment-exchange-to-demons-390.png",
+    "garment-exchange-to-angels-390.png",
+    "flow-to-demons-1440.png",
+    "flow-to-angels-1440.png",
+    "garment-exchange-to-demons-1440.png",
+    "garment-exchange-to-angels-1440.png"
+  ],
+  "uncaughtErrors": [],
+  "noJavaScript": [
+    "campaign",
+    "collection category",
+    "auth navigation"
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "products": 13,
+  "renders": 65,
+  "resolution": "960x960 garment views; per-product dimensions for Texture studies",
+  "transparentGarmentViews": 52,
+  "fullGarmentFrameChecks": [
+    {
+      "id": "angels-heaven",
+      "view": "front",
+      "bounds": [
+        116,
+        121,
+        841,
+        846
+      ]
+    },
+    {
+      "id": "angels-heaven",
+      "view": "back",
+      "bounds": [
+        118,
+        121,
+        843,
+        846
+      ]
+    },
+    {
+      "id": "demons-fire",
+      "view": "front",
+      "bounds": [
+        110,
+        127,
+        849,
+        844
+      ]
+    },
+    {
+      "id": "demons-fire",
+      "view": "back",
+      "bounds": [
+        110,
+        127,
+        849,
+        844
+      ]
+    },
+    {
+      "id": "angels-awakening",
+      "view": "front",
+      "bounds": [
+        85,
+        117,
+        872,
+        847
+      ]
+    },
+    {
+      "id": "angels-awakening",
+      "view": "back",
+      "bounds": [
+        87,
+        117,
+        874,
+        847
+      ]
+    },
+    {
+      "id": "angels-halo",
+      "view": "front",
+      "bounds": [
+        88,
+        117,
+        870,
+        846
+      ]
+    },
+    {
+      "id": "angels-halo",
+      "view": "back",
+      "bounds": [
+        89,
+        118,
+        871,
+        846
+      ]
+    },
+    {
+      "id": "angels-light",
+      "view": "front",
+      "bounds": [
+        82,
+        117,
+        876,
+        847
+      ]
+    },
+    {
+      "id": "angels-light",
+      "view": "back",
+      "bounds": [
+        83,
+        117,
+        877,
+        847
+      ]
+    },
+    {
+      "id": "angels-divine",
+      "view": "front",
+      "bounds": [
+        84,
+        117,
+        875,
+        847
+      ]
+    },
+    {
+      "id": "angels-divine",
+      "view": "back",
+      "bounds": [
+        84,
+        117,
+        875,
+        847
+      ]
+    },
+    {
+      "id": "angels-bloom",
+      "view": "front",
+      "bounds": [
+        72,
+        117,
+        887,
+        846
+      ]
+    },
+    {
+      "id": "angels-bloom",
+      "view": "back",
+      "bounds": [
+        72,
+        118,
+        887,
+        846
+      ]
+    },
+    {
+      "id": "angels-dawn-bloom",
+      "view": "front",
+      "bounds": [
+        79,
+        117,
+        883,
+        847
+      ]
+    },
+    {
+      "id": "angels-dawn-bloom",
+      "view": "back",
+      "bounds": [
+        76,
+        117,
+        879,
+        847
+      ]
+    },
+    {
+      "id": "demons-wicked",
+      "view": "front",
+      "bounds": [
+        63,
+        117,
+        892,
+        846
+      ]
+    },
+    {
+      "id": "demons-wicked",
+      "view": "back",
+      "bounds": [
+        67,
+        118,
+        896,
+        846
+      ]
+    },
+    {
+      "id": "demons-sin",
+      "view": "front",
+      "bounds": [
+        86,
+        117,
+        874,
+        845
+      ]
+    },
+    {
+      "id": "demons-sin",
+      "view": "back",
+      "bounds": [
+        85,
+        117,
+        873,
+        845
+      ]
+    },
+    {
+      "id": "demons-tempt",
+      "view": "front",
+      "bounds": [
+        92,
+        117,
+        865,
+        847
+      ]
+    },
+    {
+      "id": "demons-tempt",
+      "view": "back",
+      "bounds": [
+        94,
+        118,
+        867,
+        847
+      ]
+    },
+    {
+      "id": "demons-rapture",
+      "view": "front",
+      "bounds": [
+        83,
+        117,
+        873,
+        846
+      ]
+    },
+    {
+      "id": "demons-rapture",
+      "view": "back",
+      "bounds": [
+        86,
+        118,
+        876,
+        846
+      ]
+    },
+    {
+      "id": "demons-bloom",
+      "view": "front",
+      "bounds": [
+        75,
+        117,
+        882,
+        847
+      ]
+    },
+    {
+      "id": "demons-bloom",
+      "view": "back",
+      "bounds": [
+        77,
+        118,
+        884,
+        847
+      ]
+    }
+  ]
+}

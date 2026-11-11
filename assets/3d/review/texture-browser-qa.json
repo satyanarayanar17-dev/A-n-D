@@ -1,0 +1,84 @@
+{
+  "products": 13,
+  "rows": [
+    {
+      "id": "angels-heaven",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-heaven.blend"
+    },
+    {
+      "id": "demons-fire",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-fire.blend"
+    },
+    {
+      "id": "angels-awakening",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-awakening.blend"
+    },
+    {
+      "id": "angels-halo",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-halo.blend"
+    },
+    {
+      "id": "angels-light",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-light.blend"
+    },
+    {
+      "id": "angels-divine",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-divine.blend"
+    },
+    {
+      "id": "angels-bloom",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-bloom.blend"
+    },
+    {
+      "id": "angels-dawn-bloom",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/angels-dawn-bloom.blend"
+    },
+    {
+      "id": "demons-wicked",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-wicked.blend"
+    },
+    {
+      "id": "demons-sin",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-sin.blend"
+    },
+    {
+      "id": "demons-tempt",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-tempt.blend"
+    },
+    {
+      "id": "demons-rapture",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-rapture.blend"
+    },
+    {
+      "id": "demons-bloom",
+      "width": 1920,
+      "view": "texture",
+      "source": "assets/3d/texture-studies/demons-bloom.blend"
+    }
+  ],
+  "errors": []
+}

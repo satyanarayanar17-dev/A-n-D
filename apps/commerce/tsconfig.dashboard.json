@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "paths": { "@/gql": ["./src/gql/graphql.ts"] }
+  },
+  "include": ["src/plugins/**/dashboard/**/*", "src/gql/**/*.ts", "vite.config.mts"]
+}

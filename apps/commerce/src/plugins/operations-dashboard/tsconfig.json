@@ -1,0 +1,20 @@
+{
+  "extends": "../../../tsconfig.dashboard.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/gql": ["../../gql/graphql.ts"],
+      "@/vdb/*": ["../../../../../node_modules/@vendure/dashboard/src/lib/*"]
+    }
+  },
+  "include": [
+    "./*.ts",
+    "./*.tsx",
+    "../../gql/**/*.ts",
+    "../../../../../node_modules/@vendure/dashboard/src/lib/virtual.d.ts",
+    "../../../../../node_modules/@vendure/dashboard/src/vite-env.d.ts"
+  ]
+}

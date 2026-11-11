@@ -1,0 +1,7 @@
+{
+  "name": "@angels-demons/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.ts", "./catalog.json": "./catalog.json" }
+}

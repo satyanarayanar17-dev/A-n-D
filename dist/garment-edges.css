@@ -1,0 +1,29 @@
+/* Smooth vector mattes are derived from the source alpha; artwork files stay untouched. */
+img[src*="assets/cutouts/"]{mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-origin:content-box;mask-clip:content-box;-webkit-mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-origin:content-box;-webkit-mask-clip:content-box;image-rendering:auto}
+img[src$="angels-awakening-back.webp"]{mask-image:url("assets/garment-shapes/angels-awakening-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-awakening-back.svg")}
+img[src$="angels-awakening-front.webp"]{mask-image:url("assets/garment-shapes/angels-awakening-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-awakening-front.svg")}
+img[src$="angels-bloom-back.webp"]{mask-image:url("assets/garment-shapes/angels-bloom-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-bloom-back.svg")}
+img[src$="angels-bloom-front.webp"]{mask-image:url("assets/garment-shapes/angels-bloom-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-bloom-front.svg")}
+img[src$="angels-dawn-bloom-back.webp"]{mask-image:url("assets/garment-shapes/angels-dawn-bloom-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-dawn-bloom-back.svg")}
+img[src$="angels-dawn-bloom-front.webp"]{mask-image:url("assets/garment-shapes/angels-dawn-bloom-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-dawn-bloom-front.svg")}
+img[src$="angels-divine-back.webp"]{mask-image:url("assets/garment-shapes/angels-divine-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-divine-back.svg")}
+img[src$="angels-divine-front.webp"]{mask-image:url("assets/garment-shapes/angels-divine-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-divine-front.svg")}
+img[src$="angels-halo-back.webp"]{mask-image:url("assets/garment-shapes/angels-halo-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-halo-back.svg")}
+img[src$="angels-halo-front.webp"]{mask-image:url("assets/garment-shapes/angels-halo-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-halo-front.svg")}
+img[src$="angels-heaven-back.webp"]{mask-image:url("assets/garment-shapes/angels-heaven-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-heaven-back.svg")}
+img[src$="angels-heaven-front.webp"]{mask-image:url("assets/garment-shapes/angels-heaven-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-heaven-front.svg")}
+img[src$="angels-light-back.webp"]{mask-image:url("assets/garment-shapes/angels-light-back.svg");-webkit-mask-image:url("assets/garment-shapes/angels-light-back.svg")}
+img[src$="angels-light-front.webp"]{mask-image:url("assets/garment-shapes/angels-light-front.svg");-webkit-mask-image:url("assets/garment-shapes/angels-light-front.svg")}
+img[src$="demons-bloom-back.webp"]{mask-image:url("assets/garment-shapes/demons-bloom-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-bloom-back.svg")}
+img[src$="demons-bloom-front.webp"]{mask-image:url("assets/garment-shapes/demons-bloom-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-bloom-front.svg")}
+img[src$="demons-fire-back.webp"]{mask-image:url("assets/garment-shapes/demons-fire-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-fire-back.svg")}
+img[src$="demons-fire-front.webp"]{mask-image:url("assets/garment-shapes/demons-fire-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-fire-front.svg")}
+img[src$="demons-rapture-back.webp"]{mask-image:url("assets/garment-shapes/demons-rapture-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-rapture-back.svg")}
+img[src$="demons-rapture-front.webp"]{mask-image:url("assets/garment-shapes/demons-rapture-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-rapture-front.svg")}
+img[src$="demons-sin-back.webp"]{mask-image:url("assets/garment-shapes/demons-sin-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-sin-back.svg")}
+img[src$="demons-sin-front.webp"]{mask-image:url("assets/garment-shapes/demons-sin-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-sin-front.svg")}
+img[src$="demons-tempt-back.webp"]{mask-image:url("assets/garment-shapes/demons-tempt-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-tempt-back.svg")}
+img[src$="demons-tempt-front.webp"]{mask-image:url("assets/garment-shapes/demons-tempt-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-tempt-front.svg")}
+img[src$="demons-wicked-back.webp"]{mask-image:url("assets/garment-shapes/demons-wicked-back.svg");-webkit-mask-image:url("assets/garment-shapes/demons-wicked-back.svg")}
+img[src$="demons-wicked-front.webp"]{mask-image:url("assets/garment-shapes/demons-wicked-front.svg");-webkit-mask-image:url("assets/garment-shapes/demons-wicked-front.svg")}
+.dialog-gallery canvas{padding:0;filter:drop-shadow(0 18px 16px #100b0817)}

@@ -1,0 +1,28 @@
+# Runtime secrets and isolated local services
+.env
+.env.*
+!.env.example
+.local/
+apps/*/private/
+.vendure/
+*.log
+
+# Workspace dependencies and generated builds
+node_modules/
+apps/*/.next/
+apps/*/build/
+apps/*/dist/
+apps/*/dashboard-dist/
+apps/*/static/assets/
+apps/*/static/email/
+apps/storefront/public/legacy/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+
+# IMPORTANT: root dist/ is original source. Never ignore or clean it.

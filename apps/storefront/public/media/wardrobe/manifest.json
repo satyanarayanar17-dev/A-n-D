@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "orientation": "+Y up, front +Z, centered origin, approximately 2 units tall",
+  "products": {
+    "angels-heaven": {
+      "id": "angels-heaven",
+      "title": "Heaven Worn",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-heaven/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-heaven/front.webp",
+        "back": "/media/wardrobe/angels-heaven/back.webp",
+        "side": "/media/wardrobe/angels-heaven/side.webp",
+        "three-quarter": "/media/wardrobe/angels-heaven/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-heaven/detail.webp"
+      },
+      "triangles": 22796,
+      "modelBytes": 682644,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-heaven.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-heaven-front.webp",
+        "dist/assets/cutouts/angels-heaven-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 95836,
+        "back": 75586,
+        "side": 29492,
+        "three-quarter": 85084,
+        "detail": 353686
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-heaven.blend"
+    },
+    "demons-fire": {
+      "id": "demons-fire",
+      "title": "Inner Fire",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-fire/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-fire/front.webp",
+        "back": "/media/wardrobe/demons-fire/back.webp",
+        "side": "/media/wardrobe/demons-fire/side.webp",
+        "three-quarter": "/media/wardrobe/demons-fire/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-fire/detail.webp"
+      },
+      "triangles": 22536,
+      "modelBytes": 668880,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-fire.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-fire-front.webp",
+        "dist/assets/cutouts/demons-fire-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 103846,
+        "back": 71742,
+        "side": 28636,
+        "three-quarter": 94596,
+        "detail": 392196
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-fire.blend"
+    },
+    "angels-awakening": {
+      "id": "angels-awakening",
+      "title": "The Awakening",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-awakening/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-awakening/front.webp",
+        "back": "/media/wardrobe/angels-awakening/back.webp",
+        "side": "/media/wardrobe/angels-awakening/side.webp",
+        "three-quarter": "/media/wardrobe/angels-awakening/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-awakening/detail.webp"
+      },
+      "triangles": 20728,
+      "modelBytes": 635028,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-awakening.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-awakening-front.webp",
+        "dist/assets/cutouts/angels-awakening-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 85298,
+        "back": 76374,
+        "side": 23808,
+        "three-quarter": 74416,
+        "detail": 331512
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-awakening.blend"
+    },
+    "angels-halo": {
+      "id": "angels-halo",
+      "title": "Halo Theory",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-halo/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-halo/front.webp",
+        "back": "/media/wardrobe/angels-halo/back.webp",
+        "side": "/media/wardrobe/angels-halo/side.webp",
+        "three-quarter": "/media/wardrobe/angels-halo/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-halo/detail.webp"
+      },
+      "triangles": 21108,
+      "modelBytes": 644552,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-halo.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-halo-front.webp",
+        "dist/assets/cutouts/angels-halo-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 85114,
+        "back": 57758,
+        "side": 23486,
+        "three-quarter": 76534,
+        "detail": 351004
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-halo.blend"
+    },
+    "angels-light": {
+      "id": "angels-light",
+      "title": "Inner Radiance",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-light/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-light/front.webp",
+        "back": "/media/wardrobe/angels-light/back.webp",
+        "side": "/media/wardrobe/angels-light/side.webp",
+        "three-quarter": "/media/wardrobe/angels-light/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-light/detail.webp"
+      },
+      "triangles": 20604,
+      "modelBytes": 613836,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-light.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-light-front.webp",
+        "dist/assets/cutouts/angels-light-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 89976,
+        "back": 79798,
+        "side": 27092,
+        "three-quarter": 82012,
+        "detail": 338980
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-light.blend"
+    },
+    "angels-divine": {
+      "id": "angels-divine",
+      "title": "Divine Origin",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-divine/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-divine/front.webp",
+        "back": "/media/wardrobe/angels-divine/back.webp",
+        "side": "/media/wardrobe/angels-divine/side.webp",
+        "three-quarter": "/media/wardrobe/angels-divine/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-divine/detail.webp"
+      },
+      "triangles": 21052,
+      "modelBytes": 613048,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-divine.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-divine-front.webp",
+        "dist/assets/cutouts/angels-divine-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 65750,
+        "back": 31284,
+        "side": 18754,
+        "three-quarter": 60120,
+        "detail": 268846
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-divine.blend"
+    },
+    "angels-bloom": {
+      "id": "angels-bloom",
+      "title": "Fall & Bloom",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-bloom/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-bloom/front.webp",
+        "back": "/media/wardrobe/angels-bloom/back.webp",
+        "side": "/media/wardrobe/angels-bloom/side.webp",
+        "three-quarter": "/media/wardrobe/angels-bloom/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-bloom/detail.webp"
+      },
+      "triangles": 21116,
+      "modelBytes": 629664,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-bloom.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-bloom-front.webp",
+        "dist/assets/cutouts/angels-bloom-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 84628,
+        "back": 63480,
+        "side": 24748,
+        "three-quarter": 78012,
+        "detail": 331214
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-bloom.blend"
+    },
+    "angels-dawn-bloom": {
+      "id": "angels-dawn-bloom",
+      "title": "Dawn Bloom",
+      "realm": "angels",
+      "model": "/media/wardrobe/angels-dawn-bloom/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/angels-dawn-bloom/front.webp",
+        "back": "/media/wardrobe/angels-dawn-bloom/back.webp",
+        "side": "/media/wardrobe/angels-dawn-bloom/side.webp",
+        "three-quarter": "/media/wardrobe/angels-dawn-bloom/three-quarter.webp",
+        "detail": "/media/wardrobe/angels-dawn-bloom/detail.webp"
+      },
+      "triangles": 21644,
+      "modelBytes": 639512,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/angels-dawn-bloom.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/angels-dawn-bloom-front.webp",
+        "dist/assets/cutouts/angels-dawn-bloom-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 71994,
+        "back": 33978,
+        "side": 21078,
+        "three-quarter": 65320,
+        "detail": 329558
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/angels-dawn-bloom.blend"
+    },
+    "demons-wicked": {
+      "id": "demons-wicked",
+      "title": "Wicked Symmetry",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-wicked/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-wicked/front.webp",
+        "back": "/media/wardrobe/demons-wicked/back.webp",
+        "side": "/media/wardrobe/demons-wicked/side.webp",
+        "three-quarter": "/media/wardrobe/demons-wicked/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-wicked/detail.webp"
+      },
+      "triangles": 20888,
+      "modelBytes": 629396,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-wicked.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-wicked-front.webp",
+        "dist/assets/cutouts/demons-wicked-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 112846,
+        "back": 99682,
+        "side": 31812,
+        "three-quarter": 100820,
+        "detail": 385770
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-wicked.blend"
+    },
+    "demons-sin": {
+      "id": "demons-sin",
+      "title": "Sweet Sin",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-sin/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-sin/front.webp",
+        "back": "/media/wardrobe/demons-sin/back.webp",
+        "side": "/media/wardrobe/demons-sin/side.webp",
+        "three-quarter": "/media/wardrobe/demons-sin/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-sin/detail.webp"
+      },
+      "triangles": 20928,
+      "modelBytes": 623624,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-sin.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-sin-front.webp",
+        "dist/assets/cutouts/demons-sin-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 79904,
+        "back": 41372,
+        "side": 21298,
+        "three-quarter": 72644,
+        "detail": 298144
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-sin.blend"
+    },
+    "demons-tempt": {
+      "id": "demons-tempt",
+      "title": "Quiet Temptation",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-tempt/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-tempt/front.webp",
+        "back": "/media/wardrobe/demons-tempt/back.webp",
+        "side": "/media/wardrobe/demons-tempt/side.webp",
+        "three-quarter": "/media/wardrobe/demons-tempt/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-tempt/detail.webp"
+      },
+      "triangles": 21296,
+      "modelBytes": 620252,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-tempt.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-tempt-front.webp",
+        "dist/assets/cutouts/demons-tempt-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 87806,
+        "back": 84154,
+        "side": 27872,
+        "three-quarter": 80938,
+        "detail": 301100
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-tempt.blend"
+    },
+    "demons-rapture": {
+      "id": "demons-rapture",
+      "title": "Rapture",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-rapture/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-rapture/front.webp",
+        "back": "/media/wardrobe/demons-rapture/back.webp",
+        "side": "/media/wardrobe/demons-rapture/side.webp",
+        "three-quarter": "/media/wardrobe/demons-rapture/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-rapture/detail.webp"
+      },
+      "triangles": 20920,
+      "modelBytes": 633576,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-rapture.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-rapture-front.webp",
+        "dist/assets/cutouts/demons-rapture-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 104840,
+        "back": 102514,
+        "side": 29378,
+        "three-quarter": 95614,
+        "detail": 328200
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-rapture.blend"
+    },
+    "demons-bloom": {
+      "id": "demons-bloom",
+      "title": "Night Bloom",
+      "realm": "demons",
+      "model": "/media/wardrobe/demons-bloom/garment.glb",
+      "renders": {
+        "front": "/media/wardrobe/demons-bloom/front.webp",
+        "back": "/media/wardrobe/demons-bloom/back.webp",
+        "side": "/media/wardrobe/demons-bloom/side.webp",
+        "three-quarter": "/media/wardrobe/demons-bloom/three-quarter.webp",
+        "detail": "/media/wardrobe/demons-bloom/detail.webp"
+      },
+      "triangles": 21028,
+      "modelBytes": 618632,
+      "animation": "Quiet hanging sway",
+      "textureMaxDimension": 896,
+      "source": "assets/3d/masters/demons-bloom.blend",
+      "artworkSources": [
+        "dist/assets/cutouts/demons-bloom-front.webp",
+        "dist/assets/cutouts/demons-bloom-back.webp"
+      ],
+      "visualizationOnly": true,
+      "renderBytes": {
+        "front": 88766,
+        "back": 87842,
+        "side": 29610,
+        "three-quarter": 82380,
+        "detail": 325746
+      },
+      "renderDimensions": {
+        "detail": [
+          1920,
+          1920
+        ]
+      },
+      "detailSource": "assets/3d/texture-studies/demons-bloom.blend"
+    }
+  }
+}

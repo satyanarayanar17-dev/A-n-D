@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+build/
+.research/
+static/assets/
+static/email/test-emails/
+private/
+src/gql/
+*.tsbuildinfo

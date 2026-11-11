@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee8db">
+  <meta name="description" content="Angels & Demons. Two sides. One you. Explore a warm celestial world and a dark infernal world through our graphic tee concepts.">
+  <title>Angels & Demons — Two Sides. One You.</title>
+  <link rel="icon" href="assets/angels-demons-brand/mark-angels.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="garment-edges.css">
+</head>
+<body data-realm="angels">
+  <div class="world world-light" aria-hidden="true"><div class="light-beam beam-one"></div><div class="light-beam beam-two"></div><div class="light-beam beam-three"></div></div>
+  <div class="world world-dark" aria-hidden="true"><div class="inferno"></div><div class="smoke smoke-one"></div><div class="smoke smoke-two"></div></div>
+  <div class="world-transition" id="worldTransition" aria-hidden="true"><div class="transition-light"></div><div class="transition-dark"></div></div><div class="grain" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Angels and Demons home"><span class="brand-mark"><img class="mark-angels" src="assets/angels-demons-brand/mark-angels.svg" alt=""><img class="mark-demons" src="assets/angels-demons-brand/mark-demons.svg" alt=""></span><span class="brand-name">ANGELS & DEMONS</span></a>
+    <nav aria-label="Main navigation"><a href="#collection">The collection</a><a href="#bloomChapter">Bloom studies</a><a href="#duality">Our duality</a></nav>
+    <button class="bag-button" id="openBag">Bag <span id="bagCount">(0)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5L6 7Zm3 0V5a3 3 0 0 1 6 0v2"/></svg></button>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Explore the Angels and Demons collections">
+      <div class="hero-top"><span class="micro">ATELIER 001 / CHOOSE YOUR NATURE</span><span class="concept-tag">A STOREFRONT CONCEPT</span></div>
+      <div class="realm-control" role="group" aria-label="Choose your collection">
+        <button class="realm-button is-active" data-select="angels" aria-pressed="true"><span class="realm-symbol angel-symbol">☼</span> Angels <span class="realm-number">01</span></button>
+        <span class="control-divider"></span>
+        <button class="realm-button" data-select="demons" aria-pressed="false"><span class="realm-symbol demon-symbol">◒</span> Demons <span class="realm-number">02</span></button>
+      </div>
+      <div class="hero-word" aria-hidden="true"><span class="word-angels">ANGELS</span><span class="word-demons">DEMONS</span></div>
+      <div class="hero-composition">
+        <div class="hero-story">
+          <p class="eyebrow"><span class="status-dot"></span><span data-copy="eyebrow">THE LIGHT WITHIN</span></p>
+          <h1 aria-label="Heaven looks good on you.">Heaven looks<br>good on <em>you.</em></h1>
+          <p class="hero-description" data-copy="description">A little warmth. A quiet kind of power.<br>Wear your better nature.</p>
+          <button class="primary-button" id="exploreProduct"><span data-copy="cta">Explore Angels</span><span aria-hidden="true">↗</span></button>
+          <p class="hero-footnote">BOXY SILHOUETTES. TWO STATES OF MIND.</p>
+        </div>
+        <div class="product-stage" id="productStage" tabindex="0" aria-roledescription="carousel" aria-label="Tee carousel. Swipe or use the arrow buttons to slide between designs.">
+          <div class="bloom-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div><div class="halo" aria-hidden="true"></div><div class="broken-orbit" aria-hidden="true"></div>
+          <div class="product-shadow" aria-hidden="true"></div>
+          <div class="product-tilt" id="productTilt"><div class="product-float"><div class="hero-rail" id="heroRail" aria-label="Sliding tee collection"></div></div></div>
+          <div class="slider-controls"><button id="previousTee" aria-label="Previous tee">←</button><span id="heroPosition">04 / 07</span><button id="nextTee" aria-label="Next tee">→</button></div>
+          <button class="artwork-button" id="viewArtwork"><span class="plus-sign">↻</span><span>360° garment view</span></button>
+        </div>
+        <div class="vertical-note"><span data-copy="vertical">SOFT LIGHT. STRONG PRESENCE.</span><span class="vertical-line"></span><span>01 / 02</span></div>
+      </div>
+      <div class="hero-bottom"><div class="piece-meta"><span data-copy="piece">ANGELS / 04</span><span class="small-line"></span><span data-copy="name">HEAVEN WORN</span></div><span class="interaction-hint">THE WORLD CHANGES WITH YOUR CHOICE</span><a class="scroll-link" href="#collection">Discover more <span>↓</span></a></div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Wear the feeling.</h2></div><p>Seven Angels. Six Demons.<br>Choose your world.</p></div>
+      <div class="collection-toolbar"><div class="collection-filters" role="group" aria-label="Filter the collection"><button data-filter="angels" class="active" aria-pressed="true">Angels <span>7</span></button><button data-filter="demons" aria-pressed="false">Demons <span>6</span></button></div><span id="collectionCount">7 PIECES / SLOGAN & BLOOM</span></div>
+      <div class="collection-grid" id="collectionGrid"></div><section class="bloom-chapter" id="bloomChapter" aria-labelledby="bloomTitle"><div class="bloom-chapter-art"><div class="botanical-shadow" aria-hidden="true"></div><img id="bloomChapterImage" alt="" loading="lazy"><span id="bloomEdition"></span></div><div class="bloom-chapter-story"><p class="eyebrow">THE BLOOM STUDIES</p><h2 id="bloomTitle">Light, in full bloom.</h2><p id="bloomDescription"></p><div class="bloom-choices" id="bloomChoices" role="group" aria-label="Choose a Bloom study"></div><button class="text-button" id="exploreBloom">Explore the study <span>↗</span></button></div></section>
+      <noscript><p>Enable JavaScript to explore the full collection and its artwork views.</p></noscript>
+    </section>
+
+    <section class="duality-section" id="duality"><p class="eyebrow">THE IDEA BEHIND THE DIVIDE</p><h2>You were never<br>just <em>one thing.</em></h2><p>Softness and defiance. Calm and chaos.<br>Angels & Demons is a space for both.<br>Choose the side that feels like you today.</p><button class="text-button" id="crossOver">Meet your darker side <span>↗</span></button><div class="duality-rule"><span>THE LIGHT</span><span>A / D</span><span>THE FIRE</span></div></section>
+  </main>
+  <footer><a class="footer-brand" href="#">ANGELS <em>&</em> DEMONS</a><span>TWO SIDES. ONE YOU.</span><span class="footer-note">Design visualization · Concept garments · No live checkout</span></footer>
+
+  <dialog id="productDialog" class="product-dialog" aria-labelledby="dialogTitle"><button class="close-dialog" data-close aria-label="Close product details">×</button><div class="dialog-gallery"><span class="viewer-object-label" aria-hidden="true">A / D — GARMENT OBSERVATORY</span><span class="viewer-object-status" aria-hidden="true">CONCEPT OBJECT / 001</span><img id="detailImage" src="assets/angel-front.jpg" alt=""><canvas id="garmentCanvas" hidden tabindex="0" aria-label="Interactive 360 degree garment model. Drag horizontally or use left and right arrow keys to rotate."></canvas><div class="viewer-loading" id="viewerStatus" role="status" hidden>Preparing your 3D garment…</div><div class="viewer-controls" id="viewerControls" hidden><p>DRAG TO ROTATE · 360° CONCEPT</p><div><button id="autoRotate" aria-pressed="false">Auto rotate</button><button id="resetRotation">Reset front</button><output id="rotationValue">0°</output></div><input type="range" min="0" max="360" step="1" value="0" aria-label="Garment rotation in degrees" id="rotationRange"><span>Front & back artwork · Modeled side shape</span></div><button class="inspect-artwork" id="inspectArtwork" aria-pressed="false">Inspect artwork <span>⌕</span></button><div class="art-lens" id="artLens" hidden aria-hidden="true"></div><div class="inspection-toolbar" id="inspectionToolbar" hidden><label for="inspectionZoom">Detail zoom</label><input id="inspectionZoom" type="range" min="2" max="4" step="0.25" value="2.5"><output id="inspectionZoomValue">2.5×</output><span>Move, tap or use arrow keys</span></div><div class="gallery-tabs" role="group" aria-label="Garment view"><button data-view="front" class="active" aria-pressed="true">Front</button><button data-view="back" aria-pressed="false">Back</button><button data-view="detail" aria-pressed="false">Artwork</button><button data-view="360" aria-pressed="false">360°</button></div></div><div class="dialog-info"><p class="eyebrow" id="dialogRealm">ANGELS / 04</p><h2 id="dialogTitle">Heaven Worn</h2><p class="dialog-slogan" id="dialogSlogan">Heaven looks good on you.</p><p class="dialog-description" id="dialogDescription"></p><div class="product-price"><span>Price</span><strong id="productPrice">Announced at launch</strong></div><div class="product-facts"><span id="productColour"></span><span>Boxy / dropped shoulder</span></div><div class="product-information"><details><summary>Fit & measurements <span>+</span></summary><div class="fit-guide"><div class="fit-guide-image"><img id="fitGuideImage" alt="Garment measurement reference"><i class="measure-chest"><span>CHEST WIDTH</span></i><i class="measure-length"><span>BODY LENGTH</span></i></div><p>Lay a tee you like flat. Measure chest width from armpit to armpit, and body length from the high shoulder to the hem.</p><p class="pending-detail">The final size chart will be published after sampling.</p></div></details><details><summary>Material & finish <span>+</span></summary><div><p id="materialDescription"></p><p class="pending-detail">Fabric composition, weight and artwork technique will be confirmed with the final collection.</p></div></details><details><summary>Care guide <span>+</span></summary><div><p>The care guide will accompany the final garment, matched to its fabric and artwork finish.</p></div></details></div><div class="detail-rule"></div><div class="size-label"><span>Explore a size</span><button id="sizeGuide">Size note ↗</button></div><div class="size-options" role="group" aria-label="Select a concept size"><button data-size="S" aria-pressed="false">S</button><button data-size="M" aria-pressed="false">M</button><button data-size="L" aria-pressed="false">L</button><button data-size="XL" aria-pressed="false">XL</button><button data-size="XXL" aria-pressed="false">XXL</button></div><p class="size-note" id="sizeNote" hidden>Size labels illustrate the shopping flow. Final measurements and fit will be confirmed with production samples.</p><p class="selection-message" id="selectionMessage" aria-live="polite">Select a size to try the concept bag.</p><button class="primary-button add-button" id="addToBag" disabled><span>Add to concept bag</span><span>+</span></button><p class="prototype-note">Concept preview. Pricing, fabrics and availability are to be confirmed. No payment is collected.</p></div></dialog>
+  <dialog id="bagDialog" class="bag-dialog" aria-labelledby="bagTitle"><button class="close-dialog" data-close aria-label="Close bag">×</button><p class="eyebrow">YOUR TWO SIDES</p><h2 id="bagTitle">The concept bag.</h2><div class="bag-atmosphere" aria-hidden="true"></div><p class="bag-world-label" id="bagWorldLabel">THE LIGHT WITHIN</p><div id="bagItems"></div><p class="prototype-note">This bag demonstrates the shopping experience. It is saved in this browser only. Checkout will be added when the collection is ready.</p><button class="primary-button" id="continueExploring">Continue exploring <span>↗</span></button></dialog>
+  <div class="toast" id="toast" role="status"></div><aside class="bag-receipt" id="bagReceipt" hidden aria-label="Added to your bag"><img id="receiptImage" alt=""><div><p>ADDED TO YOUR STORY</p><strong id="receiptTitle"></strong><span id="receiptSize"></span><button id="receiptViewBag">View your bag ↗</button></div><button id="closeReceipt" aria-label="Dismiss bag confirmation">×</button></aside>
+  <script src="catalog.js"></script>
+  <script src="garment-viewer.js?v=4"></script>
+  <script src="app.js"></script>
+  <script src="experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "method": "Every decoded video frame is represented chronologically in labelled contact sheets; key interaction frames were enlarged for closer inspection. Timestamps are frame_index / 30. Motion inputs and exact easing cannot be proven from screen recordings.",
+  "total_frames": 1589,
+  "clips": [
+    {
+      "clip": 1,
+      "file": "WhatsApp Video 2026-10-31 at 11.40.50 AM.mp4",
+      "frames_decoded": 531,
+      "fps": 30,
+      "video_seconds": 17.7,
+      "all_frame_sheets": 6
+    },
+    {
+      "clip": 2,
+      "file": "WhatsApp Video 2026-10-31 at 11.40.50 AM (1).mp4",
+      "frames_decoded": 690,
+      "fps": 30,
+      "video_seconds": 23.0,
+      "all_frame_sheets": 7
+    },
+    {
+      "clip": 3,
+      "file": "WhatsApp Video 2026-10-31 at 11.40.51 AM.mp4",
+      "frames_decoded": 368,
+      "fps": 30,
+      "video_seconds": 12.267,
+      "all_frame_sheets": 4
+    }
+  ]
+}
