@@ -6,7 +6,9 @@ const unique = () => `${Date.now().toString(36)}${Math.random().toString(36).sli
 async function addToBag(page: Page, slug: string, size: string) {
   await page.goto(`/products/${slug}`);
   const buy = page.locator('.buy-box');
-  await buy.getByRole('radio', { name: size, exact: true }).check();
+  // the preferred size, or the first one still in stock (repeated runs allocate the local test stock)
+  const preferred = buy.getByRole('radio', { name: size, exact: true });
+  await (await preferred.isEnabled() ? preferred : buy.locator('input[type=radio]:enabled').first()).check();
   await buy.getByRole('button', { name: 'Add to bag', exact: true }).click();
   await expect(page.getByRole('dialog', { name: /your bag/i })).toBeVisible();
 }
