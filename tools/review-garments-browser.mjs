@@ -9,6 +9,7 @@ import sharp from 'sharp';
 // Four-view products intentionally hide the canvas in those image modes.
 // Loading assertions complement, but do not replace, inspecting the contact sheets.
 const root = fileURLToPath(new URL('../', import.meta.url));
+const storefront = process.env.STOREFRONT_URL || 'http://127.0.0.1:3000';
 const output = path.join(root, '.local/garment-browser-review');
 const catalog = JSON.parse(await readFile(path.join(root, 'packages/catalog/catalog.json'), 'utf8'));
 await mkdir(output, { recursive: true });
@@ -22,13 +23,13 @@ try {
     const tiles = [];
     const pieces = catalog.filter(piece => piece.realm === realm);
     for (const piece of pieces) {
-      await page.goto(`http://127.0.0.1:3000/?realm=${realm}&piece=${piece.id}`, { waitUntil: 'domcontentloaded' });
-      await expect(page.locator('.wardrobe')).toHaveAttribute('data-focused', 'true');
-      await expect(page.locator('.rail-piece[data-active=true]')).toHaveAttribute('data-loaded', 'true');
+      await page.goto(`${storefront}/products/${piece.id}`, { waitUntil: 'domcontentloaded' });
+      const gallery = page.locator('.four-view-gallery');
+      await expect(gallery).toHaveAttribute('data-ready', 'true');
       for (const view of ['front', 'back']) {
-        await page.locator('.wardrobe-focus').getByRole('button', { name: view === 'front' ? 'Front' : 'Back', exact: true }).click();
-        const presentation = page.locator('.wardrobe-static-view');
-        await expect(presentation).toHaveAttribute('data-view', view);
+        await gallery.getByRole('group', { name: 'Product views', exact: true }).getByRole('button', { name: view === 'front' ? 'Front' : 'Back', exact: true }).click();
+        await expect(gallery).toHaveAttribute('data-view', view);
+        const presentation = gallery.locator('.gallery-poster');
         await expect.poll(() => presentation.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         const screenshot = await presentation.screenshot();

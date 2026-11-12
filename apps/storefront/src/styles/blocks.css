@@ -37,6 +37,8 @@
 /* "to be confirmed" placeholders (facts) */
 .ad-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px dashed var(--ad-accent); border-radius: 999px; font: 500 10.5px / 1.5 var(--ad-font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ad-accent); vertical-align: baseline; white-space: nowrap; }
 .ad-chip--planned { border-style: solid; }
+/* a fact chip carries its label ("Launch early access: to be confirmed"): it may wrap inside its column instead of widening the page; the plain "To be confirmed" chip stays one line */
+.ad-chip[data-fact] { white-space: normal; max-width: 100%; border-radius: 14px; }
 .ad-banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border: 1px dashed var(--ad-accent); background: color-mix(in srgb, var(--ad-accent) 8%, transparent); font-size: var(--ad-fs-small); color: var(--ad-ink); }
 .ad-banner strong { font-weight: 500; }
 .ad-notice { padding: 12px var(--ad-gutter); text-align: center; font-size: var(--ad-fs-small); color: var(--ad-ink); background: var(--ad-surface); border-bottom: 1px solid var(--ad-line); }
@@ -73,7 +75,7 @@
 /* policy clauses, newsletter */
 .ad-clause { padding: 22px 0; border-top: 1px solid var(--ad-line); }
 .ad-clause p { margin-top: 10px; max-width: 64ch; }
-.ad-newsletter { display: grid; gap: 8px; }
+.ad-newsletter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } /* minmax(0, 1fr): the email row may shrink on a 320 px phone instead of widening the page */
 .ad-newsletter-row { display: flex; gap: 10px; }
 .ad-newsletter input[type='email'] { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid var(--ad-line); background: transparent; color: var(--ad-ink); font: inherit; }
 .ad-newsletter input::placeholder { color: var(--ad-muted); }
@@ -81,9 +83,6 @@
 .ad-newsletter-consent { display: flex; align-items: flex-start; gap: 10px; font-size: var(--ad-fs-small); color: var(--ad-muted); cursor: pointer; }
 .ad-newsletter-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ad-accent); }
 .ad-newsletter-note { font-size: var(--ad-fs-small); color: var(--ad-muted); }
-
-/* bridge: while legacy pages still mount the old provider, new surfaces own their atmosphere */
-.storefront-root:has([data-side-surface]) > .realm-atmosphere { display: none; }
 
 /* breadcrumbs and prev/next navigation (shared by shop, drops and product pages) */
 .ad-crumbs { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; font-size: var(--ad-fs-small); }

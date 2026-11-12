@@ -17,7 +17,7 @@ try {
   for (const [index, product] of Object.values(manifest.products).entries()) {
     assert.deepEqual(product.renderDimensions?.detail, [1920, 1920], `${product.id}: declared macro dimensions`);
     await stat(path.join(root, product.detailSource));
-    await page.goto(`http://127.0.0.1:3002/products/${product.id}?view=texture`, { waitUntil: 'networkidle' });
+    await page.goto(`${process.env.STOREFRONT_URL || 'http://127.0.0.1:3000'}/products/${product.id}?view=texture`, { waitUntil: 'networkidle' });
     const gallery = page.locator('.four-view-gallery');
     await expect(gallery).toHaveAttribute('data-view', 'texture');
     const image = gallery.locator('.gallery-poster img');

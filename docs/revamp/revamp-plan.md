@@ -251,7 +251,7 @@ Answers to **Q1–Q5 and Q17** are needed before Phase 1 ends. The rest can foll
 
 ## 8. Quality, testing and risks
 
-**Testing.** The repo has 36 browser end-to-end tests. The API/commerce ones stay (backend unchanged). Most UI ones assert the old hero and wardrobe wording and will be rewritten. New tests: pair integrity; bag survives side switching; guest checkout through confirmation; After Hours gating by paid order; copy lint; reduced-motion; widths 390 / 768 / 1440.
+**Testing.** *Correction (Phase 7):* an earlier draft of this plan said the repo had 36 browser end-to-end tests. The real figure before the revamp was **40**: 8 API/commerce tests and 32 UI tests. The 8 API ones stayed (the backend contract did not change); the 32 UI ones asserted the old hero and wardrobe wording and the suite was **rewritten** for the new routes, so none survive as they were. The current suite (228 tests in 19 files, including the responsive matrix at 390 / 768 / 1440, the axe accessibility pass, the keyboard and reduced-motion checks, and the page-weight assertions) is described in [docs/development/e2e.md](../development/e2e.md). New tests written for the revamp: pair integrity; bag survives side switching; guest checkout through confirmation; After Hours gating by paid order; copy lint; reduced-motion; widths 390 / 768 / 1440.
 
 **Risks.**
 

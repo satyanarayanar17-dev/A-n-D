@@ -26,8 +26,8 @@ export function TextureDetail({ rendered, original, title }: { rendered?: string
     drag.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   }
-  return <div className="texture-detail" data-zoomed={zoomed} onPointerDown={event => { if (zoomed) drag.current = { x: event.clientX, y: event.clientY, origin: origin.current }; }} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={() => { drag.current = null; }}>
-    <div ref={image} className="texture-detail-image"><GarmentPoster rendered={rendered} original={original ?? null} alt={`${title}, fabric texture and print detail`} width="1000" height="1000" draggable={false} /></div>
-    <button type="button" className="texture-zoom" aria-pressed={zoomed} onClick={() => { setZoomed(value => !value); origin.current = 50; if (image.current) image.current.style.transformOrigin = '50% 50%'; }}>{zoomed ? 'Reset detail' : 'Magnify detail'}<span aria-hidden="true">{zoomed ? '−' : '+'}</span></button>
+  return <div className="ad-texture" data-zoomed={zoomed} onPointerDown={event => { if (zoomed) drag.current = { x: event.clientX, y: event.clientY, origin: origin.current }; }} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={() => { drag.current = null; }}>
+    <div ref={image} className="ad-texture-image"><GarmentPoster rendered={rendered} original={original ?? null} alt={`${title}, fabric texture and print detail`} width="1000" height="1000" draggable={false} /></div>
+    <button type="button" className="ad-texture-zoom" aria-pressed={zoomed} onClick={() => { setZoomed(value => !value); origin.current = 50; if (image.current) image.current.style.transformOrigin = '50% 50%'; }}>{zoomed ? 'Reset detail' : 'Magnify detail'}<span aria-hidden="true">{zoomed ? '−' : '+'}</span></button>
   </div>;
 }

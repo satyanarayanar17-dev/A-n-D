@@ -127,7 +127,7 @@ test('administrator uses live operations, private inbox and return review', asyn
   await expect(inbox.locator('details').first()).toBeVisible();
   await inbox.locator('summary').first().click();
   const link = inbox.getByRole('link', { name: 'Open local account link' }).first();
-  await expect(link).toHaveAttribute('href', /^http:\/\/127\.0\.0\.1:3000\/(account\/(verify|reset-password)\?token=|order\/[A-Za-z0-9_-]+\?t=)/);
+  await expect(link).toHaveAttribute('href', /^http:\/\/127\.0\.0\.1:3000\/(account\/(verify|reset-password)\?token=|order\/[A-Za-z0-9_-]+\?t=|after-hours\/join\?invite=)/);
   await page.getByRole('button', { name: 'Hide messages', exact: true }).click();
   await expect(page.getByLabel('Filter latest 50 messages')).toHaveCount(0);
   const returns = await admin.query('{localReturnRequests(take:100){id status reason}}');

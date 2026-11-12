@@ -121,7 +121,7 @@ scene('product', 'A product, and the other side', async page => {
   const otherSide = page.locator('#the-other-side').locator('xpath=ancestor::section[1]');
   await otherSide.scrollIntoViewIfNeeded(); await pause(1500);
   await glide(page, otherSide.getByRole('link', { name: /^Move to Angels/ }), { click: true });
-  await page.waitForURL('**/products/angels-heaven'); await pause(1800);
+  await page.waitForURL(/\/products\/angels-heaven/, { timeout: 90_000 }); await pause(1800);
   await scrollTo(page, 0, 900); await pause(1200);
 });
 
@@ -255,7 +255,7 @@ await context.addInitScript(() => { const hide = () => { const style = document.
 const page = await context.newPage();
 mkdirSync(path.dirname(out), { recursive: true });
 const tmp = out + '.recording.webm';
-await page.screencast.start({ path: tmp, size, quality: 92 });
+await page.screencast.start({ path: tmp, size, quality: 88 });
 await page.screencast.showActions({ cursor: mobile ? 'none' : 'pointer', duration: 650, position: 'bottom-right', style: { title: 'display:none', point: 'width:22px;height:22px;border-radius:50%;border:2px solid #d8b46a;background:rgba(216,180,106,.25)' } });
 
 const startedAll = Date.now();

@@ -59,16 +59,6 @@ export const CREDITS = {
       packages: ['three'],
     },
     {
-      id: 'gsap',
-      title: 'Motion',
-      paragraphs: ['Some page motion uses GSAP, copyright GreenSock, used under the GSAP standard licence.'],
-      links: [
-        { label: 'GSAP', href: 'https://gsap.com/' },
-        { label: 'GSAP standard licence', href: 'https://gsap.com/standard-license' },
-      ],
-      packages: ['gsap'],
-    },
-    {
       id: 'framework',
       title: 'Built with',
       paragraphs: ['The site is built with Next.js and React, both used under the MIT licence.'],

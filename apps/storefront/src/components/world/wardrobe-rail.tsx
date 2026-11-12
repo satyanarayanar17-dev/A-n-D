@@ -8,10 +8,11 @@ import { GarmentPoster } from '@/components/garment-poster';
 import { useCart } from '@/components/cart-provider';
 import { railOffsets, wrapIndex, type GarmentView } from '@/lib/wardrobe-state';
 import { wardrobePresentation, wardrobeSlotPixels } from '@/lib/wardrobe-presentation';
+import { publicMediaUrl } from '@/lib/media';
 import { otherRealm, realmLabel, type Realm } from '@/lib/side';
 import { shopHref } from '@/lib/site-map';
 import type { RailPiece } from '@/lib/rail-pieces';
-import '../wardrobe.css';
+import '@/styles/rail.css';
 
 const Scene = dynamic(() => import('../wardrobe-scene').then(module => module.WardrobeScene), { ssr: false });
 const STORAGE_KEY = 'ad-wardrobe-rail';
@@ -133,11 +134,10 @@ export function WardrobeRail({ realm, pieces }: { realm: Realm; pieces: RailPiec
 
   const other = otherRealm(realm);
   return (
-    <div className="wardrobe-shell" data-focus="false">
+    <div className="ad-rail">
       <section
         id="wardrobe"
-        className="wardrobe living-wardrobe"
-        data-focused="false"
+        className="living-wardrobe"
         data-realm={realm}
         aria-labelledby="wardrobe-heading"
         onKeyDown={event => {
@@ -145,19 +145,19 @@ export function WardrobeRail({ realm, pieces }: { realm: Realm; pieces: RailPiec
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); }
         }}
       >
-        <div className="rail-introduction">
+        <div className="ad-rail-intro">
           <div>
-            <p className="eyebrow">{realmLabel(realm)} · the wardrobe</p>
+            <p className="ad-eyebrow ad-rail-kicker">{realmLabel(realm)} · the wardrobe</p>
             <h2 id="wardrobe-heading">The living <em>wardrobe.</em></h2>
           </div>
-          <p>Move along the rail.<br />Find the piece that feels like you.</p>
+          <p className="ad-rail-hint">Move along the rail.<br />Find the piece that feels like you.</p>
         </div>
         <div
           ref={stage}
+          role="group"
           className="wardrobe-stage"
           data-view={view}
           data-rotation="0"
-          data-static="false"
           data-ready={!!ready[activeId]}
           data-dragging={!!dragOffset}
           inert={bagOpen}
@@ -170,7 +170,7 @@ export function WardrobeRail({ realm, pieces }: { realm: Realm; pieces: RailPiec
           onClickCapture={event => { if (dragged.current) { event.preventDefault(); event.stopPropagation(); dragged.current = false; } }}
           aria-label={`${realmLabel(realm)} garment rail`}
         >
-          <div className="rail-fallback-rod" aria-hidden="true" />
+          <div className="ad-rail-rod" aria-hidden="true" />
           <Scene pieces={scenePieces} preloadPieces={preloadPieces} activeId={activeId} hoveredId={hoveredId} dragOffset={dragOffset} realm={realm} focused={false} view={view} rotation={0} paused={bagOpen} onStatus={onStatus} />
           {visible.map(({ piece, offset }) => {
             const selected = piece.id === activeId, inspected = piece.id === previewId;
@@ -187,28 +187,28 @@ export function WardrobeRail({ realm, pieces }: { realm: Realm; pieces: RailPiec
                 style={{ left: pose.left, top: pose.top, width: pose.width, height: pose.height, '--poster-width': `${pose.fullWidth}px`, '--turn': `${Math.acos(Math.abs(Math.cos(pose.turn)))}rad`, '--piece-opacity': pose.opacity } as CSSProperties}
                 onClick={() => choose(piece)}
                 onPointerEnter={event => { if (event.pointerType === 'mouse' && !pointer.current) setHoveredId(piece.id); }}
-                aria-label={`${selected ? 'Open' : 'Select'} ${piece.title}`}
+                aria-label={`${selected ? 'Open' : 'Select'} ${piece.title}${publicMediaUrl(showBack ? piece.back.original : piece.front.original) || publicMediaUrl(showBack ? piece.back.rendered : piece.front.rendered) ? '' : ', image pending'}`}
                 aria-pressed={selected}
               >
-                <div className="fallback-garment">
-                  <svg className="fallback-hanger" viewBox="0 0 100 65" fill="none" aria-hidden="true"><path d="M50 28V17c0-9 11-8 11-1 0 4-3 5-5 5" stroke="currentColor" strokeWidth="1.3" /><path d="M50 28 7 51c-3 2-2 5 1 5h84c3 0 4-3 1-5L50 28Z" stroke="currentColor" strokeWidth="2.5" /></svg>
+                <div className="ad-rail-fallback">
+                  <svg className="ad-rail-hanger" viewBox="0 0 100 65" fill="none" aria-hidden="true"><path d="M50 28V17c0-9 11-8 11-1 0 4-3 5-5 5" stroke="currentColor" strokeWidth="1.3" /><path d="M50 28 7 51c-3 2-2 5 1 5h84c3 0 4-3 1-5L50 28Z" stroke="currentColor" strokeWidth="2.5" /></svg>
                   <GarmentPoster rendered={showBack ? piece.back.rendered : piece.front.rendered} original={showBack ? piece.back.original : piece.front.original} alt={`${piece.title}, ${showBack ? 'back' : 'front'} view`} width="680" height="820" fetchPriority={selected ? 'high' : 'auto'} draggable={false} />
                 </div>
               </button>
             );
           })}
         </div>
-        {!active && <div className="wardrobe-empty" role="status"><h2>A little anticipation.</h2><p>No pieces are published on this side yet.</p></div>}
+        {!active && <div className="ad-rail-empty" role="status"><h2>A little anticipation.</h2><p>No pieces are published on this side yet.</p></div>}
         {active && preview && (
           <>
-            <div className="wardrobe-bottom" inert={bagOpen}>
+            <div className="ad-rail-bar" inert={bagOpen}>
               <div className="selected-piece" aria-live="polite">
-                {preview.dropLabel && <p className="eyebrow rail-drop">{preview.dropLabel}</p>}
+                {preview.dropLabel && <p className="ad-eyebrow ad-rail-drop">{preview.dropLabel}</p>}
                 <h2>{preview.title}</h2>
                 <p>{preview.priceLabel}</p>
                 {preview.counterpart && <p className="rail-pair"><Link href={`/${other}`}>Pairs with {preview.counterpart.title} ⇄</Link></p>}
               </div>
-              <div className="rail-controls">
+              <div className="ad-rail-controls">
                 <button onClick={() => move(-1)} aria-label="Previous piece" disabled={count < 2}>←</button>
                 <div className="rail-scrubber">
                   <input aria-label="Browse the wardrobe" type="range" min="0" max={Math.max(0, count - 1)} value={index} disabled={count < 2} onChange={event => select(pieces[Number(event.target.value)])} />
@@ -216,13 +216,13 @@ export function WardrobeRail({ realm, pieces }: { realm: Realm; pieces: RailPiec
                 </div>
                 <button onClick={() => move(1)} aria-label="Next piece" disabled={count < 2}>→</button>
               </div>
-              <div className="rail-summary">
-                <Link className="text-link explore-piece" href={`/products/${encodeURIComponent(preview.id)}`}>Read its story <span aria-hidden="true">↗</span></Link>
+              <div className="ad-rail-more">
+                <Link className="ad-rail-more-link" href={`/products/${encodeURIComponent(preview.id)}`}>Read its story <span aria-hidden="true">↗</span></Link>
               </div>
             </div>
-            <div className="wardrobe-caption">
+            <div className="ad-rail-caption">
               <span>Drag to browse · Select to open</span>
-              <div className="view-switch" aria-label="Garment view">
+              <div className="ad-rail-views" role="group" aria-label="Garment view">
                 <button aria-pressed={view === 'front'} onClick={() => setBrowseView('front')}>Front</button>
                 <button aria-pressed={view === 'back'} onClick={() => setBrowseView('back')} disabled={!active.back.original}>Back</button>
               </div>

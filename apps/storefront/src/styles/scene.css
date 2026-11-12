@@ -1,0 +1,3 @@
+/* The WebGL canvas the 3D scene draws into. It fills its stage and never takes the pointer. */
+.wardrobe-canvas { position: absolute; inset: 0; pointer-events: none; }
+.wardrobe-canvas canvas { display: block; width: 100%; height: 100%; }

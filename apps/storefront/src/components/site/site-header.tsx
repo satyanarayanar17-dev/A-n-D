@@ -24,15 +24,16 @@ export function SiteHeader({ side, chrome = 'full', counterpartHref, variant }: 
   const quantity = cart.order?.totalQuantity ?? 0;
   const wordmark = <span className="ad-wordmark">Angels <i>&amp;</i> Demons</span>;
   const bag = (
-    <button type="button" className="ad-bag-link" onClick={() => openBag()} aria-haspopup="dialog" aria-label={`Open bag, ${quantity} ${quantity === 1 ? 'piece' : 'pieces'}`}>
-      <UiIcon name="bag" /><span className="ad-label">Bag</span><span className="ad-bag-count">{quantity}</span>
+    <button type="button" className="ad-bag-link" onClick={() => openBag()} aria-haspopup="dialog" aria-label={`Bag ${quantity} ${quantity === 1 ? 'piece' : 'pieces'}, open`}>
+      {/* The accessible name starts with the visible text ("Bag" and the count), as WCAG 2.5.3 asks. */}
+      <UiIcon name="bag" /><span className="ad-label">Bag</span>{' '}<span className="ad-bag-count">{quantity}</span>
     </button>
   );
   if (chrome === 'minimal') {
     return (
       <header className="ad-header" data-chrome="minimal">
         <div className="ad-header-inner">
-          <Link className="ad-brand" href="/" aria-label="Angels and Demons, home"><BrandMark />{wordmark}</Link>
+          <Link className="ad-brand" href="/" aria-label="Angels &amp; Demons, home"><BrandMark />{wordmark}</Link>
           <div className="ad-actions"><span className="ad-secure">Checkout</span>{bag}</div>
         </div>
       </header>
@@ -42,7 +43,7 @@ export function SiteHeader({ side, chrome = 'full', counterpartHref, variant }: 
     <header className="ad-header" data-chrome="full" data-variant={variant}>
       <div className="ad-header-inner">
         <button type="button" className="ad-menu-toggle" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog"><UiIcon name="menu" /></button>
-        <Link className="ad-brand" href="/" aria-label="Angels and Demons, home"><BrandMark />{wordmark}</Link>
+        <Link className="ad-brand" href="/" aria-label="Angels &amp; Demons, home"><BrandMark />{wordmark}</Link>
         <nav className="ad-nav" aria-label="Primary">
           {primaryLinks().map(link => <Link key={link.id} href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? 'page' : undefined}>{link.label}</Link>)}
         </nav>

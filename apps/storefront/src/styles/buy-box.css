@@ -1,0 +1,32 @@
+/* The buy box on a product page: price, size, add to bag, and the phone's purchase dock. Colours come from the side tokens. */
+.buy-box { display: grid; gap: 22px; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--ad-line); }
+.price-row > p { font: 400 clamp(30px, 3vw, 38px) / 1 var(--ad-font-serif); font-variant-numeric: tabular-nums; }
+.price-row > span { font-size: var(--ad-fs-small); text-align: right; color: var(--ad-muted); }
+
+.buy-box fieldset { display: grid; gap: 12px; }
+.buy-box legend { margin-bottom: 12px; padding: 0; font: 500 var(--ad-fs-label) / 1.2 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; color: var(--ad-muted); }
+.size-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.size-option { position: relative; cursor: pointer; }
+.size-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.size-option > span:not(.ad-visually-hidden) { display: flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 8px 14px; border: 1px solid var(--ad-line); font: 500 14px / 1 var(--ad-font-sans); letter-spacing: .04em; transition: background var(--ad-dur-fast) var(--ad-ease), color var(--ad-dur-fast) var(--ad-ease), border-color var(--ad-dur-fast) var(--ad-ease); }
+.size-option:hover > span:not(.ad-visually-hidden) { border-color: var(--ad-muted); }
+.size-option input:checked + span { background: var(--ad-button-bg); border-color: var(--ad-button-bg); color: var(--ad-button-ink); }
+.size-option input:focus-visible + span { outline: 2px solid var(--ad-accent); outline-offset: 3px; }
+.size-option.unavailable { cursor: not-allowed; opacity: .4; }
+.size-option.unavailable > span { text-decoration: line-through; }
+
+.buy-box .ad-buy-submit { width: 100%; min-height: 56px; }
+.buy-box .ad-form-message { margin-top: -8px; }
+.buy-box .ad-form-message a { margin-left: 6px; text-decoration: underline; text-underline-offset: 4px; color: var(--ad-ink); }
+.buy-box .ad-form-message a:hover { color: var(--ad-accent); }
+
+/* on phones a bar keeps the price and the add button in reach once the form scrolls away */
+.purchase-dock { display: none; }
+@media (max-width: 760px) {
+  .purchase-dock[data-visible='true'] { position: fixed; inset: auto 0 0; z-index: 46; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px var(--ad-gutter) calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ad-line); background: var(--ad-bg); color: var(--ad-ink); box-shadow: 0 -8px 30px rgb(0 0 0 / .18); }
+  .purchase-dock > div { display: grid; gap: 2px; }
+  .purchase-dock strong { font: 400 24px / 1 var(--ad-font-serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .purchase-dock span { font-size: 11px; color: var(--ad-muted); }
+  .purchase-dock > .ad-button { width: auto; min-width: 150px; min-height: 48px; padding-inline: 18px; }
+}

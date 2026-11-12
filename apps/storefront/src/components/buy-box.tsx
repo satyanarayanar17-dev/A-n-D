@@ -7,6 +7,7 @@ import type { Variant } from '@/lib/commerce';
 import { money } from '@/lib/validation';
 import { availableVariantForSize, reconcileVariantSelection, variantSizeLabel } from '@/lib/buy-box-selection';
 import { useCart } from './cart-provider';
+import '@/styles/buy-box.css';
 
 export function BuyBox({ variants, initialSize = '', onSizeChange, onAdded }: { variants: Variant[]; initialSize?: string; onSizeChange?: (size: string) => void; onAdded?: () => void | Promise<void> }) {
   const { applyCart, openBag, beginMutation, endMutation, mutationPending } = useCart();
@@ -58,17 +59,17 @@ export function BuyBox({ variants, initialSize = '', onSizeChange, onAdded }: { 
   };
   return <><form ref={form} id={formId} action={action} className="buy-box" onSubmit={submit}>
     <div className="price-row"><p>{price ? money(price.priceWithTax, price.currencyCode) : 'Price unavailable'}</p><span>Sample price</span></div>
-    <fieldset disabled={busy || !variants.length}><legend>Choose a size</legend><div className="size-options">{variants.map(variant => {
+    {variants.length > 0 && <fieldset disabled={busy}><legend>Choose a size</legend><div className="size-options">{variants.map(variant => {
       const size = variantSizeLabel(variant);
       const unavailable = variant.stockLevel === 'OUT_OF_STOCK';
-      return <label key={variant.id} className={unavailable ? 'size-option unavailable' : 'size-option'}><input type="radio" name="id" value={variant.id} checked={selected === variant.id} onChange={() => { setSelected(variant.id); onSizeChange?.(size); }} disabled={unavailable} required /><span>{size}</span>{unavailable && <span className="sr-only">, unavailable</span>}</label>;
-    })}</div></fieldset>
+      return <label key={variant.id} className={unavailable ? 'size-option unavailable' : 'size-option'}><input type="radio" name="id" value={variant.id} checked={selected === variant.id} onChange={() => { setSelected(variant.id); onSizeChange?.(size); }} disabled={unavailable} required /><span>{size}</span>{unavailable && <span className="ad-visually-hidden">, unavailable</span>}</label>;
+    })}</div></fieldset>}
     <input type="hidden" name="quantity" value="1" />
-    <button ref={primary} className="primary-button" disabled={!active || busy || !variants.length}>{pending ? 'Adding to bag…' : !variants.length ? 'Currently unavailable' : active ? 'Add to bag' : 'Choose your size'}<span aria-hidden="true">↗</span></button>
-    <div className={`form-message ${state.ok ? 'success' : ''}`} role="status" aria-live="polite">{state.message}{state.ok && <> <Link href="/cart">View your bag →</Link></>}</div>
+    <button ref={primary} className="ad-button ad-button--primary ad-buy-submit" disabled={!active || busy || !variants.length}>{pending ? 'Adding to bag…' : !variants.length ? 'Currently unavailable' : active ? 'Add to bag' : 'Choose your size'}<span aria-hidden="true">↗</span></button>
+    <div className="ad-form-message" data-state={state.message ? (state.ok ? 'ok' : 'error') : undefined} role="status" aria-live="polite">{state.message}{state.ok && <> <Link href="/cart">View your bag →</Link></>}</div>
   </form><div className="purchase-dock" data-visible={showDock}>
     <div><strong>{price ? money(price.priceWithTax, price.currencyCode) : 'Price unavailable'}</strong><span>{active ? `Size ${variantSizeLabel(active)}` : 'Select your size'}</span></div>
-    <button type="button" aria-label={active ? 'Add selected piece to bag' : 'Choose a size for this piece'} disabled={busy || !variants.length} onClick={() => {
+    <button type="button" className="ad-button ad-button--primary" aria-label={pending || !variants.length ? undefined : active ? 'Add to bag, selected piece' : 'Choose size for this piece'} disabled={busy || !variants.length} onClick={() => {
       if (active) form.current?.requestSubmit(primary.current ?? undefined);
       else {
         const sizes = form.current?.querySelector('fieldset');

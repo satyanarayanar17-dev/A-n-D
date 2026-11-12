@@ -13,7 +13,7 @@ export function SizeTable({ caption }: { caption: string }) {
   return (
     <div className="ed-table-wrap" role="region" aria-label="Size chart" tabIndex={0} data-size-table={confirmed ? 'confirmed' : 'empty'}>
       <table className="ed-table">
-        <caption className="sr-only">{caption}</caption>
+        <caption className="ad-visually-hidden">{caption}</caption>
         <thead>
           <tr>
             <th scope="col">Size</th>

@@ -87,7 +87,7 @@ a.ad-line-name:hover { color: var(--ad-accent); }
 .ad-checkout { padding-bottom: clamp(48px, 7vw, 110px); }
 .ad-progress { display: flex; flex-wrap: wrap; gap: 8px clamp(14px, 3vw, 40px); margin: 0; padding: 18px 0; list-style: none; border-bottom: 1px solid var(--ad-line); font: 500 var(--ad-fs-label) / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; }
 .ad-progress li > a, .ad-progress li > span { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; text-decoration: none; color: var(--ad-muted); }
-.ad-progress li[data-state='todo'] > span { opacity: .55; }
+.ad-progress li[data-state='todo'] > span { opacity: .72; }
 .ad-progress li[data-state='active'] > a { color: var(--ad-ink); }
 .ad-progress li[data-state='done'] > a { color: var(--ad-accent); }
 .ad-progress-no { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 50%; font-size: 10px; letter-spacing: 0; }
@@ -99,7 +99,7 @@ a.ad-line-name:hover { color: var(--ad-accent); }
 .ad-step-no { display: inline-grid; place-items: center; min-width: 34px; height: 34px; border: 1px solid var(--ad-line); border-radius: 50%; font: 500 11px / 1 var(--ad-font-sans); letter-spacing: .06em; color: var(--ad-muted); }
 .ad-step[data-state='active'] .ad-step-no { background: var(--ad-ink); border-color: var(--ad-ink); color: var(--ad-bg); }
 .ad-step[data-state='done'] .ad-step-no { border-color: var(--ad-accent); color: var(--ad-accent); }
-.ad-step[data-state='todo'] .ad-step-head { opacity: .55; }
+.ad-step[data-state='todo'] .ad-step-head { opacity: .72; } /* upcoming steps stay readable: the step number keeps 4.5:1 */
 .ad-step-summary { padding-left: 50px; }
 .ad-step-body { padding-left: 50px; display: grid; gap: 14px; }
 .ad-step-aside { font-size: var(--ad-fs-small); color: var(--ad-muted); }

@@ -62,7 +62,7 @@ export default function OurStoryPage() {
             </p>
           </div>
           {drop && (
-            <div className="ed-stack" aria-label={`${drop.numberLabel}, ${drop.name}`}>
+            <div className="ed-stack" role="group" aria-label={`${drop.numberLabel}, ${drop.name}`}>
               <p className="ad-eyebrow ad-eyebrow--accent">{`${drop.numberLabel} · ${drop.name}`}</p>
               <ul className="ed-lines">
                 <li><span className="ad-eyebrow">Angels</span><strong>{drop.angelLine}</strong></li>

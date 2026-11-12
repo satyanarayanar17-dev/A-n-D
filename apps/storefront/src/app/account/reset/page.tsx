@@ -1,7 +1,30 @@
-import { PageShell } from '@/components/site/page-shell';
 import Link from 'next/link';
-import { ActionForm } from '@/components/action-form';
+import { AccountFormPage } from '@/components/account-form-page';
+import { StepForm } from '@/components/checkout/step-form';
+import { Field } from '@/components/checkout/fields';
 import { resetAction } from '../actions';
+
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Choose a new password', referrer: 'no-referrer' as const };
-export default async function ResetPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) { const { token } = await searchParams; return <PageShell landmark={false}><main id="main-content" className="customer-page narrow-page"><p className="eyebrow">A fresh start</p><h1>A new password.</h1><ActionForm action={resetAction} label="Reset password"><label>Reset token<input name="token" defaultValue={token?.slice(0, 1000) ?? ''} required maxLength={1000} autoComplete="off" spellCheck={false} /></label><label>New password <span className="field-note">12+ characters</span><input name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={72} /></label></ActionForm><Link className="text-link" href="/account">Back to account ↗</Link></main></PageShell>; }
+
+export default async function ResetPage({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
+  const { token } = await searchParams;
+  const given = typeof token === 'string' ? token.slice(0, 1000) : '';
+  return (
+    <AccountFormPage
+      eyebrow="A fresh start"
+      title={<>A new <em>password.</em></>}
+      lead="Choose a password for your account. It needs at least 12 characters."
+      footer={<><Link className="ad-text-link" href="/account/forgot">Request a new reset message</Link><Link className="ad-text-link" href="/account">Back to your account</Link></>}
+    >
+      <StepForm action={resetAction} label="Reset password">
+        <div className="ad-form-grid">
+          {given
+            ? <input type="hidden" name="token" value={given} />
+            : <Field id="reset-token" label="Reset token" wide><input id="reset-token" name="token" required maxLength={1000} autoComplete="off" spellCheck={false} /></Field>}
+          <Field id="reset-password" label="New password" wide hint="At least 12 characters."><input id="reset-password" name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={72} /></Field>
+        </div>
+      </StepForm>
+    </AccountFormPage>
+  );
+}

@@ -4,7 +4,9 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GARMENT_HOOK, GARMENT_RAIL_Y, WARDROBE_SPAN, wardrobePresentation } from '@/lib/wardrobe-presentation';
-import type { Realm, GarmentView } from '@/lib/wardrobe-state';
+import type { Realm } from '@/lib/side';
+import type { GarmentView } from '@/lib/wardrobe-state';
+import '@/styles/scene.css';
 
 export type ScenePiece = { id: string; model: string | null; offset: number };
 type Props = {

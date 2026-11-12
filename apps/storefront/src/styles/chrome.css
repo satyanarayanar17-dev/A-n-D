@@ -89,3 +89,8 @@
   .ad-footer-letter { grid-template-columns: 1fr; }
   .ad-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* the smallest phones (320 px): the checkout header keeps its full wordmark beside the bag by setting it a little tighter */
+@media (max-width: 359px) {
+  .ad-header[data-chrome='minimal'] .ad-brand { gap: 8px; }
+  .ad-header[data-chrome='minimal'] .ad-wordmark { font-size: 13px; letter-spacing: .06em; }
+}

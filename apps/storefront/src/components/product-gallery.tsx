@@ -8,9 +8,9 @@ import { TextureDetail } from './texture-detail';
 import { useCart } from './cart-provider';
 import { useMouseRotation } from './use-mouse-rotation';
 import type { GarmentAsset } from '@/lib/garment-assets';
-import { normalizeGarmentView, type GarmentView, type Realm } from '@/lib/wardrobe-state';
-import './wardrobe.css';
-import './product-gallery.css';
+import { normalizeGarmentView, type GarmentView } from '@/lib/wardrobe-state';
+import type { Realm } from '@/lib/side';
+import '@/styles/gallery.css';
 
 const Scene = dynamic(() => import('./wardrobe-scene').then(module => module.WardrobeScene), { ssr: false });
 const views = [{ id: '3d', label: '3D' }, { id: 'front', label: 'Front' }, { id: 'back', label: 'Back' }, { id: 'texture', label: 'Texture' }] as const;
@@ -93,8 +93,8 @@ export function ProductGallery({ title, front, back, asset, realm = 'angels' }: 
   const original = view === 'texture' ? asset?.artwork ?? front : view === 'back' ? back : front;
   const imageLabel = view === 'texture' ? 'fabric and print texture detail' : `${view === 'back' ? 'back' : 'front'} view`;
 
-  return <div className="product-gallery dimensional-gallery four-view-gallery" data-view={view} data-ready={ready} data-realm={realm} data-dragging={dragging}>
-    <span className="eyebrow gallery-note">A closer look</span>
+  return <div className="four-view-gallery" data-view={view} data-ready={ready} data-realm={realm} data-dragging={dragging}>
+    <span className="ad-eyebrow ad-gallery-note">A closer look</span>
     <div className="product-view-stage" id={panelId} role="group" aria-label={`${title}, ${view === '3d' ? 'interactive 3D view' : imageLabel}`}
       aria-describedby={view === '3d' ? helpId : undefined} tabIndex={view === '3d' ? 0 : -1}
       data-interactive={interactive} data-rotation={Math.round(rotation)}
@@ -106,22 +106,22 @@ export function ProductGallery({ title, front, back, asset, realm = 'angels' }: 
         event.preventDefault(); event.stopPropagation();
         setRotation(previous => previous + (event.key === 'ArrowLeft' ? -15 : 15));
       }}>
-      <div className="product-stage-atmosphere" aria-hidden="true"><span /><span /><span /></div>
+      <div className="ad-gallery-glow" aria-hidden="true"><span /><span /><span /></div>
       {asset && <Scene standalone pieces={[{ id: asset.id, model: asset.model, offset: 0 }]} activeId={asset.id} realm={realm} focused view={view}
         rotation={rotation} paused={view !== '3d' || bagOpen} onStatus={onStatus} />}
       <div className="gallery-poster">{view === 'texture' ? <TextureDetail key={asset?.id ?? title} rendered={poster} original={original} title={title} /> : <GarmentPoster rendered={poster} original={original} alt={`${title}, ${imageLabel}`}
         width="800" height="1000" fetchPriority="high" draggable={false} />}</div>
     </div>
-    <div className="gallery-tools">
-      <div className="view-switch product-view-tabs" role="group" aria-label="Product views">
+    <div className="ad-gallery-tools">
+      <div className="product-view-tabs" role="group" aria-label="Product views">
         {views.map(item => <button type="button" key={item.id} aria-pressed={view === item.id} aria-controls={panelId}
           disabled={item.id === 'back' && !back && !asset?.back} onClick={() => changeView(item.id)}>{item.label}</button>)}
       </div>
-      <p id={helpId} className="product-interaction-note" aria-live="polite">{view === '3d'
-        ? ready ? <><span className="mouse-rotation-hint">Move your mouse to explore 360°</span><span className="touch-rotation-hint">Swipe to explore 360°</span><span className="sr-only">. Use Left and Right arrow keys when the model is focused.</span></>
+      <p id={helpId} className="ad-gallery-hint" aria-live="polite">{view === '3d'
+        ? ready ? <><span className="ad-hint-mouse">Move your mouse to explore 360°</span><span className="ad-hint-touch">Swipe to explore 360°</span><span className="ad-visually-hidden">. Use Left and Right arrow keys when the model is focused.</span></>
           : status === 'loading' ? 'Preparing the 3D view. You can explore the images now.' : '3D is unavailable. Explore the front, back and texture images.'
         : view === 'texture' ? 'Fabric and print, up close.' : `${view === 'back' ? 'Back' : 'Front'} view`}</p>
-      <p className="image-note">{asset ? 'Design visualization · Illustrative fit and fabric' : 'Product imagery preview'}</p>
+      <p className="ad-gallery-credit">{asset ? 'Design visualization · Illustrative fit and fabric' : 'Product imagery preview'}</p>
     </div>
   </div>;
 }

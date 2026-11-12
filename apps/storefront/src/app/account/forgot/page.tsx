@@ -1,6 +1,25 @@
-import { PageShell } from '@/components/site/page-shell';
 import Link from 'next/link';
-import { ActionForm } from '@/components/action-form';
+import { AccountFormPage } from '@/components/account-form-page';
+import { StepForm } from '@/components/checkout/step-form';
+import { Field } from '@/components/checkout/fields';
 import { forgotAction } from '../actions';
+
 export const metadata = { title: 'Reset your password' };
-export default function ForgotPage() { return <PageShell landmark={false}><main id="main-content" className="customer-page narrow-page"><p className="eyebrow">Return to your space</p><h1>Forgot your password?</h1><p>Enter your account email to request a reset message.</p><ActionForm action={forgotAction} label="Request reset"><label>Email address<input name="emailAddress" type="email" required maxLength={254} autoComplete="email" /></label></ActionForm><p className="purchase-note">Messages are written to the private local email outbox for an administrator to retrieve. No external email is sent.</p><Link className="text-link" href="/account/reset-password">Enter a reset token ↗</Link><Link className="text-link" href="/account">Back to sign in ↗</Link></main></PageShell>; }
+
+export default function ForgotPage() {
+  return (
+    <AccountFormPage
+      eyebrow="Return to your space"
+      title={<>Forgot your <em>password?</em></>}
+      lead="Enter your account email to request a reset message."
+      footer={<><Link className="ad-text-link" href="/account/reset-password">Enter a reset token</Link><Link className="ad-text-link" href="/account">Back to sign in</Link></>}
+    >
+      <StepForm action={forgotAction} label="Request reset">
+        <div className="ad-form-grid">
+          <Field id="forgot-email" label="Email address" wide><input id="forgot-email" name="emailAddress" type="email" required maxLength={254} autoComplete="email" /></Field>
+        </div>
+      </StepForm>
+      <p className="ad-muted ad-fine">Messages are written to the private local email outbox for an administrator to retrieve. No external email is sent.</p>
+    </AccountFormPage>
+  );
+}

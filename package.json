@@ -18,6 +18,7 @@
     "assets:texture": "node tools/blender/render-texture-studies.mjs",
     "verify:3d": "node tools/verify-garments.mjs",
     "verify:source": "node tools/verify-source.mjs",
+    "content:tbc": "node tools/content-tbc.mjs",
     "assets:brand": "node tools/brand/run.mjs",
     "assets:lookbook": "node tools/lookbook/make-standins.mjs",
     "db:start": "node tools/local-database.mjs start",
@@ -33,10 +34,10 @@
     "dev:mock": "node tools/mock-razorpay.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.e2e.json",
     "typecheck:dashboard": "node apps/commerce/src/plugins/operations-dashboard/check-types.mjs",
-    "test": "node --test tools/tests/*.test.mjs && npm run test --workspaces --if-present && node --experimental-strip-types --test apps/commerce/src/plugins/operations-dashboard/operations-model.test.mjs",
+    "test": "node --test tools/tests/*.test.mjs && npm run test --workspaces --if-present && node --experimental-strip-types --test apps/commerce/src/plugins/operations-dashboard/operations-model.test.mjs apps/commerce/src/plugins/operations-dashboard/community-model.test.mjs",
     "test:e2e": "playwright test",
-    "test:e2e:api": "playwright test tests/e2e/commerce-api.spec.ts tests/e2e/guest-checkout.spec.ts tests/e2e/razorpay-mock.spec.ts tests/e2e/mail-marketing.spec.ts",
-    "test:wardrobe": "playwright test tests/e2e/wardrobe.spec.ts tests/e2e/wardrobe-reference.spec.ts",
+    "test:e2e:api": "playwright test tests/e2e/commerce-api.spec.ts tests/e2e/guest-checkout.spec.ts tests/e2e/razorpay-mock.spec.ts tests/e2e/mail-marketing.spec.ts tests/e2e/community.spec.ts tests/e2e/community-moderation.spec.ts",
+    "test:wardrobe": "playwright test tests/e2e/worlds.spec.ts tests/e2e/product-four-views.spec.ts --project=desktop",
     "test:wardrobe:offline": "node tools/check-offline-wardrobe.mjs",
     "db:migrate": "npm run db:migrate --workspace @angels-demons/commerce",
     "db:check-drift": "npm run db:check-drift --workspace @angels-demons/commerce",
@@ -45,6 +46,7 @@
     "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.64.1",
     "concurrently": "9.2.5",
     "sharp": "0.35.5"
