@@ -292,7 +292,7 @@ scene('members-vote', 'Votes', async page => {
   await page.goto(base + '/after-hours/vote', { waitUntil: 'load' });
   await chapter(page, 'Vote on what comes next', 'One voice each; results once you have voted', 2000);
   await soft(async () => {
-    const card = page.locator('article, section').filter({ has: page.getByRole('button', { name: /Cast my vote/ }) }).first();
+    const card = page.locator('form').filter({ has: page.getByRole('button', { name: /Cast my vote/ }) }).first();
     await glide(page, card.getByRole('radio').first(), { click: true }); await pause(700);
     await glide(page, card.getByRole('button', { name: /Cast my vote/ }), { click: true }); await pause(2200);
   });
@@ -334,7 +334,17 @@ scene('members-discuss', 'Discussions', async page => {
   await chapter(page, 'Talk it through', 'Threads with one level of replies, and a way to report', 2000);
   await tour(page, { screens: 2, dwell: 900, back: true });
   await soft(async () => {
-    await glide(page, page.locator('main a[href^="/after-hours/discuss/"]').first(), { click: true });
+    const existing = page.locator('main a[href^="/after-hours/discuss/"]');
+    if (await existing.count()) await glide(page, existing.first(), { click: true });
+    else {
+      // an empty community: start the first thread, as a member would
+      await glide(page, page.locator('#start summary'), { click: true }); await pause(700);
+      const form = page.getByTestId('thread-form');
+      await soft(async () => { await form.getByLabel('Topic').selectOption('STYLING'); });
+      await type(form.getByLabel('Title', { exact: true }), 'What should the next drop ask?');
+      await type(form.getByLabel('Your message'), 'The last one asked who we are. What do you want a drop to answer?');
+      await glide(page, page.getByRole('button', { name: /Start the thread/ }), { click: true });
+    }
     await page.waitForURL('**/after-hours/discuss/**', { timeout: 30_000 }); await pause(1500);
     await type(page.getByLabel('Join the conversation'), 'That is the part I keep coming back to.');
     await glide(page, page.getByRole('button', { name: /Post reply/ }), { click: true }); await pause(2200);
