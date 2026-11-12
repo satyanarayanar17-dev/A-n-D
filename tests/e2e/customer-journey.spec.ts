@@ -19,11 +19,12 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   await signup.getByLabel('First name').fill('Maya');
   await signup.getByLabel('Last name').fill('Local Test');
   await signup.getByLabel('Email address').fill(email);
-  await signup.getByLabel('Password', { exact: true }).fill(customerPassword);
+  await expect(signup.getByLabel('Password', { exact: true })).toHaveCount(0); // chosen at the emailed link, never at registration
   await signup.getByRole('button', { name: 'Create account', exact: true }).click();
-  await expect(signup.getByRole('status')).toContainText('verification message');
+  await expect(signup.getByRole('status')).toContainText('link to choose your password');
   await page.goto(await messageUrl(admin, email, '/account/verify'));
-  await page.getByRole('button', { name: 'Verify account', exact: true }).click();
+  await page.getByLabel('New password').fill(customerPassword);
+  await page.getByRole('button', { name: 'Activate my account', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello, Maya');
   await page.locator('#profile').getByLabel('First name').fill('Maya Updated');
   await page.getByRole('button', { name: 'Save profile', exact: true }).click();
@@ -38,11 +39,6 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   await newAddress.getByLabel('Default shipping address').check();
   await newAddress.getByRole('button', { name: 'Save address', exact: true }).click();
   await expect(page.locator('#addresses summary').first()).toContainText('Test City');
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: width < 760 ? 844 : 1000 });
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: `eed/design-review/eclipse-implementation/signed-in-account-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
-  }
   await page.setViewportSize({ width: 390, height: 844 }); await checkLayout(page);
   await page.screenshot({ path: 'test-results/account-mobile.png' });
 
@@ -61,22 +57,25 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   await page.locator('.buy-box input[type=radio]:enabled').first().check();
   await page.getByRole('button', { name: 'Add to bag', exact: true }).click();
   await expect(page.locator('.buy-box [role=status]')).toContainText('Added to your bag');
-  await page.getByRole('dialog').getByRole('link', { name: 'View your bag', exact: true }).click();
-  await page.getByRole('link', { name: /Continue to checkout/ }).click();
-  await page.getByRole('button', { name: 'Use saved address', exact: true }).click();
-  await expect(page.locator('.address-summary').first()).toContainText('Test City');
-  await page.getByRole('button', { name: 'Confirm delivery', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Simulate decline', exact: true })).toBeEnabled();
+  await page.getByRole('dialog').getByRole('link', { name: 'View bag', exact: true }).click();
+  await page.getByRole('link', { name: /^Checkout/ }).click();
+  // a signed-in customer's contact step is already done, and their saved address is offered
+  await expect(page.locator('#checkout-contact')).toContainText('Signed in to your account');
+  await page.getByRole('button', { name: 'Use this saved address', exact: true }).click();
+  await expect(page.locator('#checkout-address .ad-address')).toContainText('Test City');
+  await page.locator('#checkout-delivery').getByRole('button', { name: /Continue to payment/ }).click();
+  const payPanel = page.locator('#checkout-payment');
+  await expect(payPanel.getByRole('button', { name: /^Pay ₹/ })).toBeEnabled();
   await checkLayout(page);
   await page.screenshot({ path: 'test-results/checkout-mobile.png' });
-  await page.getByRole('button', { name: 'Simulate decline', exact: true }).click();
-  await expect(page.locator('.simulator-panel [role=status]')).toContainText('declined');
+  await payPanel.getByText('Developer: test a failed payment').click();
+  await payPanel.getByRole('button', { name: 'Simulate a declined payment' }).click();
+  await expect(payPanel.getByRole('status').filter({ hasText: /declined this payment/ })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('button', { name: /Start a new simulation attempt/ })).toBeVisible();
-  await page.getByRole('button', { name: /Start a new simulation attempt/ }).click();
-  await page.getByRole('button', { name: 'Simulate successful payment', exact: true }).click();
-  await expect(page).toHaveURL(/\/account\/orders\/[^/?]+\?confirmed=local/);
-  await expect(page.locator('.order-confirmation')).toContainText('No real payment');
+  await page.locator('#checkout-payment').getByRole('button', { name: /^Pay ₹/ }).click();
+  await expect(page).toHaveURL(/\/order\/[^/?]+$/, { timeout: 45_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Thank you');
+  await expect(page.locator('.ad-claim')).toHaveCount(0); // an account holder has nothing to claim
   const code = new URL(page.url()).pathname.split('/').at(-1)!;
   const cookie = (await context.cookies()).find(item => item.name === 'ad-cart')!;
   expect(Boolean(cookie?.httpOnly)).toBe(true);
@@ -85,6 +84,8 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   const order = await readOrder(customer, code);
   const tracking = await fulfill(admin, order);
   await page.reload();
+  await expect(page.getByTestId('order-status')).toHaveText('Delivered');
+  await page.goto(`/account/orders/${code}`);
   await expect(page.locator('.tracking-card').filter({ hasText: tracking })).toContainText('Delivered');
   await page.getByLabel('Reason for return').fill('This is a local browser return workflow test.');
   await page.getByRole('button', { name: 'Request a return', exact: true }).click();
@@ -96,10 +97,6 @@ test('customer completes signup, recovery, purchase, delivery and return in the 
   await expect(page.locator('.refund-record')).toContainText('Settled');
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 }); await checkLayout(page);
-    if (width === 390 || width === 1440) {
-      await page.evaluate(() => { (document.activeElement as HTMLElement | null)?.blur(); scrollTo(0, 0); });
-      await page.screenshot({ path: `eed/design-review/eclipse-implementation/order-${width}.png`, fullPage: true, style: 'nextjs-portal{display:none}.skip-link:not(:focus){visibility:hidden}' });
-    }
   }
   await page.screenshot({ path: 'test-results/order-desktop.png' });
   const response = await context.request.get(`/account/orders/${code}`);
@@ -130,7 +127,7 @@ test('administrator uses live operations, private inbox and return review', asyn
   await expect(inbox.locator('details').first()).toBeVisible();
   await inbox.locator('summary').first().click();
   const link = inbox.getByRole('link', { name: 'Open local account link' }).first();
-  await expect(link).toHaveAttribute('href', /^http:\/\/127\.0\.0\.1:3000\/account\/(verify|reset-password)\?token=/);
+  await expect(link).toHaveAttribute('href', /^http:\/\/127\.0\.0\.1:3000\/(account\/(verify|reset-password)\?token=|order\/[A-Za-z0-9_-]+\?t=)/);
   await page.getByRole('button', { name: 'Hide messages', exact: true }).click();
   await expect(page.getByLabel('Filter latest 50 messages')).toHaveCount(0);
   const returns = await admin.query('{localReturnRequests(take:100){id status reason}}');
@@ -156,8 +153,8 @@ test('admin publication, price and artwork changes reach the storefront', async 
     const assetId = assets.assets.items[0].id;
     const name = `Local published test ${fixture.productId}`;
     await admin.query('mutation($input:UpdateProductInput!){updateProduct(input:$input){id}}', { input: { id: fixture.productId, translations: [{ languageCode: 'en', name, description: 'A published test product managed through the commerce admin.' }], customFields: { realm: 'demons', fixtureOnly: true }, featuredAssetId: assetId, assetIds: [assetId] } });
-    await page.goto('/collections?realm=demons');
-    await expect(page.locator('.product-card').filter({ hasText: name })).toBeVisible();
+    await page.goto('/shop?side=demons');
+    await expect(page.locator('.ad-piece').filter({ hasText: name })).toBeVisible();
     await page.goto(`/products/${fixture.slug}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
     await expect(page.locator('.buy-box .price-row')).toContainText('1,200');
@@ -168,13 +165,13 @@ test('admin publication, price and artwork changes reach the storefront', async 
     await page.getByRole('radio').first().check();
     await page.getByRole('button', { name: 'Add to bag', exact: true }).click();
     await expect(page.locator('.buy-box [role=status]')).toContainText('Added to your bag');
-    await page.getByRole('dialog').getByRole('link', { name: 'View your bag', exact: true }).click();
-    await expect(page.locator('.bag-line')).toContainText(name);
-    await page.locator('.remove-item').click();
-    await expect(page.locator('.empty-bag')).toBeVisible();
+    await page.getByRole('dialog').getByRole('link', { name: 'View bag', exact: true }).click();
+    await expect(page.locator('.ad-cart-line')).toContainText(name);
+    await page.locator('.ad-qty-remove').click();
+    await expect(page.locator('.ad-empty--bag')).toBeVisible();
     await admin.query('mutation($input:UpdateProductInput!){updateProduct(input:$input){id}}', { input: { id: fixture.productId, enabled: false } });
-    await page.goto('/collections?realm=demons');
-    await expect(page.locator('.product-card').filter({ hasText: name })).toHaveCount(0);
+    await page.goto('/shop?side=demons');
+    await expect(page.locator('.ad-piece').filter({ hasText: name })).toHaveCount(0);
     const response = await page.goto(`/products/${fixture.slug}`);
     expect(response?.status()).toBe(404);
   } finally {

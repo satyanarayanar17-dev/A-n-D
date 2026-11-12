@@ -70,6 +70,7 @@ a.ad-piece-other:hover { background: color-mix(in srgb, var(--ad-ink) 5%, transp
 .ad-drop-tile-lines { display: grid; gap: 4px; font: 400 clamp(17px, 1.6vw, 22px) / 1.3 var(--ad-font-serif); }
 .ad-drop-tile-lines .ad-pair-side { display: inline-block; min-width: 5.2em; font-family: var(--ad-font-sans); }
 .ad-nextdrop { border-top: 1px solid var(--ad-line); }
+.ad-nextdrop-notify { max-width: 560px; margin-top: 12px; }
 
 @media (max-width: 960px) {
   .ad-toolbar { grid-template-columns: 1fr 1fr; }

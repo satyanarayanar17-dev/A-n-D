@@ -58,9 +58,9 @@ test('offline products come from the catalogue with the same overlay names and s
 
 test('bag and order lines carry a display name, side, drop and pair', () => {
   const line = { productVariant: { product: { slug: 'demons-wicked', name: 'Wicked Symmetry', customFields: { legacyId: 'demons-wicked', realm: 'demons' } } } };
-  assert.deepEqual(describeLine(index, line), { name: 'Dark Symmetry', side: 'demons', dropLabel: 'Drop 02 · Identity', pairName: 'Symmetry' });
+  assert.deepEqual(describeLine(index, line), { name: 'Dark Symmetry', side: 'demons', dropLabel: 'Drop 02 · Identity', pairName: 'Symmetry', otherSide: { slug: 'angels-halo', name: 'Gilded Symmetry' } });
   const renamed = { productVariant: { product: { slug: 'demons-wicked', name: 'Dark Symmetry, edited', customFields: { legacyId: 'demons-wicked', realm: 'demons' } } } };
   assert.equal(describeLine(index, renamed).name, 'Dark Symmetry, edited');
   const fixture = { productVariant: { product: { slug: 'angels-e2e-extra', name: 'Fixture', customFields: null } } };
-  assert.deepEqual(describeLine(index, fixture), { name: 'Fixture', side: 'angels', dropLabel: null, pairName: null });
+  assert.deepEqual(describeLine(index, fixture), { name: 'Fixture', side: 'angels', dropLabel: null, pairName: null, otherSide: null });
 });

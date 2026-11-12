@@ -1,108 +1,206 @@
-import { PageShell } from '@/components/site/page-shell';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 import { catalog } from '@angels-demons/catalog';
-import { ActionForm } from '@/components/action-form';
-import { AddressFields } from '@/components/address-fields';
-import { PaymentSimulator } from '@/components/payment-simulator';
-import { ProductImage } from '@/components/product-image';
-import { CheckoutSummary } from '@/components/checkout-summary';
-import { getCustomer, getCheckout } from '@/lib/customer';
+import { PageShell } from '@/components/site/page-shell';
+import { Fact } from '@/components/ui/fact';
+import { StepForm } from '@/components/checkout/step-form';
+import { AddressFieldset, Field } from '@/components/checkout/fields';
+import { Progress, Step, type StepState } from '@/components/checkout/step';
+import { SummaryShell } from '@/components/checkout/summary';
+import { OrderLines, type SummaryLine } from '@/components/checkout/order-lines';
+import { PaymentPanel } from '@/components/checkout/payment-panel';
+import { getCheckout, getCustomer } from '@/lib/customer';
+import { getPaymentConfig } from '@/lib/checkout-api';
 import { orderProductImage } from '@/lib/product-data';
+import { sizeLabel } from '@/lib/order-lines';
+import { BUILT_PHASE } from '@/lib/site-map';
 import { money } from '@/lib/validation';
-import { checkoutAddressAction, shippingAction } from './actions';
+import { checkoutAddressAction, contactAction, shippingAction } from './actions';
+import '@/styles/pages/purchase.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Checkout' };
 
 export default async function CheckoutPage() {
-  const { customer, online: accountOnline } = await getCustomer();
-  if (accountOnline && !customer?.user?.verified) redirect('/account?next=/checkout');
-  const { order, methods, countries, online } = await getCheckout();
-  const hasAddress = !!order?.shippingAddress?.streetLine1;
-  const hasDelivery = !!order?.shippingLines.length;
-  const currentStep = !hasAddress ? 1 : !hasDelivery ? 2 : 3;
+  const [account, checkout, config] = await Promise.all([getCustomer(), getCheckout(), getPaymentConfig()]);
+  const { customer } = account;
+  const { order, methods, countries, online } = checkout;
 
-  return <PageShell chrome="minimal" landmark={false}><main id="main-content" className="customer-page checkout-page">
-    <div className="section-heading">
-      <div><p className="eyebrow">Checkout</p><h1>Make it <em>yours.</em></h1></div>
-      <Link href="/cart" className="text-link">Back to your bag ↗</Link>
-    </div>
-    {!online || !accountOnline ? <div className="empty-bag">
-      <h2>Checkout is taking a moment.</h2><p>The shop could not be reached. No payment result has been confirmed.</p>
-      <a className="primary-button" href="/checkout">Try again ↗</a>
-    </div> : !order?.lines.length ? <div className="empty-bag">
-      <h2>Your bag is empty.</h2><p>If you just completed a simulation, your order will appear in your account.</p>
-      <Link className="primary-button" href="/account#orders">View your orders ↗</Link>
-      <Link href="/collections">Explore the collection</Link>
-    </div> : <>
-      <ol className="checkout-progress" aria-label="Checkout progress">
-        <li><a href="#checkout-address" aria-current={currentStep === 1 ? 'step' : undefined}><span className="step-number">01</span>Address</a></li>
-        <li><a href="#checkout-delivery" aria-current={currentStep === 2 ? 'step' : undefined}><span className="step-number">02</span>Delivery</a></li>
-        <li><a href="#checkout-review" aria-current={currentStep === 3 ? 'step' : undefined}><span className="step-number">03</span>Review</a></li>
-      </ol>
-      <div className="checkout-layout">
-        <div className="checkout-steps">
-          <section className="checkout-step" id="checkout-address" aria-labelledby="address-heading">
-            <p className="eyebrow">01 / Address</p><h2 id="address-heading">A place to arrive.</h2>
-            <p className="muted-copy">Signed in as {customer?.emailAddress}. For this local preview, the shipping address is also the billing address.</p>
-            {order.state === 'AddingItems' ? <>
-              {customer?.addresses.length ? <ActionForm action={checkoutAddressAction} label="Use saved address">
-                <label>Saved address<select name="savedAddressId" defaultValue={customer.addresses.find(item => item.defaultShippingAddress)?.id ?? customer.addresses[0].id}>
-                  {customer.addresses.map(item => <option key={item.id} value={item.id}>{item.fullName} · {item.streetLine1} · {item.city}</option>)}
-                </select></label>
-              </ActionForm> : null}
-              <details className="product-disclosure" open={!hasAddress}>
-                <summary>{hasAddress ? 'Edit shipping address' : 'Enter a shipping address'}<span>+</span></summary>
-                <ActionForm action={checkoutAddressAction} label="Save checkout address">
-                  <AddressFields countries={countries} values={order.shippingAddress ? { ...order.shippingAddress } : { fullName: `${customer?.firstName ?? ''} ${customer?.lastName ?? ''}` }} prefix="checkout" />
-                </ActionForm>
-              </details>
-            </> : <p className="muted-copy">The address is locked while this order awaits a simulation result.</p>}
-            {hasAddress && <address className="address-summary">
-              {order.shippingAddress!.fullName}<br />{order.shippingAddress!.streetLine1}<br />
-              {order.shippingAddress!.city}, {order.shippingAddress!.province} {order.shippingAddress!.postalCode}<br />{order.shippingAddress!.country}
-            </address>}
-          </section>
-          <section className="checkout-step" id="checkout-delivery" aria-labelledby="delivery-heading">
-            <p className="eyebrow">02 / Delivery</p><h2 id="delivery-heading">The journey to you.</h2>
-            {!hasAddress ? <p className="muted-copy">Save an address to choose delivery.</p>
-              : order.state !== 'AddingItems' && hasDelivery ? <p>{order.shippingLines[0].shippingMethod.name}</p>
-              : methods.length ? <ActionForm action={shippingAction} label="Confirm delivery">
-                <fieldset className="delivery-options"><legend>Available delivery methods</legend>
-                  {methods.map(method => <label key={method.id}>
-                    <input type="radio" name="shippingMethodId" value={method.id} defaultChecked={order.shippingLines[0]?.shippingMethod.id === method.id || methods.length === 1} required />
-                    <span>{method.name}<small>{money(method.priceWithTax, order.currencyCode)} · Local delivery fixture</small></span>
-                  </label>)}
-                </fieldset>
-              </ActionForm> : <p className="muted-copy">No delivery method is available for this address.</p>}
-          </section>
-          <section className="checkout-step" id="checkout-review" aria-label="Review and local simulation">
-            <p className="eyebrow">03 / Review & local simulation</p>
-            {hasAddress && hasDelivery ? <PaymentSimulator orderId={order.id} orderCode={order.code} />
-              : <p className="muted-copy">Save your address and confirm delivery before starting the payment simulation.</p>}
-          </section>
-        </div>
-        <CheckoutSummary quantity={order.totalQuantity} total={money(order.totalWithTax, order.currencyCode)}>
-          <p className="eyebrow">Your selection</p><h2>{order.totalQuantity} {order.totalQuantity === 1 ? 'piece' : 'pieces'}.</h2>
-          <div className="checkout-summary-lines">{order.lines.map(line => <div className="checkout-line" key={line.id}>
-            <Link className="checkout-line-art" href={`/products/${line.productVariant.product.slug}`} tabIndex={-1} aria-hidden="true">
-              <ProductImage source={orderProductImage(line.productVariant.product, line.featuredAsset, catalog)} alt="" width="90" height="110" />
-            </Link>
-            <div className="checkout-line-copy">
-              <Link href={`/products/${line.productVariant.product.slug}`}>{line.productVariant.product.name}</Link>
-              <span>{line.productVariant.name} · Qty {line.quantity}</span>
-              <strong>{money(line.linePriceWithTax, order.currencyCode)}</strong>
+  if (!online) {
+    return (
+      <PageShell chrome="minimal" landmark={false}>
+        <main id="main-content" className="ad-container ad-checkout">
+          <div className="ad-empty" role="status">
+            <h1 className="ad-h1">Checkout is <em>taking a moment.</em></h1>
+            <p className="ad-muted">The shop could not be reached. Nothing has been charged and your bag has not changed.</p>
+            <a className="ad-button ad-button--primary" href="/checkout">Try again <span aria-hidden="true">↗</span></a>
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+  if (!order?.lines.length) {
+    return (
+      <PageShell chrome="minimal" landmark={false}>
+        <main id="main-content" className="ad-container ad-checkout">
+          <div className="ad-empty">
+            <p className="ad-eyebrow ad-eyebrow--accent">Checkout</p>
+            <h1 className="ad-h1">Your bag is <em>empty.</em></h1>
+            <p className="ad-muted">Choose a piece first. If you have just paid, your confirmation is on its way to your email, and you can look an order up with its number.</p>
+            <div className="ad-empty-actions">
+              <Link className="ad-button ad-button--primary" href="/shop">Shop all <span aria-hidden="true">↗</span></Link>
+              <Link className="ad-button" href="/track">Find an order</Link>
             </div>
-          </div>)}</div>
-          <dl>
-            <div><dt>Items</dt><dd>{money(order.subTotalWithTax, order.currencyCode)}</dd></div>
-            <div><dt>Delivery</dt><dd>{hasDelivery ? money(order.shippingWithTax, order.currencyCode) : 'Choose a method'}</dd></div>
-            <div className="checkout-total"><dt>Total</dt><dd>{money(order.totalWithTax, order.currencyCode)}</dd></div>
-          </dl>
-          <p className="purchase-note">Prices, taxes, inventory and delivery are local test fixtures. All totals are calculated by the commerce server. No real order is placed.</p>
-        </CheckoutSummary>
-      </div>
-    </>}
-  </main></PageShell>;
+          </div>
+        </main>
+      </PageShell>
+    );
+  }
+
+  const awaiting = order.state !== 'AddingItems';
+  const hasContact = !!order.customer;
+  const hasAddress = !!order.shippingAddress?.streetLine1;
+  const hasDelivery = order.shippingLines.length > 0;
+  const stateOf = (done: boolean, ready: boolean): StepState => done ? 'done' : ready ? 'active' : 'todo';
+  const states = {
+    contact: stateOf(hasContact, true),
+    address: stateOf(hasAddress, hasContact),
+    delivery: stateOf(hasDelivery, hasAddress),
+    payment: stateOf(false, hasContact && hasAddress && hasDelivery),
+  };
+  const lines: SummaryLine[] = order.lines.map(line => ({
+    id: line.id,
+    href: `/products/${encodeURIComponent(line.productVariant.product.slug)}`,
+    image: orderProductImage(line.productVariant.product, line.featuredAsset, catalog),
+    name: line.display?.name ?? line.productVariant.product.name,
+    side: line.display?.side ?? null,
+    drop: line.display?.dropLabel ?? null,
+    variant: sizeLabel(line.productVariant.name),
+    quantity: line.quantity,
+    price: money(line.linePriceWithTax, order.currencyCode),
+  }));
+  const contactName = order.customer ? `${order.customer.firstName} ${order.customer.lastName}`.trim() : '';
+  const savedAddress = customer?.addresses.find(item => item.defaultShippingAddress) ?? customer?.addresses[0];
+  const legal = BUILT_PHASE >= 5;
+
+  return (
+    <PageShell chrome="minimal" landmark={false}>
+      <main id="main-content" className="ad-container ad-checkout">
+        <header className="ad-checkout-head">
+          <div>
+            <p className="ad-eyebrow ad-eyebrow--accent">Checkout</p>
+            <h1 className="ad-h1">Make it <em>yours.</em></h1>
+          </div>
+          <Link className="ad-link" href="/cart">← Back to your bag</Link>
+        </header>
+        <Progress steps={[
+          { id: 'checkout-contact', label: 'Contact', state: states.contact },
+          { id: 'checkout-address', label: 'Address', state: states.address },
+          { id: 'checkout-delivery', label: 'Delivery', state: states.delivery },
+          { id: 'checkout-payment', label: 'Payment', state: states.payment },
+        ]} />
+        <div className="ad-checkout-grid">
+          <div className="ad-steps">
+            <Step id="checkout-contact" index={1} title="Contact" state={states.contact}
+              summary={hasContact ? <p><strong>{contactName}</strong><br />{order.customer!.emailAddress}{customer ? <><br /><span className="ad-muted">Signed in to your account</span></> : null}</p> : <p className="ad-muted">No account needed. We use this to send your order confirmation.</p>}>
+              {!hasContact && !awaiting ? (
+                <>
+                  <StepForm action={contactAction} label="Continue to address">
+                    <div className="ad-form-grid">
+                      <Field id="contact-first" label="First name"><input id="contact-first" name="firstName" autoComplete="given-name" required maxLength={80} /></Field>
+                      <Field id="contact-last" label="Last name"><input id="contact-last" name="lastName" autoComplete="family-name" required maxLength={80} /></Field>
+                      <Field id="contact-email" label="Email address" wide hint="Your confirmation and tracking link are sent here."><input id="contact-email" name="emailAddress" type="email" autoComplete="email" required maxLength={254} /></Field>
+                      <Field id="contact-phone" label="Phone (optional)" wide><input id="contact-phone" name="phoneNumber" type="tel" autoComplete="tel" maxLength={30} /></Field>
+                    </div>
+                  </StepForm>
+                  <p className="ad-step-aside">Already have an account? <Link className="ad-text-link" href="/account?next=/checkout">Sign in</Link></p>
+                </>
+              ) : hasContact && !customer && !awaiting ? (
+                <details className="ad-step-edit">
+                  <summary>Change contact details</summary>
+                  <StepForm action={contactAction} label="Save contact details">
+                    <div className="ad-form-grid">
+                      <Field id="contact-first" label="First name"><input id="contact-first" name="firstName" autoComplete="given-name" defaultValue={order.customer!.firstName} required maxLength={80} /></Field>
+                      <Field id="contact-last" label="Last name"><input id="contact-last" name="lastName" autoComplete="family-name" defaultValue={order.customer!.lastName} required maxLength={80} /></Field>
+                      <Field id="contact-email" label="Email address" wide><input id="contact-email" name="emailAddress" type="email" autoComplete="email" defaultValue={order.customer!.emailAddress} required maxLength={254} /></Field>
+                      <Field id="contact-phone" label="Phone (optional)" wide><input id="contact-phone" name="phoneNumber" type="tel" autoComplete="tel" maxLength={30} /></Field>
+                    </div>
+                  </StepForm>
+                </details>
+              ) : null}
+            </Step>
+
+            <Step id="checkout-address" index={2} title="Delivery address" state={states.address}
+              summary={hasAddress ? <address className="ad-address">{order.shippingAddress!.fullName}<br />{order.shippingAddress!.streetLine1}{order.shippingAddress!.streetLine2 ? <>, {order.shippingAddress!.streetLine2}</> : null}<br />{order.shippingAddress!.city}, {order.shippingAddress!.province} {order.shippingAddress!.postalCode}<br />{order.shippingAddress!.country}</address> : !hasContact ? <p className="ad-muted">Add your contact details first.</p> : null}>
+              {hasContact && !awaiting ? (
+                hasAddress ? (
+                  <details className="ad-step-edit">
+                    <summary>Change address</summary>
+                    <StepForm action={checkoutAddressAction} label="Save address"><AddressFieldset prefix="checkout" countries={countries} values={{ ...order.shippingAddress }} /></StepForm>
+                  </details>
+                ) : (
+                  <>
+                    {customer?.addresses.length ? (
+                      <StepForm action={checkoutAddressAction} label="Use this saved address" className="ad-form--saved">
+                        <Field id="saved-address" label="Saved addresses">
+                          <select id="saved-address" name="savedAddressId" defaultValue={savedAddress?.id}>{customer.addresses.map(item => <option key={item.id} value={item.id}>{item.fullName} · {item.streetLine1} · {item.city}</option>)}</select>
+                        </Field>
+                      </StepForm>
+                    ) : null}
+                    <StepForm action={checkoutAddressAction} label="Save address and continue">
+                      <AddressFieldset prefix="checkout" countries={countries} values={{ fullName: contactName, phoneNumber: undefined }} />
+                    </StepForm>
+                  </>
+                )
+              ) : null}
+            </Step>
+
+            <Step id="checkout-delivery" index={3} title="Delivery" state={states.delivery}
+              summary={hasDelivery ? <p><strong>{order.shippingLines[0].shippingMethod.name}</strong><br /><span className="ad-muted">{money(order.shippingWithTax, order.currencyCode)} · <Fact id="delivery.window" /></span></p> : !hasAddress ? <p className="ad-muted">Save your address to choose a delivery method.</p> : null}>
+              {hasAddress && !awaiting ? (
+                methods.length ? (
+                  <StepForm action={shippingAction} label={hasDelivery ? 'Update delivery' : 'Continue to payment'}>
+                    <fieldset className="ad-choices">
+                      <legend className="ad-visually-hidden">Delivery method</legend>
+                      {methods.map(method => (
+                        <label className="ad-choice" key={method.id}>
+                          <input type="radio" name="shippingMethodId" value={method.id} defaultChecked={order.shippingLines[0]?.shippingMethod.id === method.id || methods.length === 1} required />
+                          <span className="ad-choice-title">{method.name}</span>
+                          <small>{method.description || 'Delivered to your address'}</small>
+                          <strong>{money(method.priceWithTax, order.currencyCode)}</strong>
+                        </label>
+                      ))}
+                    </fieldset>
+                    <p className="ad-step-aside"><Fact id="delivery.window" /> <Fact id="delivery.rate" /></p>
+                  </StepForm>
+                ) : <p className="ad-muted">No delivery method is available for this address.</p>
+              ) : null}
+            </Step>
+
+            <Step id="checkout-payment" index={4} title="Payment" state={states.payment}>
+              {states.payment === 'active' ? (
+                <>
+                  <PaymentPanel config={config} orderId={order.id} orderCode={order.code} total={money(order.totalWithTax, order.currencyCode)} contact={order.customer ? { name: contactName, email: order.customer.emailAddress } : null} />
+                  <p className="ad-step-aside">
+                    {legal ? <>By paying you accept our <Link className="ad-text-link" href="/terms">Terms</Link> and <Link className="ad-text-link" href="/privacy">Privacy Policy</Link>.</> : <>Terms and privacy wording is being finalised.</>}
+                  </p>
+                </>
+              ) : <p className="ad-muted">Complete your contact details, address and delivery to pay.</p>}
+            </Step>
+          </div>
+
+          <SummaryShell quantity={order.totalQuantity} total={money(order.totalWithTax, order.currencyCode)}>
+            <p className="ad-eyebrow">Your selection</p>
+            <h2 className="ad-h3">{order.totalQuantity} {order.totalQuantity === 1 ? 'piece' : 'pieces'}</h2>
+            <OrderLines lines={lines} />
+            <dl className="ad-totals">
+              <div><dt>Items</dt><dd>{money(order.subTotalWithTax, order.currencyCode)}</dd></div>
+              <div><dt>Delivery</dt><dd>{hasDelivery ? money(order.shippingWithTax, order.currencyCode) : 'Chosen next'}</dd></div>
+              <div className="ad-total"><dt>Total</dt><dd>{money(order.totalWithTax, order.currencyCode)}</dd></div>
+            </dl>
+            <p className="ad-summary-note"><Fact id="pricing.final" /> Prices are samples and totals are calculated by the shop. This store is in development: payments run against a test gateway and no real money moves.</p>
+          </SummaryShell>
+        </div>
+      </main>
+    </PageShell>
+  );
 }

@@ -32,7 +32,7 @@ test.describe('Shop all', () => {
 
   test('drop filter, search and the empty state', async ({ page }) => {
     await page.goto('/shop');
-    await page.getByLabel('Drop').selectOption('desire');
+    await page.locator('select[name="drop"]').selectOption('desire');
     await expect(page).toHaveURL(/drop=desire/);
     await expect(page.locator('.ad-pair-card article a[href^="/products/"]')).toHaveCount(2);
     await page.getByRole('searchbox', { name: /search/i }).fill('bloom');

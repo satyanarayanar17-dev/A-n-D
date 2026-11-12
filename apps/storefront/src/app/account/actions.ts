@@ -23,10 +23,11 @@ export async function loginAction(_previous: FormState, form: FormData): Promise
 }
 export async function registerAction(_previous: FormState, form: FormData): Promise<FormState> {
   try {
-    const input = { ...person(form), emailAddress: email(form), password: password(form) };
+    // No password at registration: it is chosen when the emailed link is opened, so whoever registers an address first cannot keep a password on it.
+    const input = { ...person(form), emailAddress: email(form) };
     const data = await request<{ registerCustomerAccount: Result }>(`mutation Register($input: RegisterCustomerInput!) { registerCustomerAccount(input: $input) { ${resultFields} ... on Success { success } } }`, { input }, write);
     check(data.registerCustomerAccount, 'Registration could not be completed. Check the password requirements.');
-    return { ok: true, message: 'If this address can be registered, a verification message has been created. In this local environment, ask the development operator to retrieve your message from the private email outbox. No external email is sent.' };
+    return { ok: true, message: 'If this address can be registered, we have sent a link to choose your password. In this local environment the message is in the private email outbox: no external email is sent.' };
   } catch (error) { return failure(error); }
 }
 export async function forgotAction(_previous: FormState, form: FormData): Promise<FormState> {
@@ -37,9 +38,11 @@ export async function resendAction(_previous: FormState, form: FormData): Promis
 }
 export async function verifyAction(_previous: FormState, form: FormData): Promise<FormState> {
   try {
-    const token = field(form, 'token', 1000); if (!token) throw new Error('Enter the token from your verification message.');
-    const data = await request<{ verifyCustomerAccount: Result }>(`mutation Verify($token: String!) { verifyCustomerAccount(token: $token) { ${resultFields} ... on CurrentUser { id } } }`, { token }, write);
-    check(data.verifyCustomerAccount, 'This verification link is invalid or expired. Request a fresh verification message.');
+    const token = field(form, 'token', 1000); if (!token) throw new Error('Open the link from your email, or paste the token from it.');
+    const data = await request<{ verifyCustomerAccount: Result }>(`mutation Verify($token: String!, $password: String!) { verifyCustomerAccount(token: $token, password: $password) { ${resultFields} ... on CurrentUser { id } } }`, { token, password: password(form) }, write);
+    // Fail closed: a password set earlier (by whoever registered first) is never kept. The only way forward is to choose a new one through a reset.
+    if (data.verifyCustomerAccount.errorCode === 'PASSWORD_ALREADY_SET_ERROR') throw new Error('A password was already set on this account, so it cannot be verified from here. Use "Forgot password" to choose your own.');
+    check(data.verifyCustomerAccount, 'This link is invalid or has expired. Request a fresh verification message from the sign-in page.');
   } catch (error) { return failure(error); }
   revalidatePath('/account'); redirect('/account');
 }

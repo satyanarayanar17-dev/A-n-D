@@ -43,6 +43,11 @@ for (const side of ['both', 'angels', 'demons'] as const) {
     check('--ad-accent', '--ad-bg', 4.5, 'accent text');
     check('--ad-accent', '--ad-surface', 4.5, 'accent text on cards');
     check('--ad-button-ink', '--ad-button-bg', 7, 'button label');
+    for (const state of ['--ad-danger', '--ad-success']) {
+      check(state, '--ad-bg', 4.5, 'form state text');
+      check(state, '--ad-surface', 4.5, 'form state text on cards');
+      check(state, '--ad-surface-2', 4.5, 'form state text on raised cards');
+    }
     // Decorative lines only need to be present; the emblem's active wing is a meaningful graphic (3:1).
     check('--ad-deco', '--ad-bg', 1.8, 'decorative accent');
     check('--ad-mark-dagger', '--ad-bg', 7, 'emblem dagger');

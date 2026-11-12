@@ -1,5 +1,7 @@
 import 'server-only';
-import { cookies } from 'next/headers';
+import { createHmac } from 'node:crypto';
+import net from 'node:net';
+import { cookies, headers as requestHeaders } from 'next/headers';
 import { catalog } from '@angels-demons/catalog';
 import { pairIndex } from '@angels-demons/catalog/pairs';
 import { describeLine, type LineDisplay } from './order-lines.ts';
@@ -18,10 +20,28 @@ type GraphQLPayload<T> = { data?: T; errors?: { message: string }[] };
 const productFields = `id slug name description enabled featuredAsset { preview } assets { preview } customFields { legacyId realm slogan frontCutout backCutout } variants { id name priceWithTax currencyCode stockLevel options { code name } }`;
 export const orderFields = `id code state totalQuantity currencyCode subTotalWithTax lines { id quantity unitPriceWithTax linePriceWithTax featuredAsset { preview } productVariant { id name product { slug name featuredAsset { preview } customFields { legacyId realm frontCutout } } } }`;
 
+/**
+ * The commerce API only ever sees this server's address, so per-client limits (order lookup, newsletter, sign-in)
+ * would otherwise share one bucket. Behind a trusted proxy the real client address is signed and forwarded; without
+ * FORWARD_SECRET and TRUSTED_PROXY_HOPS >= 1 nothing is forwarded (local development).
+ */
+async function forwardedClient(): Promise<Record<string, string>> {
+  const secret = process.env.FORWARD_SECRET;
+  const hops = Number(process.env.TRUSTED_PROXY_HOPS ?? 0);
+  if (!secret || !Number.isInteger(hops) || hops < 1) return {};
+  try {
+    const chain = ((await requestHeaders()).get('x-forwarded-for') ?? '').split(',').map(part => part.trim()).filter(Boolean);
+    const ip = chain[chain.length - hops];
+    if (!ip || ip.length > 45 || !net.isIP(ip)) return {};
+    const stamp = Math.floor(Date.now() / 1000);
+    return { 'x-ad-client': ip, 'x-ad-ts': String(stamp), 'x-ad-sig': createHmac('sha256', secret).update(`${ip}|${stamp}`).digest('hex') };
+  } catch { return {}; } // outside a request (build, metadata): nothing to forward
+}
+
 export async function request<T>(query: string, variables: Record<string, unknown> = {}, options: { session?: boolean; writeSession?: boolean } = {}): Promise<T> {
   const jar = options.session ? await cookies() : null;
   const token = jar?.get(sessionCookie)?.value;
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(await forwardedClient()) };
   if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(endpoint, {
     method: 'POST', headers, body: JSON.stringify({ query, variables }),
@@ -72,7 +92,7 @@ export const getProduct = cache(async (slug: string): Promise<{ product: Product
 });
 
 /** Adds display names, sides and drops to order lines so client components never need the overlay. */
-function decorate<T extends Order | ErrorResult | null>(value: T): T {
+export function decorateOrder<T extends Order | ErrorResult | null>(value: T): T {
   if (!value || !('lines' in value)) return value;
   return { ...value, lines: value.lines.map(line => ({ ...line, display: describeLine(pairIndex, line) })) } as T;
 }
@@ -82,7 +102,7 @@ export async function getOrder(): Promise<{ order: Order | null; online: boolean
   if (!(await cookies()).has(sessionCookie)) return { order: null, online: true };
   try {
     const data = await request<{ activeOrder: Order | null }>(`query CurrentBag { activeOrder { ${orderFields} } }`, {}, { session: true });
-    return { order: decorate(data.activeOrder), online: true };
+    return { order: decorateOrder(data.activeOrder), online: true };
   } catch { return { order: null, online: false }; }
 }
 
@@ -91,5 +111,5 @@ export async function changeOrder(action: 'add' | 'adjust' | 'remove', id: strin
   const variables = action === 'remove' ? { id } : { id, quantity };
   const declarations = action === 'remove' ? '$id: ID!' : '$id: ID!, $quantity: Int!';
   const data = await request<{ result: Order | ErrorResult }>(`mutation ChangeBag(${declarations}) { result: ${mutation} { __typename ... on Order { ${orderFields} } ... on ErrorResult { errorCode message } } }`, variables, { session: true, writeSession: true });
-  return decorate(data.result);
+  return decorateOrder(data.result);
 }

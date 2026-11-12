@@ -4,11 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { catalog } from '@angels-demons/catalog';
 import { orderProductImage } from '@/lib/product-data';
+import { sizeLabel } from '@/lib/order-lines';
+import { realmLabel } from '@/lib/side';
 import { money } from '@/lib/validation';
 import { useCart } from './cart-provider';
 import { CartControls } from './cart-controls';
 import { ProductImage } from './product-image';
 import { BrandMark } from './brand/brand-mark';
+import '@/styles/bag.css';
 
 export function BagDrawer() {
   const { cart, isOpen, refreshing, mutationPending, closeBag, refreshCart, returnFocusRef } = useCart();
@@ -41,7 +44,7 @@ export function BagDrawer() {
         : null;
       const target = preferred && !preferred.closest('[inert]')
         ? preferred
-        : document.querySelector<HTMLElement>('.site-header .bag-link');
+        : document.querySelector<HTMLElement>('.ad-header .ad-bag-link');
       if (!target || target.closest('[inert]')) {
         // Query navigation can commit after the cart state. Observe that commit
         // instead of guessing a timeout or focusing an inert control.
@@ -99,16 +102,41 @@ export function BagDrawer() {
     previousOverflow.current = null;
   }, []);
   const order = cart.order;
-  return <dialog ref={dialog} className="bag-drawer" data-side="both" aria-labelledby="drawer-title" onCancel={event => { event.preventDefault(); closeBag(); }} onClick={event => { if (event.target === event.currentTarget && (event.clientX < event.currentTarget.getBoundingClientRect().left || event.clientY < event.currentTarget.getBoundingClientRect().top)) closeBag(); }}>
-    {(isOpen || present) && <><div className="drawer-heading"><h2 id="drawer-title">Your bag <span>{order?.totalQuantity ?? 0}</span></h2><button type="button" className="drawer-close" onClick={closeBag} aria-label="Close bag" autoFocus>×</button></div>
-    <div className="drawer-body" aria-busy={refreshing || mutationPending}>
-      {refreshing && <p className="drawer-status" role="status">Updating your selection…</p>}
-      {!cart.online && <div className="drawer-service" role="status"><p>The shop is taking a moment. Your saved bag has not been cleared.</p><button type="button" className="text-link" onClick={() => void refreshCart()} disabled={refreshing || mutationPending}>Try again ↗</button></div>}
-      {order?.lines.length ? <div className="drawer-lines">{order.lines.map(line => <article className="drawer-line" key={line.id}>
-        <Link className="drawer-art" href={`/products/${line.productVariant.product.slug}`} onClick={closeBag}><ProductImage source={orderProductImage(line.productVariant.product, line.featuredAsset, catalog)} alt={line.productVariant.product.name} width="160" height="190" /></Link>
-        <div className="drawer-line-copy"><p className="eyebrow">{line.productVariant.product.customFields?.realm ?? 'Collection'}</p><h3><Link href={`/products/${line.productVariant.product.slug}`} onClick={closeBag}>{line.productVariant.product.name}</Link></h3><p className="drawer-variant">{line.productVariant.name}</p><p className="drawer-price">{money(line.linePriceWithTax, order.currencyCode)}</p><CartControls id={line.id} quantity={line.quantity} title={line.productVariant.product.name} idPrefix="drawer" /></div>
-      </article>)}</div> : cart.online && !refreshing ? <div className="drawer-empty"><BrandMark className="empty-symbol" /><span className="eyebrow">Room for your next expression</span><h3>A wardrobe begins<br />with <em>one piece.</em></h3><p>Find the side that speaks to you.</p><button type="button" className="text-link" onClick={closeBag}>Keep exploring ↗</button></div> : null}
-    </div>
-    {order?.lines.length ? <div className="drawer-summary"><div><span>Subtotal · {order.totalQuantity} {order.totalQuantity === 1 ? 'piece' : 'pieces'}</span><strong>{money(order.subTotalWithTax, order.currencyCode)}</strong></div><p>Delivery is calculated at checkout.</p><Link href="/checkout" className="primary-button" onClick={closeBag}>Continue to local checkout <span aria-hidden="true">↗</span></Link><Link href="/cart" className="drawer-full-bag" onClick={closeBag}>View your bag</Link><p className="purchase-note">Local test store · Sample prices · No real payments</p></div> : <p className="drawer-footnote">Two sides. One you.</p>}</>}
+  const count = order?.totalQuantity ?? 0;
+  return <dialog ref={dialog} className="ad-drawer" data-side="both" aria-labelledby="drawer-title" onCancel={event => { event.preventDefault(); closeBag(); }} onClick={event => { if (event.target === event.currentTarget && (event.clientX < event.currentTarget.getBoundingClientRect().left || event.clientY < event.currentTarget.getBoundingClientRect().top)) closeBag(); }}>
+    {(isOpen || present) && <>
+      <header className="ad-drawer-head">
+        <h2 id="drawer-title">Your bag <span className="ad-drawer-count">{count}</span></h2>
+        <button type="button" className="ad-drawer-close" onClick={closeBag} aria-label="Close bag" autoFocus>&times;</button>
+      </header>
+      <div className="ad-drawer-body" aria-busy={refreshing || mutationPending}>
+        {refreshing && <p className="ad-drawer-status" role="status">Updating your selection…</p>}
+        {!cart.online && <div className="ad-drawer-service" role="status"><p>The shop is taking a moment. Your saved bag has not been cleared.</p><button type="button" className="ad-link" onClick={() => void refreshCart()} disabled={refreshing || mutationPending}>Try again <span aria-hidden="true">↗</span></button></div>}
+        {order?.lines.length ? <ul className="ad-drawer-lines">{order.lines.map(line => {
+          const product = line.productVariant.product;
+          const side = line.display?.side ?? null;
+          const name = line.display?.name ?? product.name;
+          return <li className="ad-drawer-line" key={line.id} data-line-side={side ?? undefined}>
+            <Link className="ad-drawer-art" href={`/products/${product.slug}`} onClick={closeBag}><ProductImage source={orderProductImage(product, line.featuredAsset, catalog)} alt={name} width="160" height="190" /></Link>
+            <div className="ad-drawer-copy">
+              {side && <span className="ad-side-tag">{realmLabel(side)}</span>}
+              <Link className="ad-drawer-name" href={`/products/${product.slug}`} onClick={closeBag}>{name}</Link>
+              <span className="ad-drawer-meta">{sizeLabel(line.productVariant.name)}{line.display?.dropLabel ? ` · ${line.display.dropLabel}` : ''}</span>
+              <strong className="ad-drawer-price">{money(line.linePriceWithTax, order.currencyCode)}</strong>
+              <CartControls id={line.id} quantity={line.quantity} title={name} idPrefix="drawer" />
+            </div>
+          </li>;
+        })}</ul> : cart.online && !refreshing ? <div className="ad-drawer-empty"><BrandMark className="ad-drawer-emblem" /><p className="ad-eyebrow">Room for your next expression</p><h3>A wardrobe begins<br />with <em>one piece.</em></h3><p className="ad-muted">Find the side that speaks to you.</p><button type="button" className="ad-button" onClick={closeBag}>Keep exploring</button></div> : null}
+      </div>
+      {order?.lines.length ? <footer className="ad-drawer-foot">
+        <div className="ad-drawer-subtotal"><span>Subtotal · {count} {count === 1 ? 'piece' : 'pieces'}</span><strong>{money(order.subTotalWithTax, order.currencyCode)}</strong></div>
+        <p className="ad-muted">Delivery is added at checkout, once you choose a method.</p>
+        <Link href="/checkout" className="ad-button ad-button--primary" onClick={closeBag}>Checkout <span aria-hidden="true">↗</span></Link>
+        <div className="ad-drawer-secondary">
+          <Link href="/cart" className="ad-button" onClick={closeBag}>View bag</Link>
+          <button type="button" className="ad-button" onClick={closeBag}>Continue shopping</button>
+        </div>
+      </footer> : <p className="ad-drawer-footnote">Two sides. One you.</p>}
+    </>}
   </dialog>;
 }

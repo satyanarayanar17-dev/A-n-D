@@ -75,9 +75,11 @@
 .ad-clause p { margin-top: 10px; max-width: 64ch; }
 .ad-newsletter { display: grid; gap: 8px; }
 .ad-newsletter-row { display: flex; gap: 10px; }
-.ad-newsletter input { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid var(--ad-line); background: transparent; color: var(--ad-ink); font: inherit; }
+.ad-newsletter input[type='email'] { flex: 1; min-width: 0; min-height: 52px; padding: 0 16px; border: 1px solid var(--ad-line); background: transparent; color: var(--ad-ink); font: inherit; }
 .ad-newsletter input::placeholder { color: var(--ad-muted); }
 .ad-newsletter .ad-button { width: auto; }
+.ad-newsletter-consent { display: flex; align-items: flex-start; gap: 10px; font-size: var(--ad-fs-small); color: var(--ad-muted); cursor: pointer; }
+.ad-newsletter-consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--ad-accent); }
 .ad-newsletter-note { font-size: var(--ad-fs-small); color: var(--ad-muted); }
 
 /* bridge: while legacy pages still mount the old provider, new surfaces own their atmosphere */
@@ -88,3 +90,18 @@
 .ad-crumbs a, .ad-drop-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ad-muted); }
 .ad-crumbs a:hover, .ad-drop-nav a:hover { color: var(--ad-ink); }
 .ad-drop-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(28px, 4vw, 60px); padding-top: 18px; border-top: 1px solid var(--ad-line); font-size: var(--ad-fs-small); }
+
+/* small shared utilities: hidden-but-readable text, side tags, inline links and form feedback */
+.ad-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.ad-side-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 10.5px / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; color: var(--ad-muted); }
+.ad-side-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ad-deco); }
+/* a side's own mark colour, wherever the tag sits. Lines use data-line-side: data-side would re-scope every colour token. */
+[data-line-side='angels'] .ad-side-tag::before, [data-side='angels'] .ad-side-tag::before { background: #c9a15a; }
+[data-line-side='demons'] .ad-side-tag::before, [data-side='demons'] .ad-side-tag::before { background: #c43d52; }
+.ad-text-link { color: var(--ad-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ad-accent); }
+.ad-text-link:hover { color: var(--ad-accent); }
+.ad-form-message { min-height: 1.4em; font-size: var(--ad-fs-small); color: var(--ad-muted); }
+.ad-form-message:empty { display: none; }
+.ad-form-message[data-state='error'] { color: var(--ad-danger); }
+.ad-form-message[data-state='ok'] { color: var(--ad-success); }
+.ad-form-message[data-state='busy'] { color: var(--ad-accent); }

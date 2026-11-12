@@ -39,3 +39,8 @@ apps/storefront/.next-*/
 # Logo pipeline virtual environment
 tools/brand/.venv/
 tools/brand/__pycache__/
+
+# recorded walkthrough videos (tools/record-walkthrough.mjs): media stays out of git
+/angels-demons-walkthrough*.webm
+/angels-demons-walkthrough*.mp4
+/angels-demons-walkthrough*.report.json

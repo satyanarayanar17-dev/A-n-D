@@ -38,6 +38,7 @@
 
 /* Core A&D: dark, neutral. */
 [data-side='both'] {
+  color-scheme: dark;
   --ad-bg: #0c0a0a;
   --ad-surface: #151111;
   --ad-surface-2: #1e1818;
@@ -55,10 +56,13 @@
   --ad-mark-demon: #efe7d6;
   --ad-glow-a: rgb(216 180 106 / .10);
   --ad-glow-b: rgb(107 20 36 / .22);
+  --ad-danger: #f29aa3;
+  --ad-success: #93d4a6;
 }
 
 /* Angels: warmth, balance, clarity. Warm light, ivory, champagne, muted gold, soft shadow. */
 [data-side='angels'] {
+  color-scheme: light;
   --ad-bg: #f1ebdf;
   --ad-surface: #e6dece;
   --ad-surface-2: #dcd2bf;
@@ -76,10 +80,13 @@
   --ad-mark-demon: rgb(42 36 29 / .28);
   --ad-glow-a: rgb(214 178 108 / .30);
   --ad-glow-b: rgb(255 244 222 / .55);
+  --ad-danger: #8f1d2d;
+  --ad-success: #245a39;
 }
 
 /* Demons: intensity, rebellion, release. Black, burgundy, crimson, deep wine, dark charcoal. */
 [data-side='demons'] {
+  color-scheme: dark;
   --ad-bg: #0f0a0c;
   --ad-surface: #1d0f15;
   --ad-surface-2: #2a121b;
@@ -97,6 +104,8 @@
   --ad-mark-demon: #c43d52;
   --ad-glow-a: rgb(142 27 44 / .34);
   --ad-glow-b: rgb(93 16 32 / .45);
+  --ad-danger: #f29aa3;
+  --ad-success: #93d4a6;
 }
 
 /* The surface itself and the aliases that let legacy account, bag and checkout markup re-tint unchanged. */
