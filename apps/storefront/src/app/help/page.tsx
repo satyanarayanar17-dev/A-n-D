@@ -1,7 +1,52 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageShell } from '@/components/site/page-shell';
+import { Section } from '@/components/ui/section';
+import { PageHead } from '@/components/editorial/page-head';
+import { Inline } from '@/components/editorial/inline';
+import { HelpNav } from '@/components/editorial/help-nav';
+import { HelpAnchorForwarder } from '@/components/editorial/hash-forwarder';
+import { FactRows } from '@/components/editorial/fact-value';
+import { HELP_HUB } from '@/content/pages/help';
+import '@/styles/pages/editorial.css';
 
-export const metadata = { title: 'Customer care' };
-export default function Help() {
-  return <PageShell landmark={false}><main id="main-content" className="customer-page help-page"><div className="help-intro"><div><p className="eyebrow">Customer care</p><h1>A little<br /><em>clarity.</em></h1></div><p>Product views, your account and the shopping journey, explained.</p></div><div className="help-topics"><nav aria-label="Help topics"><a href="#sizing">Sizing & views</a><a href="#delivery">Delivery & returns</a><a href="#payments">Payments</a><a href="#preview">The two realms</a></nav><div><section id="sizing"><h2>Find your view.</h2><p>Each product lists the sizes currently available from the shop. Select a size to see its current price and availability before adding it to your bag.</p><p>Use 3D to turn a garment by dragging horizontally, or use Front, Back and Texture for fixed views. The 3D garment, campaign photography and texture studies are design visualizations; they do not establish measurements, fabric specifications or fit.</p><p>A detailed measurement chart is not supplied in this preview. Product artwork and the listed variant information remain the reference for each piece.</p><Link className="text-link" href="/collections">Explore the collection ↗</Link></section><section id="delivery"><h2>From bag to order.</h2><p>Checkout shows the delivery methods and prices available for the entered address. Your order summary updates with the selected method before payment.</p><p>This local preview does not dispatch physical goods. Delivery tracking and return requests in your account demonstrate the order workflow; they are not a published delivery promise or returns policy.</p><Link className="text-link" href="/account#orders">View your orders ↗</Link></section><section id="payments"><h2>A preview, without a charge.</h2><p>Prices in this store are sample prices. Checkout uses a clearly labelled payment simulator. No real payment is collected, and no card details are required.</p><p>Your bag, stock checks and order totals come from the commerce service. If the service is unavailable, browsing remains available and purchasing waits for it to reconnect.</p><Link className="text-link" href="/cart">Review your bag ↗</Link></section><section id="preview"><h2>One wardrobe. Two instincts.</h2><p>The sculpture in the middle of the navigation switches between Angels and Demons across the store. On product pages it opens a piece from the other realm; on checkout it changes the atmosphere while retaining your order and entered details.</p><p>Your device’s reduced-motion preference disables animated realm changes and continuous background movement.</p><p>Account verification and recovery messages are kept in the administrator’s private local email outbox. This preview sends no external email.</p><Link className="text-link" href="/account">Your account ↗</Link></section><section id="credits"><h2>Credits.</h2><p>Interface icons: <a href="https://icon-sets.iconify.design/solar/">Solar by 480 Design</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Recoloured for Angels &amp; Demons.</p></section></div></div></main></PageShell>;
+export const metadata: Metadata = HELP_HUB.meta;
+
+/** The help hub. Old /help#sizing style bookmarks are forwarded to the page that now holds them. */
+export default function HelpPage() {
+  const hub = HELP_HUB;
+  return (
+    <PageShell side="both" className="ed-page">
+      <HelpAnchorForwarder />
+      <PageHead eyebrow={hub.head.eyebrow} title={hub.head.title} lead={hub.head.lead}>
+        <HelpNav current="overview" />
+      </PageHead>
+
+      <Section id="topics" eyebrow="Topics" title={<Inline text="Find *an answer.*" />}>
+        <ul className="ed-cards">
+          {hub.topics.map(topic => (
+            <li key={topic.href}>
+              <Link className="ed-card" href={topic.href}>
+                <h3>{topic.title}</h3>
+                <p>{topic.text}</p>
+                <span className="ed-card-go">Open <span aria-hidden="true">↗</span></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="contact" eyebrow={hub.contact.eyebrow} title={<Inline text={hub.contact.title} />} lead={hub.contact.lead}>
+        <FactRows items={hub.contact.facts} />
+      </Section>
+
+      <Section id="policies" eyebrow={hub.policies.eyebrow} title={<Inline text={hub.policies.title} />}>
+        <ul className="ed-anchors" style={{ marginTop: 0 }}>
+          {hub.policies.links.map(link => (
+            <li key={link.href}><Link className="ad-link" href={link.href}>{link.label} <span className="ad-arrow" aria-hidden="true">↗</span></Link></li>
+          ))}
+        </ul>
+      </Section>
+    </PageShell>
+  );
 }

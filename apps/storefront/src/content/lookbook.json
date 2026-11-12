@@ -1,0 +1,203 @@
+{
+  "looks": [
+    {
+      "id": "one-idea-two-lights",
+      "side": "both",
+      "title": "One idea, two lights",
+      "caption": "The same easy shape in two moods. Cloud Nine in washed navy against warm stone, Inner Fire in washed black against deep red velvet. Worn loose and untucked with wide trousers, so the print does the talking.",
+      "image": {
+        "src": "/media/lookbook/standin/both-diptych-3x2.webp",
+        "alt": "Two photographs side by side. On the left, two models in washed navy T-shirts with a cream cloud print stand against warm stone arches. On the right, two models in washed black T-shirts with a red heart print sit in front of deep red velvet.",
+        "width": 1500,
+        "height": 1000,
+        "focal": { "x": 50, "y": 35 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 19.3, "y": 56, "product": "angels-heaven", "label": "Worn on the left" },
+        { "x": 67.3, "y": 56, "product": "demons-fire", "label": "Worn on the right" }
+      ],
+      "order": 10
+    },
+    {
+      "id": "warm-stone-easy-light",
+      "side": "angels",
+      "title": "Warm stone, easy light",
+      "caption": "Cloud Nine, worn oversized and untucked over wide black denim and ivory pleated trousers. An open collar, a slow afternoon, and a T-shirt that carries its own weather.",
+      "image": {
+        "src": "/media/lookbook/standin/angels-frame-3x2.webp",
+        "alt": "Two models in washed navy T-shirts with a cream cloud print, one leaning against a stone ledge, in warm light against pale stone arches and a white curtain.",
+        "width": 1536,
+        "height": 1024,
+        "focal": { "x": 70, "y": 35 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 56.6, "y": 56.2, "product": "angels-heaven", "label": "Worn by both models" }
+      ],
+      "order": 20
+    },
+    {
+      "id": "velvet-low-light",
+      "side": "demons",
+      "title": "Velvet and low light",
+      "caption": "Inner Fire in washed black, worn loose with wide black trousers, a silver chain and a studded belt. The mood is quiet rather than loud: leaning back, saying very little.",
+      "image": {
+        "src": "/media/lookbook/standin/demons-frame-3x2.webp",
+        "alt": "Two models in washed black T-shirts with a red heart print, seated on dark stone steps in front of deep red velvet drapes.",
+        "width": 1536,
+        "height": 1024,
+        "focal": { "x": 65, "y": 40 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 57, "y": 55.7, "product": "demons-fire", "label": "Worn by both models" }
+      ],
+      "order": 30
+    },
+    {
+      "id": "same-piece-two-ways",
+      "side": "angels",
+      "title": "Same piece, two ways",
+      "caption": "One T-shirt on two people. Cloud Nine over wide black denim, and over ivory pleated trousers: the same print, sitting a little differently on each of us.",
+      "image": {
+        "src": "/media/lookbook/standin/angels-pair-4x5.webp",
+        "alt": "A man and a woman side by side in washed navy T-shirts with a cream cloud print. He wears wide black denim and she wears ivory pleated trousers.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 50, "y": 30 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 36.8, "y": 56.4, "product": "angels-heaven", "label": "Worn by both models" }
+      ],
+      "order": 40
+    },
+    {
+      "id": "shared-stillness",
+      "side": "demons",
+      "title": "Shared stillness",
+      "caption": "One T-shirt on two people. Inner Fire with wide black trousers, chain detail and a studded belt. Same print, different posture.",
+      "image": {
+        "src": "/media/lookbook/standin/demons-pair-4x5.webp",
+        "alt": "A man and a woman seated close together in washed black T-shirts with a red heart print, wearing black trousers with a silver chain and a studded belt.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 50, "y": 30 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 33.7, "y": 55.9, "product": "demons-fire", "label": "Worn by both models" }
+      ],
+      "order": 50
+    },
+    {
+      "id": "open-collar",
+      "side": "angels",
+      "title": "Open collar",
+      "caption": "Cloud Nine at ease. Room through the shoulders and sleeve, a fine chain at the neck, hands in the pockets of wide black denim.",
+      "image": {
+        "src": "/media/lookbook/standin/angels-left-4x5.webp",
+        "alt": "A man in a loose washed navy T-shirt with a cream cloud print, a fine chain at his neck and his hands in his pockets, against pale stone.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 55, "y": 25 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 65.2, "y": 78, "product": "angels-heaven" }
+      ],
+      "order": 60
+    },
+    {
+      "id": "held-in-let-out",
+      "side": "demons",
+      "title": "Held in, let out",
+      "caption": "Inner Fire, worn low and loose with a silver chain at the neck: the relief of letting something out after a long day.",
+      "image": {
+        "src": "/media/lookbook/standin/demons-left-4x5.webp",
+        "alt": "A man in a loose washed black T-shirt with a red heart print and a silver chain at his neck, leaning back against deep red velvet.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 55, "y": 25 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 63, "y": 76, "product": "demons-fire" }
+      ],
+      "order": 70
+    },
+    {
+      "id": "light-on-the-shoulder",
+      "side": "angels",
+      "title": "Light on the shoulder",
+      "caption": "Cloud Nine with ivory pleated trousers. The print sits low on the body and the sleeves fall loose, so the whole look moves with you.",
+      "image": {
+        "src": "/media/lookbook/standin/angels-right-4x5.webp",
+        "alt": "A woman with long dark hair in a loose washed navy T-shirt with a cream cloud print and ivory trousers, in front of a white curtain.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 40, "y": 25 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 40, "y": 77, "product": "angels-heaven" }
+      ],
+      "order": 80
+    },
+    {
+      "id": "quiet-intensity",
+      "side": "demons",
+      "title": "Quiet intensity",
+      "caption": "Inner Fire with a thin chain at the collar and a studded belt below. Dark on dark, with the red heart as the only warm note.",
+      "image": {
+        "src": "/media/lookbook/standin/demons-right-4x5.webp",
+        "alt": "A woman with long dark wavy hair in a washed black T-shirt with a red heart print, in front of red velvet and dark stone.",
+        "width": 800,
+        "height": 1000,
+        "focal": { "x": 40, "y": 25 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 43, "y": 81, "product": "demons-fire" }
+      ],
+      "order": 90
+    },
+    {
+      "id": "the-print-cloud-nine",
+      "side": "angels",
+      "title": "The print, up close",
+      "caption": "Washed navy with an intricate cream cloud composition. Seen this close, the wash of the cloth and the fine detail of the print take over.",
+      "image": {
+        "src": "/media/lookbook/standin/angels-print-1x1.webp",
+        "alt": "Close view of the chest of a washed navy T-shirt: an intricate cream cloud print on cloth worn loose at the hem.",
+        "width": 800,
+        "height": 800,
+        "focal": { "x": 50, "y": 60 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 51, "y": 61, "product": "angels-heaven", "label": "Print detail" }
+      ],
+      "order": 100
+    },
+    {
+      "id": "the-print-inner-fire",
+      "side": "demons",
+      "title": "The print, up close",
+      "caption": "Washed black with a red heart held in an engraved frame. Up close, the line work and the soft wash of the cloth are the story.",
+      "image": {
+        "src": "/media/lookbook/standin/demons-print-1x1.webp",
+        "alt": "Close view of the chest of a washed black T-shirt: a red heart held in an engraved frame.",
+        "width": 800,
+        "height": 800,
+        "focal": { "x": 46, "y": 62 },
+        "standIn": true
+      },
+      "hotspots": [
+        { "x": 46, "y": 63, "product": "demons-fire", "label": "Print detail" }
+      ],
+      "order": 110
+    }
+  ]
+}

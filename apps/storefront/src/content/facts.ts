@@ -33,13 +33,18 @@ export const facts = {
   'returns.condition': { label: 'Condition required', value: null, status: 'tbc', hint: 'Unworn, tags attached, and so on.' },
   'returns.exchange': { label: 'Exchange process', value: null, status: 'tbc', hint: 'How a size or piece exchange works.' },
   'returns.refund': { label: 'Refund method and timing', value: null, status: 'tbc', hint: 'How and when a refund is paid.' },
+  'returns.cost': { label: 'Return delivery cost', value: null, status: 'tbc', hint: 'Who pays for sending a piece back, and when.' },
+  'returns.faulty': { label: 'Damaged or wrong items', value: null, status: 'tbc', hint: 'How a damaged, faulty or wrong item is put right.' },
   // Size, fit, care
   'size.chart': { label: 'Size chart', value: null, status: 'tbc', hint: 'Measurements per size (chest, length, shoulder, sleeve), from validated samples.' },
   'size.fit': { label: 'Fit note', value: null, status: 'tbc', hint: 'How the validated sample fits.' },
   'care.instructions': { label: 'Care instructions', value: null, status: 'tbc', hint: 'Washing and drying guidance, settled after wash testing.' },
-  // Pricing
+  // Pricing and payment
   'pricing.final': { label: 'Final pricing', value: null, status: 'tbc', hint: 'Real prices. Until then the shop shows sample prices.' },
+  'payments.methods': { label: 'Payment methods', value: null, status: 'tbc', hint: 'Which payment methods are accepted once the payment provider is live.' },
   // Business
+  'founder.name': { label: 'Founder name', value: null, status: 'tbc', hint: 'Name and role of the founder, as they want it shown beside the founder note.' },
+  'founder.portrait': { label: 'Founder portrait', value: null, status: 'tbc', hint: 'A portrait photograph of the founder for Our Story.' },
   'company.legalName': { label: 'Company name', value: null, status: 'tbc', hint: 'Registered business name.' },
   'company.address': { label: 'Registered address', value: null, status: 'tbc', hint: 'Registered business address.' },
   'support.email': { label: 'Support email', value: null, status: 'tbc', hint: 'Where customers reach A&D.' },
@@ -50,7 +55,12 @@ export const facts = {
   'legal.privacy.controller': { label: 'Privacy: data controller', value: null, status: 'tbc', hint: 'Who is responsible for personal data.' },
   'legal.privacy.retention': { label: 'Privacy: retention', value: null, status: 'tbc', hint: 'How long data is kept.' },
   'legal.privacy.rights': { label: 'Privacy: your rights and how to use them', value: null, status: 'tbc', hint: 'Access, correction, deletion and how to ask.' },
+  'legal.privacy.processors': { label: 'Privacy: who else handles your data', value: null, status: 'tbc', hint: 'The named providers that process data for A&D (payments, delivery, email).' },
   'legal.privacy.updated': { label: 'Privacy: last updated', value: null, status: 'tbc', hint: 'Date of the reviewed policy.' },
+  'legal.terms.accounts': { label: 'Terms: accounts', value: null, status: 'tbc', hint: 'Account responsibilities, and how an account is closed.' },
+  'legal.terms.orders': { label: 'Terms: orders and acceptance', value: null, status: 'tbc', hint: 'When an order is accepted, and what happens if a piece cannot be supplied.' },
+  'legal.terms.content': { label: 'Terms: designs and member content', value: null, status: 'tbc', hint: 'Who owns A&D designs, and the licence for anything members post.' },
+  'legal.terms.liability': { label: 'Terms: liability', value: null, status: 'tbc', hint: 'The reviewed limits on what A&D is liable for.' },
   'legal.terms.governingLaw': { label: 'Terms: governing law', value: null, status: 'tbc', hint: 'Jurisdiction.' },
   'legal.terms.disputes': { label: 'Terms: disputes', value: null, status: 'tbc', hint: 'How disputes are handled.' },
   'legal.terms.updated': { label: 'Terms: last updated', value: null, status: 'tbc', hint: 'Date of the reviewed terms.' },
