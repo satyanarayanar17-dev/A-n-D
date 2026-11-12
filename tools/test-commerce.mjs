@@ -48,8 +48,10 @@ try {
   assert.equal(adjusted.data.result.totalQuantity,3);
   assert.equal(adjusted.data.result.subTotalWithTax,price * 3);
   const methods = await query('{ eligiblePaymentMethods { id code } }', {}, sessionA);
-  assert.ok(methods.data.eligiblePaymentMethods.every(method => method.code === 'local-payment-simulator'), 'Only the local simulator may be configured.');
-  console.log('Commerce integration passed: 13 products / 65 variants, fixture totals, independent carts, cross-customer line denial, cart update and no external gateway.');
+  // The Razorpay method (test mode or the local mock) exists in every mode and is only enabled outside simulator mode.
+  const allowedPaymentMethods = ['local-payment-simulator', 'razorpay-payment'];
+  assert.ok(methods.data.eligiblePaymentMethods.length > 0 && methods.data.eligiblePaymentMethods.every(method => allowedPaymentMethods.includes(method.code)), 'Only the local simulator and the Razorpay test/mock method may be configured.');
+  console.log('Commerce integration passed: 13 products / 65 variants, fixture totals, independent carts, cross-customer line denial, cart update and no live gateway.');
 } finally {
   for (const token of [sessionA,sessionB].filter(Boolean)) {
     const current = await query(`{activeOrder{${fields}}}`, {}, token);

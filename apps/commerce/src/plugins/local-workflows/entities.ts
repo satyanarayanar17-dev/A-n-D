@@ -1,5 +1,5 @@
 import { Channel, Customer, DeepPartial, Order, User, VendureEntity } from '@vendure/core';
-import { Column, Entity, JoinColumn, ManyToOne, Unique } from 'typeorm';
+import { Check, Column, Entity, Index, JoinColumn, ManyToOne, Unique } from 'typeorm';
 
 @Entity('local_payment_attempt')
 @Unique('local_attempt_order_key_unique', ['orderId', 'idempotencyKey'])
@@ -34,12 +34,22 @@ export class LocalReturnRequest extends VendureEntity {
   @Column({ type: 'text', nullable: true }) staffNote: string | null;
 }
 
+/** Who performed an audited action. A guest has a Customer but no User; the gateway and the system have neither. */
+export type AuditActorKind = 'USER' | 'GUEST' | 'SYSTEM' | 'WEBHOOK';
+
 @Entity('local_workflow_audit')
+@Index('local_workflow_audit_orderId_idx', ['orderId'])
+@Check('local_workflow_audit_actorKind_check', `"actorKind" IN ('USER', 'GUEST', 'SYSTEM', 'WEBHOOK')`)
+@Check('local_workflow_audit_actor_check', `"actorKind" <> 'USER' OR "actorUserId" IS NOT NULL`)
 export class LocalWorkflowAudit extends VendureEntity {
   constructor(input?: DeepPartial<LocalWorkflowAudit>) { super(input); }
-  @Column() actorUserId: number;
-  @ManyToOne(() => User, { nullable: false, onDelete: 'RESTRICT' })
-  @JoinColumn({ name: 'actorUserId', foreignKeyConstraintName: 'local_workflow_audit_actorUserId_fkey' }) actorUser: User;
+  @Column({ type: 'integer', nullable: true }) actorUserId: number | null;
+  @ManyToOne(() => User, { nullable: true, onDelete: 'RESTRICT' })
+  @JoinColumn({ name: 'actorUserId', foreignKeyConstraintName: 'local_workflow_audit_actorUserId_fkey' }) actorUser: User | null;
+  @Column({ length: 12, default: 'USER' }) actorKind: AuditActorKind;
+  @Column({ type: 'integer', nullable: true }) actorCustomerId: number | null;
+  @ManyToOne(() => Customer, { nullable: true, onDelete: 'RESTRICT' })
+  @JoinColumn({ name: 'actorCustomerId', foreignKeyConstraintName: 'local_workflow_audit_actorCustomerId_fkey' }) actorCustomer: Customer | null;
   @Column() channelId: number;
   @ManyToOne(() => Channel, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'channelId', foreignKeyConstraintName: 'local_workflow_audit_channelId_fkey' }) channel: Channel;

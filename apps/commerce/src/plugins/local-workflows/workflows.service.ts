@@ -4,10 +4,17 @@ import {
   Refund, RequestContext, StockLevel, StockLevelService, TransactionalConnection, User,
 } from '@vendure/core';
 import { JobRecord } from '@vendure/core/dist/plugin/default-job-queue-plugin/job-record.entity';
-import { assertLocalDevelopment } from '../../environment';
-import { LocalPaymentAttempt, LocalReturnRequest, LocalWorkflowAudit } from './entities';
+import { assertLocalDevelopment, readEnvironment } from '../../environment';
+import { otherOrdersHolds } from '../razorpay/holds';
+import { AuditActor, recordAudit, userActor } from './audit';
+import { CheckoutActorService } from './checkout-actor.service';
+import { LocalPaymentAttempt, LocalReturnRequest } from './entities';
+import { mayWriteAddressBook } from './guest-rules';
+import { mintReceipt, RECEIPT_COOKIE_TTL_SECONDS } from './receipt';
 import { addressComplete, allowedReturnTransition, boundedText, LOCAL_PAYMENT_CODE, validateAttempt } from './rules';
 import { allowLocalPayment, denyLocalPayment } from './simulator';
+
+const PLACED_STATES = ['PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered', 'Delivered'];
 
 @Injectable()
 export class LocalWorkflowsService {
@@ -17,8 +24,10 @@ export class LocalWorkflowsService {
     private readonly customers: CustomerService,
     private readonly stock: StockLevelService,
     private readonly variants: ProductVariantService,
+    private readonly actors: CheckoutActorService,
   ) {}
 
+  /** Returns stay account-only: a guest has no verified account to show them in. */
   private async verifiedCustomer(ctx: RequestContext) {
     if (!ctx.activeUserId) throw new Error('Sign in to your verified account.');
     const user = await this.connection.getRepository(ctx, User).findOne({ where: { id: ctx.activeUserId, verified: true } });
@@ -34,11 +43,19 @@ export class LocalWorkflowsService {
     return { customer, order };
   }
 
-  private audit(ctx: RequestContext, action: string, orderId: ID | null, detail: Record<string, unknown>) {
-    return this.connection.getRepository(ctx, LocalWorkflowAudit).save({
-      actorUserId: Number(ctx.activeUserId), channelId: Number(ctx.channelId),
-      orderId: orderId === null ? null : Number(orderId), action, detail,
-    });
+  /** Payment paths: the verified owner, or the guest whose session owns this order. Throws the same message as before. */
+  private async actorOrder(ctx: RequestContext, orderId: ID) {
+    const resolved = await this.actors.resolve(ctx, orderId);
+    if (!resolved.ok) throw new Error('Order not found for this account.');
+    return resolved;
+  }
+
+  private audit(ctx: RequestContext, actor: AuditActor, action: string, orderId: ID | null, detail: Record<string, unknown>) {
+    return recordAudit(this.connection, ctx, actor, action, orderId, detail);
+  }
+
+  private receiptFor(order: Order): string {
+    return mintReceipt(readEnvironment().cookieSecret, order.code, RECEIPT_COOKIE_TTL_SECONDS);
   }
 
   async simulatePayment(ctx: RequestContext, orderId: ID, outcome: string, idempotencyKey: string) {
@@ -46,18 +63,18 @@ export class LocalWorkflowsService {
     validateAttempt(outcome, idempotencyKey);
     // Authorize before taking locks, then re-read after locking. All calls here use
     // the @Transaction resolver's context, including native payment and allocation.
-    await this.ownedOrder(ctx, orderId);
+    await this.actorOrder(ctx, orderId);
     await this.connection.getRepository(ctx, Order).createQueryBuilder('order')
       .where('order.id = :orderId', { orderId }).setLock('pessimistic_write').getOneOrFail();
-    const { order } = await this.ownedOrder(ctx, orderId);
+    const { order, actor, kind, customer } = await this.actorOrder(ctx, orderId);
     const attempts = this.connection.getRepository(ctx, LocalPaymentAttempt);
     const previous = await attempts.findOne({ where: { orderId: Number(orderId), idempotencyKey } });
     if (previous) {
       if (previous.outcome !== outcome) throw new Error('This idempotency key was already used with a different outcome.');
-      return { success: previous.success, errorCode: previous.errorCode, message: previous.message, order };
+      return { success: previous.success, errorCode: previous.errorCode, message: previous.message, order, receipt: previous.success ? this.receiptFor(order) : null };
     }
-    if (['PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered', 'Delivered'].includes(order.state)) {
-      return { success: true, errorCode: null, message: 'This local test order is already paid. No additional payment was created.', order };
+    if (PLACED_STATES.includes(order.state)) {
+      return { success: true, errorCode: null, message: 'This local test order is already paid. No additional payment was created.', order, receipt: this.receiptFor(order) };
     }
     if (!['AddingItems', 'ArrangingPayment'].includes(order.state)) throw new Error('This order cannot accept a payment.');
     if (order.currencyCode !== 'INR') throw new Error('The local payment simulator supports INR fixtures only.');
@@ -67,15 +84,17 @@ export class LocalWorkflowsService {
     // Native helper locks all tracked StockLevel rows in consistent order until
     // this transaction ends. The next checkout observes this one's allocation.
     await this.stock.lockStockLevelsForVariants(ctx, order.lines.map(line => line.productVariantId));
+    // Advisory holds taken by other orders' open payment sessions also count against availability.
+    const held = await otherOrdersHolds(this.connection, ctx, order.id, order.lines.map(line => Number(line.productVariantId)));
     for (const line of order.lines) {
       const available = await this.variants.getSaleableStockLevel(ctx, line.productVariant, { lockStockLevels: true });
-      if (line.quantity > available) {
-        return { success: false, errorCode: 'INSUFFICIENT_STOCK', message: 'Stock changed. Reduce the quantity or choose another size.', order };
+      if (line.quantity > available - (held.get(Number(line.productVariantId)) ?? 0)) {
+        return { success: false, errorCode: 'INSUFFICIENT_STOCK', message: 'Stock changed. Reduce the quantity or choose another size.', order, receipt: null };
       }
     }
     if (order.state === 'AddingItems') {
       const transition = await this.orders.transitionToState(ctx, order.id, 'ArrangingPayment');
-      if ('errorCode' in transition) return { success: false, errorCode: transition.errorCode, message: 'Checkout details changed. Review your addresses, shipping and quantities.', order };
+      if ('errorCode' in transition) return { success: false, errorCode: transition.errorCode, message: 'Checkout details changed. Review your addresses, shipping and quantities.', order, receipt: null };
     }
     allowLocalPayment(ctx, { outcome, key: idempotencyKey });
     try {
@@ -89,9 +108,14 @@ export class LocalWorkflowsService {
         errorCode: failed ? result.errorCode : null,
         message: failed ? 'Local payment declined or checkout could not complete. No money was collected.' : 'Local payment simulation succeeded. No money was transferred.',
         order: current,
+        receipt: failed ? null : this.receiptFor(current),
       };
       await attempts.save({ orderId: Number(order.id), idempotencyKey, outcome, success: response.success, errorCode: response.errorCode, message: response.message });
-      await this.audit(ctx, response.success ? 'LOCAL_PAYMENT_SETTLED' : 'LOCAL_PAYMENT_DECLINED', order.id, { outcome, idempotencyKey, amountMinor: current.totalWithTax, currencyCode: current.currencyCode });
+      await this.audit(ctx, actor, response.success ? 'LOCAL_PAYMENT_SETTLED' : 'LOCAL_PAYMENT_DECLINED', order.id, { outcome, idempotencyKey, actorKind: kind, amountMinor: current.totalWithTax, currencyCode: current.currencyCode });
+      // Saved addresses are only ever written for a verified account, never for a guest Customer.
+      if (response.success && mayWriteAddressBook({ hasUser: !!customer.user, userVerified: !!customer.user?.verified })) {
+        await this.customers.createAddressesForNewCustomer(ctx, current);
+      }
       return response;
     } finally { denyLocalPayment(ctx); }
   }
@@ -101,14 +125,14 @@ export class LocalWorkflowsService {
     await this.ownedOrder(ctx, orderId);
     await this.connection.getRepository(ctx, Order).createQueryBuilder('order').where('order.id = :id', { id: orderId }).setLock('pessimistic_write').getOneOrFail();
     const { customer, order } = await this.ownedOrder(ctx, orderId);
-    if (!['PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered', 'Delivered'].includes(order.state)) {
+    if (!PLACED_STATES.includes(order.state)) {
       throw new Error('Return requests are available for paid orders.');
     }
     const requests = this.connection.getRepository(ctx, LocalReturnRequest);
     const existing = await requests.findOne({ where: { orderId: Number(order.id) } });
     if (existing) return existing;
     const request = await requests.save({ orderId: Number(order.id), orderCode: order.code, customerId: Number(customer.id), channelId: Number(ctx.channelId), reason: cleanReason, status: 'REQUESTED', staffNote: null });
-    await this.audit(ctx, 'RETURN_REQUESTED', order.id, { returnRequestId: request.id });
+    await this.audit(ctx, userActor(ctx), 'RETURN_REQUESTED', order.id, { returnRequestId: request.id });
     return request;
   }
 
@@ -135,7 +159,7 @@ export class LocalWorkflowsService {
     item.status = status;
     item.staffNote = note || null;
     const saved = await requests.save(item);
-    await this.audit(ctx, 'RETURN_STATUS_CHANGED', item.orderId, { returnRequestId: item.id, from, to: status });
+    await this.audit(ctx, userActor(ctx), 'RETURN_STATUS_CHANGED', item.orderId, { returnRequestId: item.id, from, to: status });
     return saved;
   }
 
@@ -165,7 +189,8 @@ export class LocalWorkflowsService {
     const pendingReturns = await this.connection.getRepository(ctx, LocalReturnRequest).createQueryBuilder('request')
       .where('request.channelId = :channelId', { channelId }).andWhere('request.status IN (:...states)', { states: ['REQUESTED', 'APPROVED', 'RECEIVED'] }).getCount();
     return {
-      asOf: new Date(), mode: 'LOCAL_SIMULATION', currencyCode: 'INR', customerRecords, verifiedCustomers,
+      // `mode` stays LOCAL_SIMULATION (the whole application is a local test store); `paymentMode` says which gateway flow is enabled.
+      asOf: new Date(), mode: 'LOCAL_SIMULATION', paymentMode: readEnvironment().paymentMode, currencyCode: 'INR', customerRecords, verifiedCustomers,
       paidOrders: Number(financials.paid), capturedMinor: Number(financials.captured), refundedMinor: Number(refunds.refunded),
       netCapturedMinor: Number(financials.captured) - Number(refunds.refunded), lowStockVariants: Number(lowStock.count), failedJobs, queuedJobs, pendingReturns,
     };

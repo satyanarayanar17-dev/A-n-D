@@ -2,8 +2,7 @@ import 'reflect-metadata';
 import { bootstrap, runMigrations } from '@vendure/core';
 import { Client } from 'pg';
 import { assertEmptyDevelopmentSchema, assertLocalDevelopment, readEnvironment } from '../environment';
-import { config } from '../vendure-config';
-import { LocalWorkflowsPlugin } from '../plugins/local-workflows/plugin';
+import { applicationPlugins, config } from '../vendure-config';
 
 async function main() {
   assertLocalDevelopment('Development schema initialization');
@@ -20,8 +19,9 @@ async function main() {
   const application = await bootstrap({
     ...config,
     // Create the original core baseline only. Custom application tables must be
-    // created by their versioned migration on both fresh and upgraded databases.
-    plugins: config.plugins?.filter(plugin => plugin !== LocalWorkflowsPlugin),
+    // created by their versioned migrations on both fresh and upgraded databases, so
+    // every application plugin is excluded here (not one by one: a new plugin cannot be forgotten).
+    plugins: config.plugins?.filter(plugin => !applicationPlugins.includes(plugin as typeof applicationPlugins[number])),
     // Worker bootstrap intentionally disables synchronize in Vendure. A brief
     // loopback-only server on an OS-assigned port creates core tables/defaults.
     apiOptions: { ...config.apiOptions, hostname: '127.0.0.1', port: 0 },

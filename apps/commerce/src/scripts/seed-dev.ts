@@ -26,6 +26,7 @@ import {
 import { assertLocalDevelopment, commerceDirectory, readEnvironment } from '../environment';
 import { config } from '../vendure-config';
 import { LOCAL_PAYMENT_CODE, LOCAL_SHIPPING_CODE } from '../plugins/local-workflows/rules';
+import { RAZORPAY_PAYMENT_CODE } from '../plugins/razorpay/constants';
 
 type CatalogEntry = {
   id: string;
@@ -40,6 +41,28 @@ type CatalogEntry = {
 const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 const fixturePrice = 199900;
 const fixtureStock = 10;
+
+/**
+ * Display names live in the catalog overlay (packages/catalog/pairs.json), never in catalog.json (which is pinned).
+ * The seed writes them into Vendure's product and variant names so orders, emails and the Dashboard show the same
+ * names as the storefront. A piece without an overlay entry keeps its original catalog title.
+ */
+async function readDisplayNames(): Promise<Map<string, string>> {
+  const overlayPath = path.resolve(commerceDirectory, '../../packages/catalog/pairs.json');
+  let raw: string;
+  try { raw = await fs.readFile(overlayPath, 'utf8'); } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') { console.warn('packages/catalog/pairs.json not found: seeding the original catalog titles.'); return new Map(); }
+    throw error;
+  }
+  const overlay = JSON.parse(raw) as { pieces?: Record<string, { displayName?: unknown }> };
+  const names = new Map<string, string>();
+  for (const [id, piece] of Object.entries(overlay.pieces ?? {})) {
+    const name = piece?.displayName;
+    if (typeof name !== 'string' || !name.trim() || name.length > 120 || /[\x00-\x1f\x7f]/.test(name)) throw new Error(`pairs.json: pieces.${id}.displayName must be 1-120 printable characters.`);
+    names.set(id, name.trim());
+  }
+  return names;
+}
 
 function assetUrl(origin: string, relative: string): string {
   const normalized = relative.replaceAll('\\', '/').replace(/^\/+/, '');
@@ -64,6 +87,9 @@ async function main() {
     assetUrl(env.mediaOrigin, item.frontCutout);
     assetUrl(env.mediaOrigin, item.backCutout);
   }
+
+  const displayNames = await readDisplayNames();
+  const displayName = (entry: CatalogEntry) => displayNames.get(entry.id) ?? entry.title;
 
   const worker = await bootstrapWorker(config);
   try {
@@ -113,6 +139,18 @@ async function main() {
         translations: [{ languageCode: LanguageCode.en, name: 'Local payment simulator', description: 'LOCAL TEST ONLY — no card details or real money.' }],
       });
     }
+    // Razorpay (test mode or the local mock) exists as a method in every mode but is only enabled outside simulator
+    // mode, so eligiblePaymentMethods stays simulator-only by default. Re-run the seed after changing PAYMENT_MODE.
+    const razorpayEnabled = env.paymentMode !== 'simulator';
+    const razorpayMethod = (await paymentMethods.findAll(ctx)).items.find(method => method.code === RAZORPAY_PAYMENT_CODE);
+    if (!razorpayMethod) {
+      await paymentMethods.create(ctx, {
+        code: RAZORPAY_PAYMENT_CODE, enabled: razorpayEnabled, handler: { code: RAZORPAY_PAYMENT_CODE, arguments: [] },
+        translations: [{ languageCode: LanguageCode.en, name: 'Razorpay (test mode or local mock)', description: 'TEST ONLY — Razorpay test mode or the local mock gateway. No real money.' }],
+      });
+    } else if (razorpayMethod.enabled !== razorpayEnabled) {
+      await paymentMethods.update(ctx, { id: razorpayMethod.id, enabled: razorpayEnabled });
+    }
     const shippingMethods = app.get(ShippingMethodService);
     if (!(await shippingMethods.findAll(ctx)).items.some(method => method.code === LOCAL_SHIPPING_CODE)) {
       await shippingMethods.create(ctx, {
@@ -135,7 +173,7 @@ async function main() {
       let product = await products.findOneBySlug(ctx, entry.id, ['optionGroups', 'optionGroups.options']);
       const productData = {
         enabled: true,
-        translations: [{ languageCode: LanguageCode.en, name: entry.title, slug: entry.id, description: entry.description }],
+        translations: [{ languageCode: LanguageCode.en, name: displayName(entry), slug: entry.id, description: entry.description }],
         customFields: {
           legacyId: entry.id, realm: entry.realm, slogan: entry.slogan,
           frontCutout: assetUrl(env.mediaOrigin, entry.frontCutout),
@@ -181,19 +219,25 @@ async function main() {
       const currentVariants = (await variants.getVariantsByProductId(ctx, product.id)).items;
       for (const size of sizes) {
         const sku = `AD-LOCAL-${entry.id.toUpperCase()}-${size}`;
-        if (currentVariants.some(variant => variant.sku === sku)) continue;
+        const variantName = `${displayName(entry)} — ${size}`;
+        const existingVariant = currentVariants.find(variant => variant.sku === sku);
+        if (existingVariant) {
+          // Only the name is touched: prices, stock and everything else on an existing variant are preserved.
+          if (existingVariant.name !== variantName) await variants.update(ctx, [{ id: existingVariant.id, translations: [{ languageCode: LanguageCode.en, name: variantName }] }]);
+          continue;
+        }
         const sizeOption = sizeOptions.find(option => option.code === size.toLowerCase());
         if (!sizeOption) throw new Error(`Missing seeded size ${size}`);
         await variants.create(ctx, [{
           productId: product.id, enabled: true, sku, price: fixturePrice, stockOnHand: fixtureStock,
           taxCategoryId: category.id, optionIds: [sizeOption.id],
-          translations: [{ languageCode: LanguageCode.en, name: `${entry.title} — ${size}` }],
+          translations: [{ languageCode: LanguageCode.en, name: variantName }],
         }]);
         createdVariants++;
       }
     }
     await app.get(SearchService).reindex(ctx);
-    console.info(`LOCAL FIXTURES seeded: ${createdProducts} new products, ${createdVariants} new variants. Existing SKU prices/stock preserved. New variants: INR 1,999.00, stock 10, zero test tax. Local-only payment simulator and INR 50 manual test shipping configured. No external money or carrier operation. Start the worker to process search indexing.`);
+    console.info(`LOCAL FIXTURES seeded: ${createdProducts} new products, ${createdVariants} new variants. Existing SKU prices/stock preserved. New variants: INR 1,999.00, stock 10, zero test tax. Local-only payment simulator (and Razorpay test/mock method, enabled only outside simulator mode) and INR 50 manual test shipping configured. Product and variant names come from packages/catalog/pairs.json display names. No external money or carrier operation. Start the worker to process search indexing.`);
   } finally {
     await worker.app.close();
   }

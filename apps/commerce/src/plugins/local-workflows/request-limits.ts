@@ -1,7 +1,11 @@
 import { json, NextFunction, Request, Response } from 'express';
 import { parse, visit } from 'graphql';
 
-const authFields = new Set(['login', 'authenticate', 'registerCustomerAccount', 'requestPasswordReset', 'resetPassword', 'verifyCustomerAccount', 'refreshCustomerVerification', 'requestUpdateCustomerEmailAddress', 'updateCustomerEmailAddress']);
+// Fields that take a guessable identifier (an email address) or mint account state are throttled per field,
+// 60 per five minutes per socket address. setCustomerForOrder attaches a guest email to a cart and answers
+// differently for registered addresses, so it is limited like the authentication calls. The limit shares the
+// one local socket bucket (every request here comes from 127.0.0.1): a known limit, so batch API tests.
+const authFields = new Set(['login', 'authenticate', 'registerCustomerAccount', 'requestPasswordReset', 'resetPassword', 'verifyCustomerAccount', 'refreshCustomerVerification', 'requestUpdateCustomerEmailAddress', 'updateCustomerEmailAddress', 'setCustomerForOrder']);
 
 export function inspectLocalGraphqlPayload(body: unknown): string | null {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Send one GraphQL operation per request.');
@@ -36,6 +40,11 @@ export class LocalRequestBudget {
     }
     entry.used++;
     return entry.used <= limit;
+  }
+  /** Without consuming anything: has this key already used up `limit` in its current window? */
+  exhausted(key: string, limit: number): boolean {
+    const entry = this.entries.get(key);
+    return !!entry && entry.resetAt > this.now() && entry.used >= limit;
   }
 }
 

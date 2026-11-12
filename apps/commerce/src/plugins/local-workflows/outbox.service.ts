@@ -1,52 +1,54 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { AccountRegistrationEvent, EventBus, IdentifierChangeRequestEvent, Logger, PasswordResetEvent, User } from '@vendure/core';
-import { randomUUID } from 'node:crypto';
+import { AccountRegistrationEvent, EventBus, IdentifierChangeRequestEvent, Logger, PasswordResetEvent, RequestContext, User } from '@vendure/core';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { assertLocalDevelopment, commerceDirectory, readEnvironment } from '../../environment';
+import { assertLocalDevelopment } from '../../environment';
+import { dedupeKeys } from '../mail/mail-keys';
+import { DEV_OUTBOX_DIRECTORY } from '../mail/mail-transport';
+import { MailService } from '../mail/mail.service';
 
 export type DevelopmentMessage = {
   id: string; createdAt: string; kind: string; recipient: string; subject: string; body: string; url: string;
 };
 
+type AccountMailKind = 'verification' | 'password-reset' | 'email-change';
+
+/**
+ * Account mail (verification, password reset, email change) rides the durable MailService like every other
+ * message; the JSON written to the private dev outbox is unchanged. This service keeps two jobs: translating
+ * Vendure's account events into outbox rows, and reading the dev outbox for the SuperAdmin-only inbox.
+ */
 @Injectable()
 export class LocalOutboxService implements OnModuleInit, OnModuleDestroy {
-  private readonly directory = path.join(commerceDirectory, 'private/dev-outbox');
+  private readonly directory = DEV_OUTBOX_DIRECTORY;
   private readonly subscriptions: Array<{ unsubscribe(): void }> = [];
-  constructor(private readonly events: EventBus) {}
+  constructor(private readonly events: EventBus, private readonly mail: MailService) {}
 
   onModuleInit() {
     // Vendure ofType emits only after an active transaction commits. A rolled-back
     // registration/reset must never produce a message containing an unusable token.
-    this.subscriptions.push(this.events.ofType(AccountRegistrationEvent).subscribe(event => this.enqueueWrite(event.user, 'verification')));
-    this.subscriptions.push(this.events.ofType(PasswordResetEvent).subscribe(event => this.enqueueWrite(event.user, 'password-reset')));
-    this.subscriptions.push(this.events.ofType(IdentifierChangeRequestEvent).subscribe(event => this.enqueueWrite(event.user, 'email-change')));
+    this.subscriptions.push(this.events.ofType(AccountRegistrationEvent).subscribe(event => this.enqueueWrite(event.ctx, event.user, 'verification')));
+    this.subscriptions.push(this.events.ofType(PasswordResetEvent).subscribe(event => this.enqueueWrite(event.ctx, event.user, 'password-reset')));
+    this.subscriptions.push(this.events.ofType(IdentifierChangeRequestEvent).subscribe(event => this.enqueueWrite(event.ctx, event.user, 'email-change')));
   }
 
   onModuleDestroy() { for (const subscription of this.subscriptions) subscription.unsubscribe(); }
 
-  private enqueueWrite(user: User, kind: string) {
-    void this.record(user, kind).catch(() => Logger.error('A local development message could not be saved. Retry the verification/reset request.', 'LocalOutbox'));
+  private enqueueWrite(ctx: RequestContext, user: User, kind: AccountMailKind) {
+    void this.record(ctx, user, kind).catch(() => Logger.error('A local development message could not be queued. Retry the verification/reset request.', 'LocalOutbox'));
   }
 
-  private async record(user: User, kind: string) {
+  private async record(ctx: RequestContext, user: User, kind: AccountMailKind) {
     assertLocalDevelopment('Private local message outbox');
     const native = user.getNativeAuthenticationMethod(false);
     const token = kind === 'verification' ? native?.verificationToken : kind === 'password-reset' ? native?.passwordResetToken : native?.identifierChangeToken;
     if (!native || !token) return;
-    const route = kind === 'verification' ? '/account/verify' : kind === 'password-reset' ? '/account/reset-password' : '/account/verify-email';
-    const subject = kind === 'verification' ? 'Verify your local account' : kind === 'password-reset' ? 'Reset your local password' : 'Verify your new email address';
-    const message: DevelopmentMessage = {
-      id: randomUUID(), createdAt: new Date().toISOString(), kind,
-      recipient: kind === 'email-change' ? native.pendingIdentifier ?? native.identifier : native.identifier,
-      subject, body: 'LOCAL DEVELOPMENT ONLY. No email was sent. Open this one-time link to continue. Only the store administrator can read this inbox.',
-      url: `${readEnvironment().shopOrigin}${route}?token=${encodeURIComponent(token)}`,
-    };
-    await fs.mkdir(this.directory, { recursive: true, mode: 0o700 });
-    const target = path.join(this.directory, `${message.id}.json`);
-    const temporary = `${target}.tmp`;
-    await fs.writeFile(temporary, JSON.stringify(message, null, 2), { flag: 'wx', mode: 0o600 });
-    await fs.rename(temporary, target);
+    await this.mail.enqueue(ctx, {
+      kind,
+      to: kind === 'email-change' ? native.pendingIdentifier ?? native.identifier : native.identifier,
+      data: { token },
+      dedupeKey: dedupeKeys.account(kind, user.id, token),
+    });
   }
 
   async list(take = 25): Promise<DevelopmentMessage[]> {
@@ -56,9 +58,13 @@ export class LocalOutboxService implements OnModuleInit, OnModuleDestroy {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
       throw error;
     }
-    const messages = await Promise.all(names.filter(name => /^[a-f0-9-]{36}\.json$/.test(name)).map(async name => {
-      return JSON.parse(await fs.readFile(path.join(this.directory, name), 'utf8')) as DevelopmentMessage;
-    }));
-    return messages.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, Math.max(1, Math.min(take, 100)));
+    const limit = Math.max(1, Math.min(take, 100));
+    // The directory only ever grows during development. Stat every file (cheap), then read and parse only the newest few.
+    const files = (await Promise.all(names.filter(name => /^[a-f0-9-]{36}\.json$/.test(name)).map(async name => {
+      const stat = await fs.stat(path.join(this.directory, name)).catch(() => null);
+      return stat ? { name, modified: stat.mtimeMs } : null;
+    }))).filter((file): file is { name: string; modified: number } => file !== null).sort((a, b) => b.modified - a.modified).slice(0, limit);
+    const messages = await Promise.all(files.map(async file => JSON.parse(await fs.readFile(path.join(this.directory, file.name), 'utf8')) as DevelopmentMessage));
+    return messages.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 }

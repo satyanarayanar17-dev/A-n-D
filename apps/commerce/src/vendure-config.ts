@@ -5,6 +5,7 @@ import {
   DefaultSchedulerPlugin,
   DefaultSearchPlugin,
   defaultOrderProcess,
+  defaultRefundProcess,
   LanguageCode,
   VendureConfig,
 } from '@vendure/core';
@@ -13,12 +14,23 @@ import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import { commerceDirectory, readEnvironment } from './environment';
 import { LocalWorkflowsPlugin, localShippingEligibilityChecker } from './plugins/local-workflows/plugin';
+import { MailPlugin } from './plugins/mail/plugin';
+import { razorpayPaymentHandler } from './plugins/razorpay/handler';
+import { keepRefundPendingProcess } from './plugins/razorpay/refund-process';
+import { RazorpayPlugin } from './plugins/razorpay/plugin';
 import { localPaymentHandler } from './plugins/local-workflows/simulator';
 import { localCheckoutProcess } from './plugins/local-workflows/order-guards';
 import { validateCustomerPassword } from './plugins/local-workflows/rules';
 import { localApiRequestLimits } from './plugins/local-workflows/request-limits';
 
 const env = readEnvironment();
+
+/**
+ * Plugins that own application tables. Their schema comes only from versioned migrations: schema:init builds the
+ * core baseline WITHOUT them (the whole array is excluded in init-dev-database.ts), then runs the migrations, and
+ * `npm run db:check-drift` proves entities and migrations agree. After Hours joins this list in Phase 6.
+ */
+export const applicationPlugins = [LocalWorkflowsPlugin, MailPlugin, RazorpayPlugin];
 
 export const config: VendureConfig = {
   apiOptions: {
@@ -63,7 +75,11 @@ export const config: VendureConfig = {
   },
   assetOptions: { uploadMaxFileSize: 10_000_000 },
   paymentOptions: {
-    paymentMethodHandlers: [localPaymentHandler], // Explicit local simulator. No payment provider or card handling.
+    // The explicit local simulator, plus Razorpay test mode / the local mock (verified server-side, no card handling here).
+    // Which one the storefront offers is the PAYMENT_MODE setting; the simulator stays callable in every mode.
+    paymentMethodHandlers: [localPaymentHandler, razorpayPaymentHandler],
+    // Keep Vendure's own refund process and let a refund the gateway has not paid out yet stay Pending.
+    refundProcess: [defaultRefundProcess, keepRefundPendingProcess],
   },
   shippingOptions: { shippingEligibilityCheckers: [localShippingEligibilityChecker] },
   orderOptions: {
@@ -83,7 +99,7 @@ export const config: VendureConfig = {
     ],
   },
   plugins: [
-    LocalWorkflowsPlugin,
+    ...applicationPlugins,
     GraphiqlPlugin.init(),
     AssetServerPlugin.init({
       route: 'assets',

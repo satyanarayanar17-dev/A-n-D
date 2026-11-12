@@ -91,6 +91,8 @@ jobs:
       - run: npm run setup:local
       - run: npm run schema:init
       - run: npm run seed
+      - name: Check that migrations and entities agree
+        run: npm run db:check-drift
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Start isolated development services
@@ -99,6 +101,7 @@ jobs:
           npm run dev:api > .local/api-ci.log 2>&1 &
           npm run dev:worker > .local/worker-ci.log 2>&1 &
           npm run dev:storefront > .local/storefront-ci.log 2>&1 &
+          node tools/mock-razorpay.mjs > .local/mock-ci.log 2>&1 &
           node tools/wait-for-local.mjs
       - run: npm run test:e2e
       # Auth and recovery traces can contain one-time tokens. Do not upload them.
