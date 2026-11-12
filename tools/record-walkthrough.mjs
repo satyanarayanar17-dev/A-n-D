@@ -338,7 +338,8 @@ scene('members-discuss', 'Discussions', async page => {
     if (await existing.count()) await glide(page, existing.first(), { click: true });
     else {
       // an empty community: start the first thread, as a member would
-      await glide(page, page.locator('#start summary'), { click: true }); await pause(700);
+      // the panel is already open on an empty community; clicking its summary would close it
+      if (!(await page.locator('#start[open]').count())) { await glide(page, page.locator('#start summary'), { click: true }); await pause(700); }
       const form = page.getByTestId('thread-form');
       await soft(async () => { await form.getByLabel('Topic').selectOption('STYLING'); });
       await type(form.getByLabel('Title', { exact: true }), 'What should the next drop ask?');
