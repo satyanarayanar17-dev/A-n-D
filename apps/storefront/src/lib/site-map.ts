@@ -17,7 +17,7 @@ export interface SiteLink {
 }
 
 /** Highest revamp phase whose routes exist. Bumped as each phase lands. */
-export const BUILT_PHASE = 5;
+export const BUILT_PHASE = 6;
 
 export const SITE_LINKS: readonly SiteLink[] = [
   { id: 'shop-all', href: '/shop', label: 'Shop All', group: 'shop', phase: 3, primary: true },
