@@ -7,6 +7,7 @@ import {
   AssetService,
   ChannelService,
   CountryService,
+  CustomerService,
   CurrencyCode,
   LanguageCode,
   ProductService,
@@ -27,6 +28,7 @@ import { assertLocalDevelopment, commerceDirectory, readEnvironment } from '../e
 import { config } from '../vendure-config';
 import { LOCAL_PAYMENT_CODE, LOCAL_SHIPPING_CODE } from '../plugins/local-workflows/rules';
 import { RAZORPAY_PAYMENT_CODE } from '../plugins/razorpay/constants';
+import { seedDemoCommunity } from './seed-community';
 
 type CatalogEntry = {
   id: string;
@@ -237,6 +239,8 @@ async function main() {
       }
     }
     await app.get(SearchService).reindex(ctx);
+    const community = await seedDemoCommunity(app.get(TransactionalConnection), ctx, app.get(CustomerService));
+    console.info(community);
     console.info(`LOCAL FIXTURES seeded: ${createdProducts} new products, ${createdVariants} new variants. Existing SKU prices/stock preserved. New variants: INR 1,999.00, stock 10, zero test tax. Local-only payment simulator (and Razorpay test/mock method, enabled only outside simulator mode) and INR 50 manual test shipping configured. Product and variant names come from packages/catalog/pairs.json display names. No external money or carrier operation. Start the worker to process search indexing.`);
   } finally {
     await worker.app.close();

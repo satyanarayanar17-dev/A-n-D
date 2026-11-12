@@ -64,6 +64,32 @@ async function glide(page, locator, { click = false, steps = 30 } = {}) {
 async function type(locator, text) { await locator.click(); await locator.pressSequentially(text, { delay: 35 }); }
 async function chapter(page, title, description, ms = 2300) { await page.screencast.showChapter(title, { description, duration: ms }); await pause(ms + 200); }
 
+/** The newest development-outbox message link for an address whose path matches, read through the admin API. */
+async function outboxLink(email, pathname) {
+  const { readFileSync } = await import('node:fs');
+  const env = Object.fromEntries(readFileSync(path.join(root, 'apps/commerce/.env'), 'utf8').split(/\r?\n/).filter(line => /^[A-Z][A-Z0-9_]*=/.test(line)).map(line => { const at = line.indexOf('='); return [line.slice(0, at), line.slice(at + 1).replace(/^['"]|['"]$/g, '')]; }));
+  const call = async (query, variables, token) => {
+    const response = await fetch('http://127.0.0.1:3001/admin-api', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ query, variables }) });
+    return { json: await response.json(), token: response.headers.get('vendure-auth-token') };
+  };
+  const login = await call('mutation($u:String!,$p:String!){login(username:$u,password:$p){__typename}}', { u: env.SUPERADMIN_USERNAME, p: env.SUPERADMIN_PASSWORD });
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const list = await call('{localDevelopmentMessages(take:100){recipient url createdAt}}', {}, login.token);
+    const match = (list.json.data?.localDevelopmentMessages ?? []).filter(item => item.recipient === email && new URL(item.url).pathname === pathname).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+    if (match) return match.url;
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  return null;
+}
+async function tinyPhoto() {
+  const sharp = createRequire(path.join(root, 'package.json'))('sharp');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b46a"/><stop offset="1" stop-color="#6b1424"/></linearGradient></defs><rect width="480" height="600" fill="url(#g)"/></svg>';
+  return sharp(Buffer.from(svg)).png().toBuffer();
+}
+const PASSWORD = 'Walkthrough-Only-Password-42!';
+/** Runs an optional interaction; a changed page must never cost the rest of the scene. */
+const soft = async step => { try { await step(); } catch (error) { console.log('   (skipped a step: ' + String(error?.message || error).split('\n')[0].slice(0, 120) + ')'); } };
+
 const scenes = [];
 const scene = (id, title, fn, { needs = [], mobileToo = true } = {}) => scenes.push({ id, title, fn, needs, mobileToo });
 
@@ -230,6 +256,97 @@ scene('track', 'Track an order', async page => {
   await glide(page, page.getByRole('button', { name: /Find my order/ }), { click: true }); await pause(2200);
   await tour(page, { screens: 2, dwell: 1000, back: true });
 }, { needs: ['/track'] });
+
+scene('after-hours', 'A&D After Hours', async page => {
+  await page.goto(base + '/after-hours', { waitUntil: 'load' });
+  await chapter(page, 'After Hours', 'The members\u2019 side of A&D: votes, ideas, events, fits and conversation', 2300);
+  await tour(page, { screens: 5, dwell: 1000, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('membership', 'Becoming a member', async page => {
+  if (!shared.email) throw new Error('needs the order placed in the checkout scene');
+  const verify = await outboxLink(shared.email, '/account/verify');
+  if (!verify) throw new Error('no verification message in the local outbox');
+  await page.goto(verify, { waitUntil: 'load' });
+  await chapter(page, 'Your first order opens the door', 'Choose a password, read the Code of Conduct, step inside', 2400);
+  await type(page.getByLabel('New password'), PASSWORD); await pause(500);
+  await glide(page, page.getByRole('button', { name: /Activate my account/ }), { click: true });
+  await page.waitForURL(/\/account(\?|$)/, { timeout: 60_000 }); await pause(1800);
+  await page.goto(base + '/after-hours/join', { waitUntil: 'load' }); await pause(1500);
+  await tour(page, { screens: 2, dwell: 900, back: true });
+  await soft(async () => {
+    await glide(page, page.getByLabel(/I have read the Code of Conduct/), { click: true }); await pause(700);
+    await glide(page, page.getByRole('button', { name: /Enter After Hours/ }), { click: true });
+    await page.waitForURL('**/after-hours/home', { timeout: 60_000 });
+  });
+  await pause(1500);
+}, { needs: ['/after-hours'] });
+
+scene('members-home', 'Inside After Hours', async page => {
+  await page.goto(base + '/after-hours/home', { waitUntil: 'load' });
+  await chapter(page, 'Your home in After Hours', 'Open votes, what is coming up, your level', 2100);
+  await tour(page, { screens: 3, dwell: 1000, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('members-vote', 'Votes', async page => {
+  await page.goto(base + '/after-hours/vote', { waitUntil: 'load' });
+  await chapter(page, 'Vote on what comes next', 'One voice each; results once you have voted', 2000);
+  await soft(async () => {
+    const card = page.locator('article, section').filter({ has: page.getByRole('button', { name: /Cast my vote/ }) }).first();
+    await glide(page, card.getByRole('radio').first(), { click: true }); await pause(700);
+    await glide(page, card.getByRole('button', { name: /Cast my vote/ }), { click: true }); await pause(2200);
+  });
+  await tour(page, { screens: 2, dwell: 900, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('members-ideas', 'Ideas', async page => {
+  await page.goto(base + '/after-hours/ideas', { waitUntil: 'load' });
+  await chapter(page, 'Share an idea', 'The team reads every one', 1900);
+  await soft(async () => {
+    await type(page.getByLabel('Title', { exact: true }), 'A piece for the first hour of the day');
+    await type(page.getByLabel('Tell us more'), 'Soft light on one side, a little more weight on the other. Something to put on without thinking.');
+    await glide(page, page.getByRole('button', { name: /Share with the team/ }), { click: true }); await pause(2200);
+  });
+  await tour(page, { screens: 2, dwell: 900, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('members-events', 'Events', async page => {
+  await page.goto(base + '/after-hours/events', { waitUntil: 'load' });
+  await chapter(page, 'Events', 'RSVP, a waitlist when it is full, sides for the challenges', 2000);
+  await soft(async () => { await glide(page, page.getByRole('button', { name: /I am going/ }).first(), { click: true }); await pause(2200); });
+  await tour(page, { screens: 2, dwell: 900, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('members-fits', 'Fits', async page => {
+  await page.goto(base + '/after-hours/fits', { waitUntil: 'load' });
+  await chapter(page, 'Fits', 'Photos wait for a human review before anyone sees them', 2100);
+  await soft(async () => {
+    await page.locator('input[type=file]').setInputFiles({ name: 'fit.png', mimeType: 'image/png', buffer: await tinyPhoto() }); await pause(1000);
+    await type(page.getByLabel('Caption'), 'Cloud Nine, first day out');
+    await soft(async () => { await page.getByLabel('Your side').selectOption('angels'); });
+    await glide(page, page.getByRole('button', { name: /Share my fit/ }), { click: true }); await pause(2600);
+  });
+  await tour(page, { screens: 2, dwell: 900, back: true });
+}, { needs: ['/after-hours'] });
+
+scene('members-discuss', 'Discussions', async page => {
+  await page.goto(base + '/after-hours/discuss', { waitUntil: 'load' });
+  await chapter(page, 'Talk it through', 'Threads with one level of replies, and a way to report', 2000);
+  await tour(page, { screens: 2, dwell: 900, back: true });
+  await soft(async () => {
+    await glide(page, page.locator('main a[href^="/after-hours/discuss/"]').first(), { click: true });
+    await page.waitForURL('**/after-hours/discuss/**', { timeout: 30_000 }); await pause(1500);
+    await type(page.getByLabel('Join the conversation'), 'That is the part I keep coming back to.');
+    await glide(page, page.getByRole('button', { name: /Post reply/ }), { click: true }); await pause(2200);
+    await tour(page, { screens: 2, dwell: 900, back: false });
+  });
+}, { needs: ['/after-hours'] });
+
+scene('members-profile', 'Profile', async page => {
+  await page.goto(base + '/after-hours/profile', { waitUntil: 'load' });
+  await chapter(page, 'Your profile', 'A display name, a side, a city: nothing more is shown to other members', 2100);
+  await tour(page, { screens: 2, dwell: 900, back: true });
+}, { needs: ['/after-hours'] });
 
 scene('account', 'Your account', async page => {
   await page.goto(base + '/account', { waitUntil: 'load' });

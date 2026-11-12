@@ -189,7 +189,7 @@ export function renderMail(kind: MailKind, recipient: string, data: Data, env: R
         page('Your payment is being refunded', intro, url, 'Return to your bag'), url);
     }
     case 'thread-reply': {
-      const url = shopUrl(env.shopOrigin, `/after-hours/threads/${int(data, 'threadId')}`);
+      const url = shopUrl(env.shopOrigin, `/after-hours/discuss/${int(data, 'threadId')}`);
       const title = str(data, 'threadTitle', 140);
       const who = str(data, 'replierName', 60);
       const intro = `${who} replied to "${title}".`;

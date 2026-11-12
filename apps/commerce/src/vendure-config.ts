@@ -18,6 +18,7 @@ import { MailPlugin } from './plugins/mail/plugin';
 import { razorpayPaymentHandler } from './plugins/razorpay/handler';
 import { keepRefundPendingProcess } from './plugins/razorpay/refund-process';
 import { RazorpayPlugin } from './plugins/razorpay/plugin';
+import { AfterHoursPlugin } from './plugins/after-hours/plugin';
 import { localPaymentHandler } from './plugins/local-workflows/simulator';
 import { localCheckoutProcess } from './plugins/local-workflows/order-guards';
 import { validateCustomerPassword } from './plugins/local-workflows/rules';
@@ -28,9 +29,9 @@ const env = readEnvironment();
 /**
  * Plugins that own application tables. Their schema comes only from versioned migrations: schema:init builds the
  * core baseline WITHOUT them (the whole array is excluded in init-dev-database.ts), then runs the migrations, and
- * `npm run db:check-drift` proves entities and migrations agree. After Hours joins this list in Phase 6.
+ * `npm run db:check-drift` proves entities and migrations agree.
  */
-export const applicationPlugins = [LocalWorkflowsPlugin, MailPlugin, RazorpayPlugin];
+export const applicationPlugins = [LocalWorkflowsPlugin, MailPlugin, RazorpayPlugin, AfterHoursPlugin];
 
 export const config: VendureConfig = {
   apiOptions: {

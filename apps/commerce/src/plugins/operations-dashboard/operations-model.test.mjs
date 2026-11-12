@@ -30,7 +30,7 @@ test('every mail kind links only to an allowlisted storefront route with exactly
     `${origin}/notify/confirm?token=test-value`,
     `${origin}/notify/unsubscribe?token=test-value`,
     `${origin}/after-hours/join?invite=test-value`,
-    `${origin}/after-hours/threads/42`,
+    `${origin}/after-hours/discuss/42`,
   ]) assert.equal(localAccountLink(link), link, link);
   for (const link of [
     `${origin}/order/ABC?t=x`,
@@ -45,9 +45,9 @@ test('every mail kind links only to an allowlisted storefront route with exactly
     `${origin}/after-hours/join?token=test-value`,
     `${origin}/after-hours/join`,
     `${origin}/after-hours/join?invite=a&invite=b`,
-    `${origin}/after-hours/threads/42?x=1`,
-    `${origin}/after-hours/threads/abc`,
-    `${origin}/after-hours/threads/42/edit`,
+    `${origin}/after-hours/discuss/42?x=1`,
+    `${origin}/after-hours/discuss/abc`,
+    `${origin}/after-hours/discuss/42/edit`,
     `${origin}/after-hours/home`,
     `${origin}/account/verify?token=a&token=b`,
     `${origin}/account/verify-email?token=${'x'.repeat(2049)}`,

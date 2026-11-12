@@ -220,9 +220,9 @@ Every message is an outbox row written in the same transaction as the action tha
 | `notify-confirm` | `subscribeDropNotify` | `/notify/confirm?token=` | per issued token |
 | `notify-drop-live` | template ready; trigger is Phase 6 | `/drops/<slug>` | `drop-live:<slug>:<subscription id>` |
 | `community-invitation` | template ready; trigger is Phase 6 (member and guest variants) | `/after-hours/join?invite=` | `community-invitation:<customer id>` |
-| `thread-reply` | template ready; trigger is Phase 6 | `/after-hours/threads/<id>` | `thread-reply:<thread>:<member>:<clock hour>` |
+| `thread-reply` | template ready; trigger is Phase 6 | `/after-hours/discuss/<id>` | `thread-reply:<thread>:<member>:<clock hour>` |
 
-Storefront routes the mail links to: `/account/verify`, `/account/reset-password`, `/account/verify-email`, `/order/[code]` (handles `t`), `/newsletter/confirm`, `/newsletter/unsubscribe`, `/notify/confirm`, `/notify/unsubscribe`, `/after-hours/join`. The Phase 6 thread link is `/after-hours/threads/<id>` as designed; if the storefront names that route `discuss/[id]`, change the template path (`mail/templates.ts`) and the dashboard allowlist (`operations-model.ts`) together.
+Storefront routes the mail links to: `/account/verify`, `/account/reset-password`, `/account/verify-email`, `/order/[code]` (handles `t`), `/newsletter/confirm`, `/newsletter/unsubscribe`, `/notify/confirm`, `/notify/unsubscribe`, `/after-hours/join`. The Phase 6 thread link is `/after-hours/discuss/<id>` (aligned with the storefront route `discuss/[id]` in Phase 6; the template and the dashboard allowlist changed together).
 
 Token-bearing rows (`verification`, `password-reset`, `email-change`, `newsletter-confirm`, `notify-confirm`, `community-invitation`) are scrubbed to `{ "scrubbed": true }` once sent. The order-confirmation receipt is minted when the message is sent, so no row ever stores a usable credential. The Dashboard shows an "Open local account link" button only for links on the allowlist (the routes above except the drop and cart links), and only for the exact parameter each route takes.
 

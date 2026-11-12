@@ -33,7 +33,7 @@ const accountLinkRoutes: readonly AccountLinkRoute[] = [
   { path: /^\/order\/[A-Za-z0-9_-]{4,64}$/, parameter: 't' },
   { path: /^\/(?:newsletter|notify)\/(?:confirm|unsubscribe)$/, parameter: 'token' },
   { path: /^\/after-hours\/join$/, parameter: 'invite' },
-  { path: /^\/after-hours\/threads\/\d{1,12}$/, parameter: null },
+  { path: /^\/after-hours\/discuss\/\d{1,12}$/, parameter: null },
 ];
 
 /** Verification secrets may only navigate to the local storefront's known routes (an allowlist, with the origin checked). */

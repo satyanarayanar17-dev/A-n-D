@@ -216,7 +216,7 @@ test('order confirmation mail is sent once, however often the payment is replaye
   expect(row.data).toMatchObject({ orderCode: order.code, currencyCode: 'INR', totalWithTax: order.totalWithTax });
   expect(JSON.stringify(row.data), 'the stored row never holds a receipt or any other credential').not.toMatch(/receipt|token|[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}/);
   expect((await sql('SELECT count(*)::int AS count FROM mail_outbox WHERE "dedupeKey" = $1', [`order-confirmation:${order.code}`]))[0].count).toBe(1);
-  const link = new URL((await messagesFor(admin, email))[0].url);
+  const link = new URL((await messagesFor(admin, email)).find(message => message.kind === 'order-confirmation')!.url);
   expect(link.pathname).toBe(`/order/${order.code}`);
   expect((await viewOrder(new ApiClient(), order.code, { receipt: link.searchParams.get('t') })).ok).toBe(true);
 });
