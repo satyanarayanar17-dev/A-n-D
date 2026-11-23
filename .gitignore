@@ -44,3 +44,6 @@ tools/brand/__pycache__/
 /angels-demons-walkthrough*.webm
 /angels-demons-walkthrough*.mp4
 /angels-demons-walkthrough*.report.json
+
+# Texture study sources (large .blend/.png): local-only, kept out of git history
+/assets/3d/texture-studies/
