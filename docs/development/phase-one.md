@@ -8,7 +8,7 @@ Development has been approved. This milestone establishes the local application 
 
 | Component | Location | Foundation scope |
 | --- | --- | --- |
-| Storefront | [apps/storefront](../../apps/storefront/) | Next.js 16.4.3, React 19.3.1 and TypeScript; responsive product browsing backed by the commerce API. |
+| Storefront | [apps/storefront](../../apps/storefront/) | Next.js 16.4.6, React 19.3.1 and TypeScript; responsive product browsing backed by the commerce API. |
 | Commerce | [apps/commerce](../../apps/commerce/) | Vendure 3.8.1 API, separate worker, native React Dashboard and a local PostgreSQL 17 database. |
 | Shared catalog | [packages/catalog](../../packages/catalog/) | Metadata for the 13 approved garment concepts; shared identifiers and source artwork references. |
 | Original source | [dist](../../dist/) | Preserved prototype and approved assets, not a disposable build directory. |
