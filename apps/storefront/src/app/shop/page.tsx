@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { drops as overlayDrops, pairIndex } from '@angels-demons/catalog/pairs';
+import { RailWalk } from '@/components/house/rail-walk';
 import { PageShell } from '@/components/site/page-shell';
 import { OfflineNotice } from '@/components/site/offline-notice';
 import { PairCard } from '@/components/ui/pair-card';
-import { PieceCard } from '@/components/shop/piece-card';
+import { PieceCard, priceLabel } from '@/components/shop/piece-card';
 import { ShopToolbar } from '@/components/shop/shop-toolbar';
 import { DropHeader } from '@/components/shop/drop-header';
 import { NextDrop } from '@/components/shop/next-drop';
 import { TbcBanner } from '@/components/ui/fact';
 import { getProducts } from '@/lib/commerce';
+import { railWalkPieces } from '@/lib/rail-walk';
 import { filterAndSort, groupByDrop, parseShopParams, shopUrl } from '@/lib/shop-params';
 import '@/styles/pages/shop.css';
 
@@ -33,22 +35,26 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
     { side: 'demons' as const, label: 'Demons', count: counts.demons },
   ];
 
-  return (
-    <PageShell side="both" notice={!data.online ? <OfflineNotice /> : undefined}>
-      <div className="ad-container">
-        <header className="ad-page-head">
-          <p className="ad-eyebrow ad-eyebrow--accent">The complete drop</p>
-          <h1 className="ad-h1">Shop <em>all.</em></h1>
-          <p className="ad-lead">Every piece belongs to a pair: an Angel and its Demon counterpart, two readings of one human idea. Browse by side, by drop, or all at once.</p>
-        </header>
+  const rail = railWalkPieces(visible, priceLabel);
+  const head = (
+    <>
+      <h1 id="shop-title" className="ad-h1">Shop <em>all.</em></h1>
+      <nav className="ad-tabs" aria-label="Filter by side">
+        {tabs.map(tab => (
+          <Link key={tab.side} href={shopUrl(params, { side: tab.side })} scroll={false} aria-current={params.side === tab.side ? 'page' : undefined}>
+            {tab.label}<span className="ad-tab-count">{tab.count}</span>
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
 
-        <nav className="ad-tabs" aria-label="Filter by side">
-          {tabs.map(tab => (
-            <Link key={tab.side} href={shopUrl(params, { side: tab.side })} aria-current={params.side === tab.side ? 'page' : undefined}>
-              {tab.label}<span className="ad-tab-count">{tab.count}</span>
-            </Link>
-          ))}
-        </nav>
+  return (
+    <PageShell side="both" scene notice={!data.online ? <OfflineNotice /> : undefined}>
+      {rail.length > 0 ? <RailWalk pieces={rail} labelledBy="shop-title" decorative>{head}</RailWalk> : <header className="hs-rail-head hs-rail-head--alone">{head}</header>}
+      <section className="hs-list" data-view="quiet" aria-label="Every piece">
+      <div className="ad-container">
+        <p className="ad-lead">Every piece belongs to a pair: an Angel and its Demon counterpart, two readings of one human idea. Browse by side, by drop, or all at once.</p>
 
         <ShopToolbar params={params} drops={overlayDrops.map(drop => ({ slug: drop.slug, label: `Drop ${String(drop.number).padStart(2, '0')} · ${drop.name}` }))} count={visible.length} />
         <TbcBanner ids={['pricing.final']}>Prices shown are sample prices until final pricing is confirmed.</TbcBanner>
@@ -85,6 +91,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         )}
       </div>
       <NextDrop />
+      </section>
     </PageShell>
   );
 }

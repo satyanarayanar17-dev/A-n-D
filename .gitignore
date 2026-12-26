@@ -47,3 +47,11 @@ tools/brand/__pycache__/
 
 # Texture study sources (large .blend/.png): local-only, kept out of git history
 /assets/3d/texture-studies/
+
+# Working files of the 3D house (Blender backups, previews and raw bakes; the scripts rebuild them)
+*.blend1
+/assets/3d/house/**/stage/
+/assets/3d/house/emblem/*.npz
+/assets/3d/house/emblem/textures/
+/assets/3d/house/review/
+__pycache__/

@@ -1,0 +1,687 @@
+{
+ "room": "angels",
+ "quality": "quick",
+ "axes": "glTF / three.js: +X right, +Y up, visitor walks toward -Z; metres; see assets/3d/house/plan.json",
+ "glb": "room.glb (meshopt; TEXCOORD_0 = Tile in metres, TEXCOORD_1 = Light; no textures embedded)",
+ "lightmapContract": {
+  "uv": "TEXCOORD_1, flipY = false (as any glTF texture)",
+  "decode": "L = range * sRGB_decode(texel); L is the light a white surface shows (Cycles diffuse direct + indirect, no colour); multiply by albedo",
+  "note": "emit_ materials and metals take no lightmap; exposure used for the review renders: AgX, exposure 0.0"
+ },
+ "lightmaps": {
+  "architecture": {
+   "files": {
+    "2048": "lightmap-architecture-2048.webp",
+    "4096": "lightmap-architecture-2048.webp"
+   },
+   "range": 8.016,
+   "bakedResolution": 2048,
+   "mean": 0.9422,
+   "median": 0.6035
+  },
+  "fixtures": {
+   "files": {
+    "2048": "lightmap-fixtures-2048.webp",
+    "4096": "lightmap-fixtures-2048.webp"
+   },
+   "range": 4.604,
+   "bakedResolution": 2048,
+   "mean": 0.3837,
+   "median": 0.2013
+  },
+  "alcove": {
+   "files": {
+    "2048": "lightmap-alcove-2048.webp",
+    "4096": "lightmap-alcove-2048.webp"
+   },
+   "range": 5.543,
+   "bakedResolution": 2048,
+   "mean": 1.0792,
+   "median": 1.0859
+  }
+ },
+ "meshes": {
+  "arch_emit_skylight": {
+   "material": "emit_skylight",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 2
+  },
+  "floor_mirror": {
+   "material": "limestone_honed",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 2
+  },
+  "arch_grout": {
+   "material": "grout",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 22
+  },
+  "arch_plaster": {
+   "material": "plaster",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 2640
+  },
+  "arch_shadow": {
+   "material": "shadow",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 160
+  },
+  "arch_travertine": {
+   "material": "travertine",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 548
+  },
+  "portal_glow": {
+   "material": "emit_portal",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 2
+  },
+  "arch_emit_daylight": {
+   "material": "emit_daylight",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 51
+  },
+  "arch_brass": {
+   "material": "brass",
+   "lightmap": "architecture",
+   "range": 8.016,
+   "triangles": 396
+  },
+  "curtains": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 1992
+  },
+  "fix_oak": {
+   "material": "oak",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 6417
+  },
+  "fix_shadow": {
+   "material": "shadow",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 362
+  },
+  "bay_back_1": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "fix_brass": {
+   "material": "brass",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 2512
+  },
+  "fix_emit_led": {
+   "material": "emit_led",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 80
+  },
+  "bay_back_2": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "bay_back_3": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "bay_back_4": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "bay_back_5": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "bay_back_6": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "bay_back_7": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 25
+  },
+  "fix_travertine": {
+   "material": "travertine",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 1876
+  },
+  "fix_linen": {
+   "material": "linen",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 932
+  },
+  "fix_cloth_a": {
+   "material": "cloth_a",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 33182
+  },
+  "fix_cloth_b": {
+   "material": "cloth_b",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 40538
+  },
+  "fix_cloth_c": {
+   "material": "cloth_c",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 39975
+  },
+  "fix_paper": {
+   "material": "paper",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 396
+  },
+  "fix_ceramic": {
+   "material": "ceramic",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 1600
+  },
+  "fix_branch": {
+   "material": "branch",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 972
+  },
+  "mirror_glass": {
+   "material": "mirror",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 2
+  },
+  "curtains_sheer": {
+   "material": "linen_sheer",
+   "lightmap": "fixtures",
+   "range": 4.604,
+   "triangles": 2304
+  },
+  "alc_emit_alcove": {
+   "material": "emit_alcove",
+   "lightmap": "alcove",
+   "range": 5.543,
+   "triangles": 68
+  },
+  "alcove_wall": {
+   "material": "plaster",
+   "lightmap": "alcove",
+   "range": 5.543,
+   "triangles": 800
+  },
+  "alc_travertine": {
+   "material": "travertine",
+   "lightmap": "alcove",
+   "range": 5.543,
+   "triangles": 799
+  },
+  "alc_plaster": {
+   "material": "plaster",
+   "lightmap": "alcove",
+   "range": 5.543,
+   "triangles": 1072
+  }
+ },
+ "materials": {
+  "plaster": {
+   "tint": [
+    0.97,
+    0.955,
+    0.93
+   ],
+   "roughness": 0.92,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-plaster-color.webp",
+    "normal": "/media/house/textures/room-plaster-normal.webp",
+    "rough": "/media/house/textures/room-plaster-rough.webp"
+   },
+   "metresPerRepeat": 2.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "limestone_honed": {
+   "tint": [
+    0.97,
+    0.985,
+    1.0
+   ],
+   "roughness": 0.2,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-limestone-color.webp",
+    "normal": "/media/house/textures/room-limestone-normal.webp",
+    "rough": "/media/house/textures/room-limestone-rough.webp"
+   },
+   "metresPerRepeat": 3.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "travertine": {
+   "tint": [
+    1.0,
+    0.98,
+    0.95
+   ],
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-travertine-color.webp",
+    "normal": "/media/house/textures/room-travertine-normal.webp",
+    "rough": "/media/house/textures/room-travertine-rough.webp"
+   },
+   "metresPerRepeat": 2.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "oak": {
+   "tint": [
+    1.0,
+    0.97,
+    0.92
+   ],
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-oak-color.webp",
+    "normal": "/media/house/textures/room-oak-normal.webp",
+    "rough": "/media/house/textures/room-oak-rough.webp"
+   },
+   "metresPerRepeat": 1.3,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "brass": {
+   "tint": [
+    0.86,
+    0.66,
+    0.34
+   ],
+   "roughness": 0.32,
+   "metalness": 1.0,
+   "textures": {
+    "color": "/media/house/textures/room-metal-color.webp",
+    "normal": "/media/house/textures/room-metal-normal.webp",
+    "rough": "/media/house/textures/room-metal-rough.webp"
+   },
+   "metresPerRepeat": 0.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "linen": {
+   "tint": [
+    0.9,
+    0.86,
+    0.78
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.45,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "linen_sheer": {
+   "tint": [
+    0.97,
+    0.95,
+    0.9
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.45,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "opacity": 0.5
+  },
+  "cloth_a": {
+   "tint": [
+    0.95,
+    0.93,
+    0.88
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "cloth_b": {
+   "tint": [
+    0.8,
+    0.72,
+    0.6
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "cloth_c": {
+   "tint": [
+    0.7,
+    0.74,
+    0.7
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "ceramic": {
+   "tint": [
+    0.78,
+    0.7,
+    0.6
+   ],
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-plaster-color.webp",
+    "normal": "/media/house/textures/room-plaster-normal.webp",
+    "rough": "/media/house/textures/room-plaster-rough.webp"
+   },
+   "metresPerRepeat": 0.9,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "branch": {
+   "tint": [
+    0.3,
+    0.21,
+    0.13
+   ],
+   "roughness": 0.8,
+   "metalness": 0.0
+  },
+  "paper": {
+   "tint": [
+    0.88,
+    0.84,
+    0.76
+   ],
+   "roughness": 0.75,
+   "metalness": 0.0
+  },
+  "shadow": {
+   "tint": [
+    0.05,
+    0.045,
+    0.04
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0
+  },
+  "grout": {
+   "tint": [
+    0.42,
+    0.38,
+    0.32
+   ],
+   "roughness": 0.85,
+   "metalness": 0.0
+  },
+  "mirror": {
+   "tint": [
+    0.92,
+    0.92,
+    0.92
+   ],
+   "roughness": 0.03,
+   "metalness": 1.0
+  }
+ },
+ "emissive": {
+  "emit_daylight": {
+   "color": [
+    0.97,
+    0.98,
+    1.0
+   ],
+   "intensity": 5.0
+  },
+  "emit_skylight": {
+   "color": [
+    0.92,
+    0.96,
+    1.0
+   ],
+   "intensity": 3.5
+  },
+  "emit_led": {
+   "color": [
+    1.0,
+    0.76,
+    0.53
+   ],
+   "intensity": 5.5
+  },
+  "emit_alcove": {
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "intensity": 3.0
+  },
+  "emit_portal": {
+   "color": [
+    0.72,
+    0.035,
+    0.05
+   ],
+   "intensity": 2.0
+  }
+ },
+ "lights": [
+  {
+   "name": "L_portal",
+   "type": "area",
+   "position": [
+    -5.19,
+    1.125,
+    -2.76
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.35999999999999993,
+    1.9124999999999999
+   ],
+   "color": [
+    0.72,
+    0.035,
+    0.05
+   ],
+   "watts": 13
+  },
+  {
+   "name": "L_alcove3",
+   "type": "area",
+   "position": [
+    4.42,
+    3.14,
+    -4.2
+   ],
+   "direction": [
+    0.584,
+    -0.8117,
+    -0.0
+   ],
+   "size": [
+    0.45,
+    0.05
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "watts": 7
+  },
+  {
+   "name": "L_bay3_top",
+   "type": "area",
+   "position": [
+    -0.0,
+    2.61,
+    -9.09
+   ],
+   "direction": [
+    0.0,
+    -0.8762,
+    -0.4819
+   ],
+   "size": [
+    0.55,
+    0.03
+   ],
+   "color": [
+    1.0,
+    0.76,
+    0.53
+   ],
+   "watts": 4.8
+  },
+  {
+   "name": "sun",
+   "type": "directional",
+   "direction": [
+    0.8529,
+    -0.3584,
+    -0.3797
+   ],
+   "color": [
+    1.0,
+    0.955,
+    0.9
+   ],
+   "irradiance": 20.0,
+   "angularDiameterDeg": 1.7,
+   "note": "enters through the three left windows, travels toward +x and -z"
+  },
+  {
+   "name": "L_window1",
+   "type": "area",
+   "position": [
+    -4.64,
+    2.05,
+    2.4
+   ],
+   "direction": [
+    0.995,
+    -0.0995,
+    -0.0
+   ],
+   "size": [
+    1.25,
+    3.1
+   ],
+   "color": [
+    0.93,
+    0.96,
+    1.0
+   ],
+   "watts": 85
+  },
+  {
+   "name": "L_skylight",
+   "type": "area",
+   "position": [
+    0,
+    5.2,
+    -1.0
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "size": [
+    0.75,
+    11.9
+   ],
+   "color": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "watts": 200
+  },
+  {
+   "name": "L_emblem",
+   "type": "spot",
+   "position": [
+    0.0,
+    4.3,
+    1.3
+   ],
+   "direction": [
+    0.0,
+    -0.6925,
+    -0.7214
+   ],
+   "target": [
+    0,
+    1.9,
+    -1.2
+   ],
+   "angleDeg": 48.0,
+   "color": [
+    1.0,
+    0.86,
+    0.68
+   ],
+   "watts": 110
+  }
+ ],
+ "triangles": 139877
+}

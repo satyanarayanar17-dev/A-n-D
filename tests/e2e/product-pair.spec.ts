@@ -23,23 +23,23 @@ test.describe('every product tells its story and offers THE OTHER SIDE', () => {
       // THE IDEA, then the Angel and Demon readings of it, in that order.
       await expect(page.locator('#idea-title')).toContainText('asked from both sides');
       await expect(page.locator('#readings-title')).toHaveText('Two readings of one idea');
-      await expect(page.locator('.ad-reading')).toHaveCount(2);
-      await expect(page.locator('.ad-reading').first()).toHaveAttribute('data-realm', 'angels');
-      await expect(page.locator('.ad-reading').last()).toHaveAttribute('data-realm', 'demons');
-      await expect(page.locator('.ad-reading[data-current]')).toHaveCount(1);
-      await expect(page.locator(`.ad-reading[data-current][data-realm="${piece.realm}"]`)).toContainText('This piece');
+      await expect(page.locator('.hs-reading')).toHaveCount(2);
+      await expect(page.locator('.hs-reading').first()).toHaveAttribute('data-realm', 'angels');
+      await expect(page.locator('.hs-reading').last()).toHaveAttribute('data-realm', 'demons');
+      await expect(page.locator('.hs-reading[data-current]')).toHaveCount(1);
+      await expect(page.locator(`.hs-reading[data-current][data-realm="${piece.realm}"]`)).toContainText('This piece');
       const otherSide = page.locator('#the-other-side').locator('xpath=ancestor::section[1]');
       await expect(otherSide).toBeVisible();
       if (other) {
         await expect(otherSide.getByRole('link', { name: /^Move to/ })).toHaveAttribute('href', `/products/${other}`);
         await expect(page.getByRole('navigation', { name: 'Choose a side' }).getByRole('link', { name: piece.realm === 'angels' ? 'Demons' : 'Angels' })).toHaveAttribute('href', `/products/${other}`);
       } else {
-        await expect(otherSide.getByText('The other side is coming.')).toBeVisible();
+        await expect(otherSide.getByRole('heading', { name: 'Still being made.' })).toBeVisible();
         await expect(page.getByRole('navigation', { name: 'Choose a side' }).getByRole('link', { name: piece.realm === 'angels' ? 'Demons' : 'Angels' })).toHaveAttribute('href', `/${piece.realm === 'angels' ? 'demons' : 'angels'}`);
       }
       // seven planned construction details; none presented as final
-      await expect(page.locator('.ad-quality-item')).toHaveCount(7);
-      await expect(page.locator('.ad-quality-item .ad-chip', { hasText: 'Planned' })).toHaveCount(7);
+      await expect(page.locator('.hs-quality > div')).toHaveCount(7);
+      await expect(page.locator('.hs-quality .ad-chip', { hasText: 'Planned' })).toHaveCount(7);
       await expect(page.getByText(/settled after finished samples have been worn and tested/i)).toBeVisible();
     });
   }

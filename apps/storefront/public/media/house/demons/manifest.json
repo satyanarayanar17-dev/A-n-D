@@ -1,0 +1,1536 @@
+{
+ "room": "demons",
+ "quality": "final",
+ "axes": "glTF / three.js: +X right, +Y up, visitor walks toward -Z; metres; see assets/3d/house/plan.json",
+ "glb": "room.glb (meshopt; TEXCOORD_0 = Tile in metres, TEXCOORD_1 = Light; no textures embedded)",
+ "lightmapContract": {
+  "uv": "TEXCOORD_1, flipY = false (as any glTF texture)",
+  "decode": "L = range * sRGB_decode(texel); L is the light a white surface shows (Cycles diffuse direct + indirect, no colour); multiply by albedo",
+  "note": "emit_ materials and metals take no lightmap; exposure used for the review renders: AgX, exposure 0.0"
+ },
+ "lightmaps": {
+  "architecture": {
+   "files": {
+    "4096": "lightmap-architecture-4096.webp",
+    "2048": "lightmap-architecture-2048.webp"
+   },
+   "range": 2.684,
+   "bakedResolution": 4096,
+   "mean": 0.2236,
+   "median": 0.0305
+  },
+  "fixtures": {
+   "files": {
+    "4096": "lightmap-fixtures-4096.webp",
+    "2048": "lightmap-fixtures-2048.webp"
+   },
+   "range": 1.566,
+   "bakedResolution": 4096,
+   "mean": 0.1305,
+   "median": 0.0354
+  },
+  "alcove": {
+   "files": {
+    "2048": "lightmap-alcove-2048.webp",
+    "4096": "lightmap-alcove-2048.webp"
+   },
+   "range": 6.796,
+   "bakedResolution": 2048,
+   "mean": 0.6898,
+   "median": 0.541
+  }
+ },
+ "meshes": {
+  "arch_emit_spot": {
+   "material": "emit_spot",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 600
+  },
+  "floor_mirror": {
+   "material": "marble_black_honed",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 2
+  },
+  "arch_shadow": {
+   "material": "shadow",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 48
+  },
+  "arch_basalt": {
+   "material": "basalt",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 3558
+  },
+  "arch_marble_black": {
+   "material": "marble_black",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 224
+  },
+  "portal_glow": {
+   "material": "emit_portal",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 2
+  },
+  "arch_emit_crimson": {
+   "material": "emit_crimson",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 12
+  },
+  "arch_oak_charred": {
+   "material": "oak_charred",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 2284
+  },
+  "arch_ceiling_black": {
+   "material": "ceiling_black",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 2
+  },
+  "arch_gunmetal": {
+   "material": "gunmetal",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 412
+  },
+  "arch_emit_ember": {
+   "material": "emit_ember",
+   "lightmap": "architecture",
+   "range": 2.684,
+   "triangles": 12
+  },
+  "curtains": {
+   "material": "velvet",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 2496
+  },
+  "fix_oak_charred": {
+   "material": "oak_charred",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 5194
+  },
+  "fix_shadow": {
+   "material": "shadow",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 110
+  },
+  "bay_back_1": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "fix_gunmetal": {
+   "material": "gunmetal",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 2338
+  },
+  "fix_emit_crimson": {
+   "material": "emit_crimson",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 42
+  },
+  "bay_back_2": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "bay_back_3": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "bay_back_4": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "bay_back_5": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "bay_back_6": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "bay_back_7": {
+   "material": "plaster_bronze",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 4
+  },
+  "fix_marble_black": {
+   "material": "marble_black",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 1876
+  },
+  "fix_suede": {
+   "material": "suede",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 24
+  },
+  "fix_cloth_a": {
+   "material": "cloth_a",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 33746
+  },
+  "fix_cloth_c": {
+   "material": "cloth_c",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 39787
+  },
+  "fix_emit_led": {
+   "material": "emit_led",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 38
+  },
+  "fix_cloth_b": {
+   "material": "cloth_b",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 39786
+  },
+  "fix_paper": {
+   "material": "paper",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 396
+  },
+  "fix_ceramic": {
+   "material": "ceramic",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 1600
+  },
+  "fix_leather": {
+   "material": "leather",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 780
+  },
+  "mirror_glass": {
+   "material": "mirror",
+   "lightmap": "fixtures",
+   "range": 1.566,
+   "triangles": 2
+  },
+  "alc_emit_alcove": {
+   "material": "emit_alcove",
+   "lightmap": "alcove",
+   "range": 6.796,
+   "triangles": 10
+  },
+  "alcove_wall": {
+   "material": "basalt",
+   "lightmap": "alcove",
+   "range": 6.796,
+   "triangles": 800
+  },
+  "alc_marble_black": {
+   "material": "marble_black",
+   "lightmap": "alcove",
+   "range": 6.796,
+   "triangles": 799
+  },
+  "alc_shadow": {
+   "material": "shadow",
+   "lightmap": "alcove",
+   "range": 6.796,
+   "triangles": 35
+  }
+ },
+ "materials": {
+  "oak_charred": {
+   "tint": [
+    0.44,
+    0.44,
+    0.45
+   ],
+   "roughness": 0.55,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-oak-charred-color.webp",
+    "normal": "/media/house/textures/room-oak-charred-normal.webp",
+    "rough": "/media/house/textures/room-oak-charred-rough.webp"
+   },
+   "metresPerRepeat": 1.3,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "plaster_bronze": {
+   "tint": [
+    0.36,
+    0.285,
+    0.27
+   ],
+   "roughness": 0.8,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-plaster-color.webp",
+    "normal": "/media/house/textures/room-plaster-normal.webp",
+    "rough": "/media/house/textures/room-plaster-rough.webp"
+   },
+   "metresPerRepeat": 1.6,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "suede": {
+   "tint": [
+    0.4,
+    0.375,
+    0.355
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.45,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "basalt": {
+   "tint": [
+    0.27,
+    0.265,
+    0.27
+   ],
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-basalt-color.webp",
+    "normal": "/media/house/textures/room-basalt-normal.webp",
+    "rough": "/media/house/textures/room-basalt-rough.webp"
+   },
+   "metresPerRepeat": 1.6,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "marble_black_honed": {
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 0.07,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-marble-black-color.webp",
+    "normal": "/media/house/textures/room-marble-black-normal.webp",
+    "rough": "/media/house/textures/room-marble-black-rough.webp"
+   },
+   "metresPerRepeat": 3.6,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "marble_black": {
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 0.3,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-marble-black-color.webp",
+    "normal": "/media/house/textures/room-marble-black-normal.webp",
+    "rough": "/media/house/textures/room-marble-black-rough.webp"
+   },
+   "metresPerRepeat": 1.6,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "ceiling_black": {
+   "tint": [
+    0.06,
+    0.055,
+    0.055
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-plaster-color.webp",
+    "normal": "/media/house/textures/room-plaster-normal.webp",
+    "rough": "/media/house/textures/room-plaster-rough.webp"
+   },
+   "metresPerRepeat": 2.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "gunmetal": {
+   "tint": [
+    0.3,
+    0.29,
+    0.3
+   ],
+   "roughness": 0.38,
+   "metalness": 1.0,
+   "textures": {
+    "color": "/media/house/textures/room-metal-color.webp",
+    "normal": "/media/house/textures/room-metal-normal.webp",
+    "rough": "/media/house/textures/room-metal-rough.webp"
+   },
+   "metresPerRepeat": 0.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "velvet": {
+   "tint": [
+    0.24,
+    0.016,
+    0.032
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-velvet-color.webp",
+    "normal": "/media/house/textures/room-velvet-normal.webp",
+    "rough": "/media/house/textures/room-velvet-rough.webp"
+   },
+   "metresPerRepeat": 0.5,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "sheen": 1.0
+  },
+  "leather": {
+   "tint": [
+    0.2,
+    0.022,
+    0.03
+   ],
+   "roughness": 0.42,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-leather-color.webp",
+    "normal": "/media/house/textures/room-leather-normal.webp",
+    "rough": "/media/house/textures/room-leather-rough.webp"
+   },
+   "metresPerRepeat": 0.6,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "cloth_a": {
+   "tint": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "cloth_b": {
+   "tint": [
+    0.16,
+    0.15,
+    0.15
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "cloth_c": {
+   "tint": [
+    0.36,
+    0.04,
+    0.06
+   ],
+   "roughness": 0.95,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-linen-color.webp",
+    "normal": "/media/house/textures/room-linen-normal.webp",
+    "rough": "/media/house/textures/room-linen-rough.webp"
+   },
+   "metresPerRepeat": 0.35,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "ceramic": {
+   "tint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "roughness": 0.35,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/room-plaster-color.webp",
+    "normal": "/media/house/textures/room-plaster-normal.webp",
+    "rough": "/media/house/textures/room-plaster-rough.webp"
+   },
+   "metresPerRepeat": 0.9,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12"
+  },
+  "paper": {
+   "tint": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7,
+   "metalness": 0.0
+  },
+  "shadow": {
+   "tint": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0
+  },
+  "mirror": {
+   "tint": [
+    0.92,
+    0.92,
+    0.92
+   ],
+   "roughness": 0.03,
+   "metalness": 1.0
+  }
+ },
+ "emissive": {
+  "emit_crimson": {
+   "color": [
+    0.85,
+    0.012,
+    0.035
+   ],
+   "intensity": 6.0
+  },
+  "emit_ember": {
+   "color": [
+    1.0,
+    0.3,
+    0.07
+   ],
+   "intensity": 30.0
+  },
+  "emit_led": {
+   "color": [
+    1.0,
+    0.95,
+    0.88
+   ],
+   "intensity": 8.0
+  },
+  "emit_alcove": {
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "intensity": 12.0
+  },
+  "emit_spot": {
+   "color": [
+    1.0,
+    0.88,
+    0.72
+   ],
+   "intensity": 60.0
+  },
+  "emit_portal": {
+   "color": [
+    1.0,
+    0.86,
+    0.64
+   ],
+   "intensity": 4.0
+  }
+ },
+ "lights": [
+  {
+   "name": "L_portal",
+   "type": "area",
+   "position": [
+    -5.19,
+    1.416,
+    -2.76
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.35999999999999993,
+    2.4072
+   ],
+   "color": [
+    1.0,
+    0.86,
+    0.64
+   ],
+   "watts": 45
+  },
+  {
+   "name": "L_alcove1",
+   "type": "area",
+   "position": [
+    4.34,
+    3.65,
+    -4.2
+   ],
+   "direction": [
+    0.8,
+    -0.6,
+    -0.0
+   ],
+   "size": [
+    0.7,
+    0.07
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "watts": 17
+  },
+  {
+   "name": "L_bay1_pool",
+   "type": "area",
+   "position": [
+    -3.48,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_bay2_pool",
+   "type": "area",
+   "position": [
+    -2.32,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_bay3_pool",
+   "type": "area",
+   "position": [
+    -1.16,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 0.595
+  },
+  {
+   "name": "L_bay4_pool",
+   "type": "area",
+   "position": [
+    -0.0,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_bay5_pool",
+   "type": "area",
+   "position": [
+    1.16,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_bay6_pool",
+   "type": "area",
+   "position": [
+    2.32,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_bay7_pool",
+   "type": "area",
+   "position": [
+    3.48,
+    1.65,
+    -9.36
+   ],
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.26,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.68
+   ],
+   "watts": 1.7
+  },
+  {
+   "name": "L_slot1",
+   "type": "area",
+   "position": [
+    -4.4,
+    2.3,
+    2.4
+   ],
+   "direction": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "size": [
+    0.26,
+    3.6
+   ],
+   "color": [
+    1.0,
+    0.03,
+    0.06
+   ],
+   "watts": 110
+  },
+  {
+   "name": "L_ember",
+   "type": "area",
+   "position": [
+    0,
+    4.56,
+    -1.0
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "size": [
+    0.07,
+    11.8
+   ],
+   "color": [
+    1.0,
+    0.36,
+    0.1
+   ],
+   "watts": 150
+  },
+  {
+   "name": "L_emblem_a",
+   "type": "spot",
+   "position": [
+    -1.1,
+    4.24,
+    1.0
+   ],
+   "direction": [
+    0.3175,
+    -0.7043,
+    -0.635
+   ],
+   "target": [
+    0,
+    1.8,
+    -1.2
+   ],
+   "angleDeg": 44.0,
+   "color": [
+    1.0,
+    0.96,
+    0.9
+   ],
+   "watts": 500
+  },
+  {
+   "name": "L_emblem_b",
+   "type": "spot",
+   "position": [
+    1.1,
+    4.24,
+    1.0
+   ],
+   "direction": [
+    -0.3175,
+    -0.7043,
+    -0.635
+   ],
+   "target": [
+    0,
+    1.8,
+    -1.2
+   ],
+   "angleDeg": 44.0,
+   "color": [
+    1.0,
+    0.96,
+    0.9
+   ],
+   "watts": 500
+  },
+  {
+   "name": "L_washR0",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    6.6
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    6.6
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR1",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    5.2
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    5.2
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR2",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    3.8
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    3.8
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR3",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    2.4
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    2.4
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR4",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    0.9
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    0.9
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR5",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    -0.9
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    -0.9
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR6",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    -2.2
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    -2.2
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR7",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    -6.4
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    -6.4
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washR8",
+   "type": "spot",
+   "position": [
+    3.65,
+    4.24,
+    -7.8
+   ],
+   "direction": [
+    0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    4.1,
+    0.0,
+    -7.8
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL0",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    6.7
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    6.7
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL1",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    5.7
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    5.7
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL2",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    3.5
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    3.5
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL3",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    1.3
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    1.3
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL4",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    -1.2
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    -1.2
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL5",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    -2.5
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    -2.5
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL6",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    -5.9
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    -5.9
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_washL7",
+   "type": "spot",
+   "position": [
+    -3.65,
+    4.24,
+    -7.4
+   ],
+   "direction": [
+    -0.1055,
+    -0.9944,
+    -0.0
+   ],
+   "target": [
+    -4.1,
+    0.0,
+    -7.4
+   ],
+   "angleDeg": 76.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 75
+  },
+  {
+   "name": "L_down0",
+   "type": "spot",
+   "position": [
+    0.0,
+    4.24,
+    4.4
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    0.0,
+    0,
+    4.4
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_down1",
+   "type": "spot",
+   "position": [
+    0.0,
+    4.24,
+    -6.4
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    0.0,
+    0,
+    -6.4
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_down2",
+   "type": "spot",
+   "position": [
+    -2.3,
+    4.24,
+    -7.4
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    -2.3,
+    0,
+    -7.4
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_down3",
+   "type": "spot",
+   "position": [
+    2.3,
+    4.24,
+    -7.4
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    2.3,
+    0,
+    -7.4
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_down4",
+   "type": "spot",
+   "position": [
+    -2.6,
+    4.24,
+    -1.65
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    -2.6,
+    0,
+    -1.65
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_down5",
+   "type": "spot",
+   "position": [
+    0.0,
+    4.24,
+    -3.6
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "target": [
+    0.0,
+    0,
+    -3.6
+   ],
+   "angleDeg": 80.0,
+   "color": [
+    1.0,
+    0.88,
+    0.74
+   ],
+   "watts": 90
+  },
+  {
+   "name": "L_cove1",
+   "type": "area",
+   "position": [
+    4.13,
+    4.52,
+    -0.75
+   ],
+   "direction": [
+    -0.2425,
+    -0.9701,
+    -0.0
+   ],
+   "size": [
+    0.05,
+    16.1
+   ],
+   "color": [
+    1.0,
+    0.03,
+    0.06
+   ],
+   "watts": 160
+  },
+  {
+   "name": "L_cove_wardrobe",
+   "type": "area",
+   "position": [
+    0,
+    3.1,
+    -8.988
+   ],
+   "direction": [
+    0.0,
+    0.9806,
+    0.1961
+   ],
+   "size": [
+    8.1,
+    0.03
+   ],
+   "color": [
+    1.0,
+    0.03,
+    0.06
+   ],
+   "watts": 120
+  }
+ ],
+ "triangles": 137043
+}

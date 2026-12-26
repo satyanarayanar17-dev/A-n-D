@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { BrandMark } from '@/components/brand/brand-mark';
-import { sideCookie, switchTargets, type Realm, type Side } from '@/lib/side';
+import { DoorLink } from '@/components/house/door-link';
+import { switchTargets, type Realm, type Side } from '@/lib/side';
 
 /** Carry the chosen size and view across a pair swap so "the other side" opens in the same size. */
 function withCarry(href: string | null | undefined, params: URLSearchParams): string | null {
@@ -12,10 +12,6 @@ function withCarry(href: string | null | undefined, params: URLSearchParams): st
   for (const key of ['size', 'view']) { const value = params.get(key); if (value) carry.set(key, value); }
   const suffix = carry.toString();
   return suffix ? `${href}${href.includes('?') ? '&' : '?'}${suffix}` : href;
-}
-
-function remember(realm: Realm) {
-  try { document.cookie = sideCookie(realm, location.protocol === 'https:'); } catch { /* A visual preference only. */ }
 }
 
 /**
@@ -27,13 +23,12 @@ export function SideSwitch({ side, counterpartHref }: { side: Side; counterpartH
   const params = useSearchParams();
   const targets = switchTargets({ side, pathname, counterpartHref: withCarry(counterpartHref, params) });
   const link = (realm: Realm, label: string) => (
-    <Link
+    <DoorLink
+      to={realm}
       href={targets[realm]}
-      transitionTypes={targets.active === realm ? undefined : [targets.transition[realm]]}
       aria-current={targets.active === realm ? 'page' : undefined}
       data-realm={realm}
-      onClick={() => remember(realm)}
-    >{label}</Link>
+    >{label}</DoorLink>
   );
   return (
     <nav className="ad-switch" aria-label="Choose a side">

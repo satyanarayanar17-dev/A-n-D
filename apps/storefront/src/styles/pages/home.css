@@ -1,0 +1,50 @@
+/* The entrance hall: the emblem between two doorways, then the idea, then the rail. */
+.hs-hall { position: relative; min-height: 100svh; overflow: clip; }
+
+.hs-hall-copy { position: absolute; inset: calc(var(--hs-head) + clamp(4px, 2.6vh, 30px)) 0 clamp(18px, 3.4vh, 34px); z-index: 2; display: grid; grid-template-rows: auto auto 1fr; justify-items: center; gap: 10px; text-align: center; pointer-events: none; }
+.hs-hall-copy a { pointer-events: auto; }
+.hs-hall-copy .ad-display { font-size: clamp(32px, 4.1vw, 66px); letter-spacing: .1em; text-shadow: 0 2px 34px rgb(0 0 0 / .6); }
+.hs-hall-line { font: italic 400 clamp(17px, 1.6vw, 24px) / 1.25 var(--ad-font-serif); color: #ecd3a0; text-shadow: 0 1px 18px rgb(0 0 0 / .8); }
+.hs-hall-quiet { align-self: end; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; font-size: var(--ad-fs-small); }
+.hs-hall-quiet a { display: inline-flex; align-items: center; min-height: 44px; color: color-mix(in srgb, var(--ad-ink) 86%, transparent); }
+.hs-hall-quiet a:hover { color: var(--ad-accent); }
+/* the hall itself carries the emblem; the drawn mark only stands in when the room cannot be shown */
+.hs-hall-mark { width: clamp(110px, 13vw, 190px); height: auto; margin-bottom: clamp(8px, 3vh, 40px); --ad-mark-angel: #d8b46a; --ad-mark-dagger: #efe7d6; --ad-mark-demon: #c43d52; }
+html[data-house] .hs-hall-mark { display: none; }
+
+/* the lights go down towards the threshold and the ceiling, where the words are */
+.hs-hall::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(8 5 4 / .88), rgb(8 5 4 / .62) 15%, rgb(8 5 4 / .2) 30%, transparent 40%), linear-gradient(to bottom, rgb(8 5 4 / .5), rgb(8 5 4 / .34) 20%, transparent 34%); }
+
+/* the two doorways are links: the words stand at the threshold */
+.hs-door { position: absolute; bottom: 33%; z-index: 2; display: block; width: min(30vw, 320px); color: var(--ad-ink); text-align: center; }
+.hs-door[data-realm='angels'] { left: 8%; }
+.hs-door[data-realm='demons'] { right: 8%; }
+.hs-door-text { display: grid; justify-items: center; gap: 8px; }
+.ad-door-label { font: 400 clamp(26px, 2.6vw, 42px) / 1 var(--ad-font-serif); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; text-shadow: 0 1px 24px rgb(0 0 0 / .75); }
+.ad-door-line { max-width: 25ch; font-size: 13.5px; line-height: 1.5; color: color-mix(in srgb, var(--ad-ink) 88%, transparent); text-shadow: 0 1px 14px rgb(0 0 0 / .9); }
+.ad-door-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font: 500 var(--ad-fs-label) / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; background: linear-gradient(currentcolor, currentcolor) 50% calc(100% - 8px) / 24px 1px no-repeat; transition: background-size var(--ad-dur) var(--ad-ease), color var(--ad-dur) var(--ad-ease); text-shadow: 0 1px 14px rgb(0 0 0 / .9); }
+.hs-door:is(:hover, :focus-visible) .ad-door-cta { background-size: 100% 1px; }
+.hs-door[data-realm='angels']:is(:hover, :focus-visible) .ad-door-cta { color: #e6c583; }
+.hs-door[data-realm='demons']:is(:hover, :focus-visible) .ad-door-cta { color: #f08c99; }
+html[data-house='live'] .hs-door-text { position: absolute; left: 50%; top: calc(100% + 6px); width: max-content; translate: -50% 0; }
+
+/* the idea, beside the emblem, on the dark half of the hall */
+.hs-idea { display: grid; align-items: center; min-height: 100svh; background: linear-gradient(to left, rgb(8 5 4 / .62), rgb(8 5 4 / .46) 26%, transparent 46%); mask-image: none; }
+.hs-idea-copy { display: grid; gap: 22px; width: min(100%, 440px); margin-left: auto; }
+.hs-idea-copy .ad-h1 { font-size: clamp(46px, 5.6vw, 92px); }
+.hs-idea-copy .ad-lead { max-width: 42ch; }
+
+@media (max-aspect-ratio: 82/100) {
+  /* a phone sees the emblem; the two doors wait side by side under it */
+  .hs-hall { display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 0 1px; padding-bottom: 0; }
+  .hs-hall-copy { grid-column: 1 / -1; grid-row: 1; position: static; translate: none; width: auto; padding: 0 var(--ad-gutter) 18px; gap: 8px; }
+  .hs-hall-quiet { display: none; }
+  html .hs-hall .hs-door[data-anchor] { grid-row: 2; position: static; width: auto; height: auto; transform: none; opacity: 1; visibility: visible; pointer-events: auto; padding: 18px 12px 30px; }
+  html .hs-hall .hs-door-text { position: static; width: auto; translate: none; }
+  .hs-door[data-realm='angels'] { background: linear-gradient(to top, rgb(216 180 106 / .20), transparent 85%); border-top: 1px solid rgb(216 180 106 / .5); }
+  .hs-door[data-realm='demons'] { background: linear-gradient(to top, rgb(150 28 52 / .38), transparent 85%); border-top: 1px solid rgb(196 61 82 / .6); }
+  .ad-door-line { min-height: 3em; font-size: 13px; }
+  .hs-idea-copy { width: auto; }
+  .hs-idea { align-items: end; padding-bottom: 10vh; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 90%, transparent), color-mix(in srgb, var(--ad-bg) 76%, transparent) 42%, transparent 66%); }
+  .hs-idea .hs-pool::before { content: none; }
+}

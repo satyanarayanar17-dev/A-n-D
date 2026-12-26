@@ -1,0 +1,97 @@
+{
+ "note": "All tile sets are CC0 1.0. Geometry, lighting and lightmaps are made by tools/blender/house/build-boutiques.py; no downloaded models.",
+ "textures": {
+  "room-plaster": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/painted_plaster_wall",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_rough_1k.jpg"
+   },
+   "id": "painted_plaster_wall",
+   "processing": "resized to 1024 px, WebP q93; colour rebuilt as neutral luminance from the broad (blurred) trowel variation plus a little fine grain, mean 0.915, so walls stay clean and the manifest tint sets the hue"
+  },
+  "room-oak-charred": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/flamed_black_veneer",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/flamed_black_veneer/flamed_black_veneer_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/flamed_black_veneer/flamed_black_veneer_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/flamed_black_veneer/flamed_black_veneer_rough_1k.jpg"
+   },
+   "id": "flamed_black_veneer",
+   "processing": "resized to 1024 px, WebP q93"
+  },
+  "room-linen": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_linen",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg"
+   },
+   "id": "rough_linen",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.85) so the manifest tint sets the hue"
+  },
+  "room-velvet": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/velour_velvet",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_rough_1k.jpg"
+   },
+   "id": "velour_velvet",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.85) so the manifest tint sets the hue"
+  },
+  "room-leather": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/leather_red_02",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_coll1_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_red_02/leather_red_02_rough_1k.jpg"
+   },
+   "id": "leather_red_02",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.8) so the manifest tint sets the hue"
+  },
+  "room-marble-black": {
+   "source": "ambientCG",
+   "page": "https://ambientcg.com/view?id=Marble006",
+   "licence": "CC0 1.0",
+   "files": {
+    "zip": "https://ambientcg.com/get?file=Marble006_1K-JPG.zip"
+   },
+   "id": "Marble006",
+   "processing": "resized to 1024 px, WebP q93; colour contrast x0.42, saturation x0.3, gain x0.9 (quieter veining)"
+  },
+  "room-basalt": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/plastered_wall_04",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_rough_1k.jpg"
+   },
+   "id": "plastered_wall_04",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.8) so the manifest tint sets the hue"
+  },
+  "room-metal": {
+   "source": "ambientCG",
+   "page": "https://ambientcg.com/view?id=Metal009",
+   "licence": "CC0 1.0",
+   "files": {
+    "zip": "https://ambientcg.com/get?file=Metal009_1K-JPG.zip"
+   },
+   "id": "Metal009",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.85) so the manifest tint sets the hue"
+  }
+ }
+}

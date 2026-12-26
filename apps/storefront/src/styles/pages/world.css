@@ -1,30 +1,50 @@
-/* The Angels and Demons worlds. Colours come from the side tokens; only layout lives here. */
-.ad-world-hero { position: relative; padding-block: clamp(48px, 8vw, 128px) clamp(36px, 5vw, 80px); }
-.ad-world-hero-inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 96px); align-items: end; }
-.ad-world-title { margin: 14px 0 18px; font-size: clamp(64px, 12vw, 190px); line-height: .9; letter-spacing: .04em; }
-.ad-world-line { font: italic 400 clamp(22px, 2.6vw, 38px) / 1.2 var(--ad-font-serif); color: var(--ad-accent); max-width: 22ch; }
-.ad-qualities { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 22px 0 0; padding: 0; list-style: none; font-size: var(--ad-fs-label); letter-spacing: var(--ad-track-label); text-transform: uppercase; color: var(--ad-muted); }
+/* The Angels and Demons boutiques. Colours come from the side tokens; only layout lives here. */
+.hs-arrival { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; min-height: 100svh; padding: calc(var(--hs-head) + 20px) var(--ad-gutter) clamp(24px, 5vh, 52px); }
+.hs-arrival-title .ad-display { font-size: clamp(64px, 11.6vw, 190px); line-height: .86; letter-spacing: .02em; }
+.hs-arrival-line { margin: 18px 0 0 .3em; font: italic 400 clamp(20px, 2vw, 31px) / 1.2 var(--ad-font-serif); }
+.hs-arrival-go { display: grid; justify-items: end; gap: 6px; }
+[data-side='angels'] .hs-arrival { text-shadow: 0 0 34px rgb(241 235 223 / .8); }
+[data-side='demons'] .hs-arrival { text-shadow: 0 2px 34px rgb(0 0 0 / .85); }
+.hs-arrival .ad-button { text-shadow: none; }
+
+.hs-feeling { display: grid; align-items: center; min-height: 100svh; }
+.hs-feeling-copy { width: min(100%, 430px); margin-left: auto; }
+.hs-feeling-body { font: 400 clamp(21px, 1.95vw, 29px) / 1.42 var(--ad-font-serif); }
+.ad-qualities { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: var(--ad-fs-label); letter-spacing: var(--ad-track-label); text-transform: uppercase; }
 .ad-qualities li::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--ad-deco); vertical-align: middle; }
-.ad-world-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
-.ad-world-actions .ad-button { width: auto; }
+[data-side='demons'] .ad-qualities li::before { background: var(--ad-crimson); }
 
-/* drops from this side's point of view */
-.ad-drops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ad-line); border-left: 1px solid var(--ad-line); }
-.ad-drop { display: grid; gap: 16px; align-content: start; padding: clamp(18px, 2vw, 28px); border-right: 1px solid var(--ad-line); border-bottom: 1px solid var(--ad-line); }
-.ad-drop-number { font: 400 clamp(40px, 4vw, 60px) / 1 var(--ad-font-serif); color: var(--ad-accent); }
-.ad-drop-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
-.ad-drop-piece { display: grid; gap: 6px; text-decoration: none; font-size: var(--ad-fs-small); color: var(--ad-ink); }
-.ad-drop-piece img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--ad-surface-2); }
-.ad-drop-piece:hover span { color: var(--ad-accent); }
+/* the drops, set like a printed programme over the dimmed room */
+.hs-drops { position: relative; isolation: isolate; padding-block: clamp(110px, 18vh, 190px); }
+.hs-drops::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ad-bg) 70%, transparent) 18%, color-mix(in srgb, var(--ad-bg) 70%, transparent) 82%, transparent); }
+.hs-drop-list { margin: clamp(28px, 5vh, 60px) 0 0; padding: 0; list-style: none; }
+.hs-drop { display: grid; grid-template-columns: minmax(70px, .5fr) minmax(0, 1.2fr) minmax(0, 1.9fr) minmax(0, 1.5fr); gap: 8px clamp(18px, 3vw, 52px); align-items: baseline; padding: clamp(18px, 2.6vh, 30px) 0; border-top: 1px solid color-mix(in srgb, var(--ad-ink) 24%, transparent); }
+.hs-drop:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ad-ink) 24%, transparent); }
+.hs-drop-number { font: 400 clamp(20px, 1.7vw, 26px) / 1 var(--ad-font-serif); color: var(--ad-accent); }
+.hs-drop h3 { font-size: clamp(30px, 3.2vw, 52px); line-height: 1; }
+.hs-drop h3 a, .hs-drop li a { background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px no-repeat; transition: background-size var(--ad-dur) var(--ad-ease); }
+.hs-drop h3 a:hover, .hs-drop li a:hover { background-size: 100% 1px; }
+.hs-drop-line { font: italic 400 clamp(18px, 1.6vw, 24px) / 1.3 var(--ad-font-serif); }
+.hs-drop ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.hs-drop li a { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; font-size: 15px; }
+.hs-drop li a span { font-size: 11px; opacity: .7; }
+.hs-drop-more { margin-top: 24px; }
 
-/* the door to the other side */
-.ad-otherside { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
-.ad-otherside-mark { display: grid; place-items: center; }
-.ad-otherside-mark .ad-mark { width: min(100%, 420px); height: auto; }
+.hs-crossing { display: grid; align-items: center; min-height: 100svh; }
+.hs-crossing-copy { display: grid; gap: 22px; width: min(100%, 520px); }
+.hs-crossing-copy .ad-h1 { font-size: clamp(42px, 5vw, 80px); }
+.hs-crossing-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.hs-crossing-door { cursor: pointer; }
 
-@media (max-width: 1060px) { .ad-drops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .ad-world-hero-inner, .ad-otherside { grid-template-columns: 1fr; }
-  .ad-otherside-mark { display: none; }
+  .hs-drop { grid-template-columns: 54px minmax(0, 1fr); }
+  .hs-drop-line, .hs-drop ul { grid-column: 2; }
 }
-@media (max-width: 560px) { .ad-drops { grid-template-columns: 1fr; } .ad-world-actions .ad-button { width: 100%; } }
+@media (max-aspect-ratio: 82/100) {
+  .hs-arrival { flex-direction: column; align-items: stretch; justify-content: flex-end; }
+  .hs-arrival-go { justify-items: start; }
+  .hs-feeling, .hs-crossing { align-items: end; padding-bottom: 9vh; }
+  .hs-feeling-copy { margin: 0; }
+  .hs-feeling, .hs-crossing { background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 92%, transparent), color-mix(in srgb, var(--ad-bg) 84%, transparent) 40%, transparent 64%); }
+  .hs-feeling .hs-pool::before, .hs-crossing .hs-pool::before { content: none; }
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ProductImage } from '@/components/product-image';
 import { priceLabel } from '@/components/shop/piece-card';
+import { listPicture } from '@/lib/garment-assets';
 import type { ShopPairGroup } from '@/lib/shop-params';
 import type { Product } from '@/lib/product-data';
 
@@ -8,7 +9,7 @@ function Side({ product, label }: { product: Product; label: string }) {
   return (
     <article data-realm={product.realm}>
       <Link href={`/products/${encodeURIComponent(product.id)}`}>
-        <span className="ad-pair-art"><ProductImage source={product.frontCutout} alt={`${product.title}, front view`} width="560" height="680" loading="lazy" decoding="async" /></span>
+        <span className="ad-pair-art"><ProductImage source={listPicture(product)} alt={`${product.title}, front view`} width="560" height="680" loading="lazy" decoding="async" /></span>
         <span className="ad-pair-copy">
           <span className="ad-pair-side">{label}</span>
           <span className="ad-pair-title">{product.title}</span>

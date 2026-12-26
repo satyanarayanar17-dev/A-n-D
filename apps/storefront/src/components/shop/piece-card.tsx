@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ProductImage } from '@/components/product-image';
+import { listPicture } from '@/lib/garment-assets';
 import { dropLabel } from '@/lib/story';
 import { realmLabel } from '@/lib/side';
 import { money } from '@/lib/validation';
@@ -16,7 +17,7 @@ export function PieceCard({ product, counterpart, priority = false }: { product:
   return (
     <article className="ad-piece" data-realm={product.realm}>
       <Link className="ad-piece-link" href={`/products/${encodeURIComponent(product.id)}`}>
-        <span className="ad-piece-art"><ProductImage source={product.frontCutout} alt={`${product.title}, front view`} width="560" height="680" loading={priority ? 'eager' : 'lazy'} decoding="async" /></span>
+        <span className="ad-piece-art"><ProductImage source={listPicture(product)} alt={`${product.title}, front view`} width="560" height="680" loading={priority ? 'eager' : 'lazy'} decoding="async" /></span>
         <span className="ad-piece-copy">
           <span className="ad-pair-side">{realmLabel(product.realm)}{story ? ` · ${story.pairName}` : ''}</span>
           <span className="ad-piece-title">{product.title}</span>

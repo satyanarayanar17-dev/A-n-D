@@ -1,0 +1,14 @@
+{
+ "angel-wing": {
+  "iou": 0.7536,
+  "iou_outline": 0.8948
+ },
+ "dagger": {
+  "iou": 0.9193,
+  "iou_outline": 0.9242
+ },
+ "demon-wing": {
+  "iou": 0.7733,
+  "iou_outline": 0.8905
+ }
+}

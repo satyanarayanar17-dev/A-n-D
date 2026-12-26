@@ -1,56 +1,6 @@
 /*
- * Motion. Subtle, premium, slow: fades, restrained hover, soft background movement and a smooth
- * side change. Nothing flashes, nothing is fast, and prefers-reduced-motion turns all of it off.
+ * Motion. The large movements belong to the house (src/house): walking, wings, cloth, light. The page itself only
+ * fades and slides a little, and base.css turns all of it off for visitors who ask for reduced motion.
  */
-
-/* ---- side change: a crossfade of the whole surface; the header stays anchored ----------- */
-::view-transition { pointer-events: none; }
-::view-transition-group(ad-header) { animation: none; z-index: 100; }
-::view-transition-old(ad-header) { display: none; }
-::view-transition-new(ad-header) { animation: none; }
-::view-transition-old(.ad-side-fade) { animation: 480ms var(--ad-ease) both ad-fade-out; }
-::view-transition-new(.ad-side-fade) { animation: 720ms var(--ad-ease) 120ms both ad-fade-in; }
-@keyframes ad-fade-in { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
-@keyframes ad-fade-out { from { opacity: 1; } to { opacity: 0; } }
-
-/* ---- ambient atmosphere (decorative, compositor-only, at most 12 elements) -------------- */
-.ad-atmosphere { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
-.ad-glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(60px); will-change: transform; }
-.ad-glow-a { left: -20vmax; top: -24vmax; background: radial-gradient(closest-side, var(--ad-glow-a), transparent); animation: ad-drift-a 60s ease-in-out infinite alternate; }
-.ad-glow-b { right: -22vmax; bottom: -26vmax; background: radial-gradient(closest-side, var(--ad-glow-b), transparent); animation: ad-drift-b 74s ease-in-out infinite alternate; }
-@keyframes ad-drift-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
-@keyframes ad-drift-b { to { transform: translate3d(-9vmax, -5vmax, 0) scale(1.06); } }
-
-.ad-particle { position: absolute; left: var(--x, 50%); top: -8%; opacity: 0; will-change: transform, opacity; animation: var(--ad-fall, ad-fall) var(--t, 34s) linear var(--d, 0s) infinite; }
-/* Angels: soft, feather-like drift. Never wings. */
-[data-side='angels'] .ad-particle { width: 9px; height: 30px; border-radius: 100% 0 100% 0 / 60% 0 60% 0; background: linear-gradient(160deg, rgb(255 246 226 / .9), rgb(214 178 108 / .42)); filter: blur(.6px); --ad-fall: ad-feather; }
-@keyframes ad-feather {
-  0% { transform: translate3d(0, -8vh, 0) rotate(-24deg); opacity: 0; }
-  12% { opacity: .5; }
-  50% { transform: translate3d(calc(var(--sway, 36px) * -1), 52vh, 0) rotate(22deg); }
-  88% { opacity: .4; }
-  100% { transform: translate3d(var(--sway, 36px), 112vh, 0) rotate(-18deg); opacity: 0; }
-}
-/* Demons: restrained embers and petals rising through slow smoke. */
-[data-side='demons'] .ad-particle { top: auto; bottom: -6%; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, rgb(231 96 116 / .95), rgb(142 27 44 / .0) 70%); --ad-fall: ad-ember; }
-[data-side='demons'] .ad-particle:nth-of-type(3n) { width: 8px; height: 11px; border-radius: 80% 0 80% 0; background: linear-gradient(160deg, rgb(196 61 82 / .8), rgb(93 16 32 / .2)); }
-@keyframes ad-ember {
-  0% { transform: translate3d(0, 0, 0); opacity: 0; }
-  14% { opacity: .55; }
-  60% { transform: translate3d(calc(var(--sway, 36px) * -1), -64vh, 0); opacity: .35; }
-  100% { transform: translate3d(var(--sway, 36px), -118vh, 0); opacity: 0; }
-}
-.ad-smoke { position: absolute; width: 60vmax; height: 38vmax; left: var(--x, 0); bottom: -14vmax; border-radius: 50%; filter: blur(70px); background: radial-gradient(closest-side, rgb(93 16 32 / .5), transparent); opacity: .55; will-change: transform; animation: ad-smoke 90s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes ad-smoke { to { transform: translate3d(14vmax, -6vmax, 0) scale(1.15); } }
-[data-side='both'] .ad-particle, [data-side='both'] .ad-smoke { display: none; }
-
-/* ---- gentle entrances ----------------------------------------------------------------- */
 .ad-rise { animation: ad-rise 900ms var(--ad-ease) both; animation-delay: var(--ad-delay, 0ms); }
 @keyframes ad-rise { from { opacity: .35; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .ad-glow, .ad-particle, .ad-smoke, .ad-rise { animation: none !important; }
-  .ad-particle, .ad-smoke { display: none; }
-  .ad-surface, .ad-button, .ad-switch a, .ad-switch a::after, .ad-pair-art img { transition: none !important; }
-  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
-}
