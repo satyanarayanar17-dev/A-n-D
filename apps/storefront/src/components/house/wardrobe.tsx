@@ -62,7 +62,7 @@ export function Wardrobe({ realm, pieces, bays }: { realm: Realm; pieces: RailPi
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1); }
         if (event.key === 'Escape' && open) { event.stopPropagation(); putBack(); }
       }}>
-      <div className="hs-wardrobe-pin">
+      <div className="hs-wardrobe-pin" data-pin="">
         <header className="hs-wardrobe-head" data-cover="">
           <p className="ad-eyebrow">{realmLabel(realm)} · the wardrobe</p>
           <h2 id="wardrobe-heading" className="ad-h2">The living <em>wardrobe.</em></h2>
@@ -95,7 +95,7 @@ export function Wardrobe({ realm, pieces, bays }: { realm: Realm; pieces: RailPi
         </div>
 
         {open && (
-          <div ref={card} className="hs-hand" role="dialog" aria-label={piece.title} tabIndex={-1} data-cover="">
+          <div ref={card} className="hs-hand" data-under="" role="dialog" aria-label={piece.title} tabIndex={-1} data-cover="">
             <button type="button" className="hs-round hs-hand-close" onClick={putBack} aria-label="Put it back">×</button>
             <img className="hs-picture hs-hand-picture" src={(back ? piece.back.rendered : piece.front.rendered) ?? undefined} alt={`${piece.title}, ${back ? 'back' : 'front'} view`} width="680" height="820" />
             {piece.dropLabel && <p className="ad-eyebrow ad-eyebrow--accent">{piece.dropLabel}</p>}

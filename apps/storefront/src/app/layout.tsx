@@ -12,6 +12,9 @@ import '../styles/blocks.css';
 import '../styles/motion.css';
 import '../styles/house.css';
 
+/** Said before anything is drawn, so a page is laid out for the room from its first moment; the stage takes it back where there can be none (src/house/stage.tsx). */
+const WAITING = "try{if(!/[?&]house=still(&|$)/.test(location.search)&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.dataset.house='waiting'}catch(e){}";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://127.0.0.1:3000';
 const description = 'Clothing made in Angel and Demon pairs: two expressions of one person. Choose your side. Both are you.';
 
@@ -30,5 +33,5 @@ export const viewport: Viewport = { themeColor: '#0c0a0a', colorScheme: 'dark li
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const cart = await getOrder();
   // Every page frames itself with <PageShell> (which owns the side and its tokens); this wrapper carries the neutral tokens for what sits outside a page: the skip link and the bag drawer.
-  return <html lang="en"><body id="top"><Overture /><HouseStage /><div className="storefront-root" data-side="both"><CartProvider initialCart={cart}><a className="ad-skip" href="#main-content">Skip to content</a>{children}</CartProvider></div></body></html>;
+  return <html lang="en" suppressHydrationWarning><body id="top"><script dangerouslySetInnerHTML={{ __html: WAITING }} /><Overture /><HouseStage /><div className="storefront-root" data-side="both"><CartProvider initialCart={cart}><a className="ad-skip" href="#main-content">Skip to content</a>{children}</CartProvider></div></body></html>;
 }

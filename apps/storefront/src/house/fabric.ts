@@ -19,12 +19,14 @@ uniform highp sampler2D cage;
 vec4 cageTurn[3];
 vec3 cageShift[3];
 vec3 cageBlend;
+vec4 cageCrease;
 vec3 turnBy(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
 void readCage() {
   ivec3 id = ivec3(bindIndex + .5);
   cageShift[0] = texelFetch(cage, ivec2(id.x, 0), 0).xyz; cageShift[1] = texelFetch(cage, ivec2(id.y, 0), 0).xyz; cageShift[2] = texelFetch(cage, ivec2(id.z, 0), 0).xyz;
   cageTurn[0] = texelFetch(cage, ivec2(id.x, 1), 0); cageTurn[1] = texelFetch(cage, ivec2(id.y, 1), 0); cageTurn[2] = texelFetch(cage, ivec2(id.z, 1), 0);
   vec3 w = clamp(bindWeight, 0., 1.); w = w * w * (3. - 2. * w); cageBlend = w / max(w.x + w.y + w.z, 1e-4);
+  cageCrease = cageBlend.x * texelFetch(cage, ivec2(id.x, 2), 0) + cageBlend.y * texelFetch(cage, ivec2(id.y, 2), 0) + cageBlend.z * texelFetch(cage, ivec2(id.z, 2), 0);
 }
 vec3 cagePoint(vec3 p) { return cageBlend.x * (turnBy(cageTurn[0], p) + cageShift[0]) + cageBlend.y * (turnBy(cageTurn[1], p) + cageShift[1]) + cageBlend.z * (turnBy(cageTurn[2], p) + cageShift[2]); }
 vec3 cageNormal(vec3 n) { return cageBlend.x * turnBy(cageTurn[0], n) + cageBlend.y * turnBy(cageTurn[1], n) + cageBlend.z * turnBy(cageTurn[2], n); }
@@ -54,6 +56,7 @@ uniform vec3 dye;
 uniform float printAmount;
 uniform float knitAmount;
 uniform float glow;
+uniform float creaseDepth;
 float inkCover = 0.;
 float washFade = 0.;
 float cavity = 0.;
@@ -122,6 +125,10 @@ const relief = /* glsl */`
       slope += (mat2(cos(a), sin(a), -sin(a), cos(a)) * s) * near * knitAmount * knitShare * mix(1., .42, inkCover);
     }
   }
+  if (dot(vCrease, vec4(1.)) > .003) {
+    float t = clamp((cloth.y + .318) / .264, 0., 1.), sleeve = step(mix(.300, .292, t) - .06 * t * (1. - t), abs(cloth.x)) * step(cloth.y, -.02), a = sleeve * sign(cloth.x) * .977;
+    slope += (mat2(cos(a), sin(a), -sin(a), cos(a)) * creases(knitUv * .024)) * creaseDepth * knitShare;
+  }
   slope *= insideCloth > .5 && vSurface.z < .5 ? -.7 : 1.;
   vec2 m = vec2(vAtlas.x * ${ATLAS_W.toFixed(3)}, vAtlas.y * ${(LAYER_H * 2).toFixed(3)});
   vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); vec2 mx = dFdx(m), my = dFdy(m);
@@ -134,7 +141,7 @@ const relief = /* glsl */`
 const occlusion = /* glsl */`
 {
   float open = insideCloth > .5 && vSurface.z < .5 ? vSurface.y : vSurface.x;
-  float fold = pow(clamp(open, 0., 1.), 1.25) * (1. - .5 * cavity);
+  float fold = pow(clamp(open, 0., 1.), 1.25) * (1. - .5 * cavity) * (1. - min(.4, creaseShade * creaseDepth * .55));
   reflectedLight.indirectDiffuse *= fold; reflectedLight.indirectSpecular *= fold;
   float held = mix(1., smoothstep(0., .75, open), .55) * (1. - .35 * cavity);
   reflectedLight.directDiffuse *= held; reflectedLight.directSpecular *= held * mix(.5, 1., inkCover);
@@ -164,11 +171,24 @@ function emptyPrint() {
   return blank;
 }
 
+/** Folds finer than the cage. Each family runs across one of the four directions in which the cloth can be pushed together. */
+const creasing = /* glsl */`
+varying vec4 vCrease;
+float creaseShade = 0.;
+vec2 creases(vec2 p) {
+  const float d = .70710678; vec2 a = vec2(dot(p, vec2(d, d)), dot(p, vec2(-d, d)));
+  vec4 run = vec4(p.y, a.y, p.x, a.x), at = vec4(p.x, a.x, p.y, a.y) * vec4(118., 131., 109., 126.) + vec4(1.25, 1.1, 1.35, 1.2) * sin(run * vec4(9., 8., 10., 8.5) + vec4(0., 1., .6, 2.4)) + .5 * sin(run * 27. + 1.7);
+  // Flat faces that meet in a ridge and a valley, as folded cloth does; every other fold is a shallow one.
+  vec4 face = cos(at), rise = face / sqrt(.22 + face * face) * (.78 + .34 * sin(at * .5 + run * 6.)) * vCrease; creaseShade = dot(vCrease, smoothstep(.1, 1., -sin(at)));
+  return vec2(rise.x + d * (rise.y - rise.w), rise.z + d * (rise.y + rise.w));
+}
+`;
+
 export function createFabric(textures: FabricTextures, cage: THREE.Texture, labelMap: THREE.Texture | null): Fabric {
   const uniforms: Record<string, THREE.IUniform> = {
     cage: { value: cage }, fabricHeight: { value: textures.height }, fabricMask: { value: textures.mask }, knitMap: { value: textures.knit },
     printFront: { value: emptyPrint() }, printBack: { value: emptyPrint() }, frontRect: { value: new THREE.Vector4(0, 0, 1, 1) }, backRect: { value: new THREE.Vector4(0, 0, 1, 1) },
-    dye: { value: new THREE.Color(.5, .5, .5) }, printAmount: { value: 1 }, knitAmount: { value: 1 }, glow: { value: 0 },
+    dye: { value: new THREE.Color(.5, .5, .5) }, printAmount: { value: 1 }, knitAmount: { value: 1 }, glow: { value: 0 }, creaseDepth: { value: 3.2 },
   };
   const cloth = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .93, metalness: 0, specularIntensity: .32, sheen: 1, sheenRoughness: .52 });
   cloth.diffuseRoughness = .9;
@@ -176,11 +196,12 @@ export function createFabric(textures: FabricTextures, cage: THREE.Texture, labe
     Object.assign(shader.uniforms, uniforms);
     deform(shader, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec2 atlas;\nattribute vec3 surface;\nvarying vec2 vAtlas;\ncentroid varying vec2 vAtlasIn;\ncentroid varying vec3 vSurface;')
+      .replace('#include <common>', '#include <common>\nattribute vec2 atlas;\nattribute vec3 surface;\nvarying vec4 vCrease;\nvarying vec2 vAtlas;\ncentroid varying vec2 vAtlasIn;\ncentroid varying vec3 vSurface;')
       .replace('#include <normal_pars_vertex>', inward(THREE.ShaderChunk.normal_pars_vertex))
-      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvAtlas = vAtlasIn = atlas; vSurface = surface;');
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nvAtlas = vAtlasIn = atlas; vSurface = surface;')
+      .replace('vec3 transformed = cagePoint(position);', 'vec3 transformed = cagePoint(position);\nvCrease = cageCrease;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${pattern}`)
+      .replace('#include <common>', `#include <common>\n${pattern}\n${creasing}`)
       .replace('#include <normal_pars_fragment>', inward(THREE.ShaderChunk.normal_pars_fragment))
       .replace('#include <map_fragment>', albedo)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, .60, inkCover);')

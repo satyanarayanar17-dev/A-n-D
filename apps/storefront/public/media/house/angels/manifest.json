@@ -1,6 +1,6 @@
 {
  "room": "angels",
- "quality": "quick",
+ "quality": "final",
  "axes": "glTF / three.js: +X right, +Y up, visitor walks toward -Z; metres; see assets/3d/house/plan.json",
  "glb": "room.glb (meshopt; TEXCOORD_0 = Tile in metres, TEXCOORD_1 = Light; no textures embedded)",
  "lightmapContract": {
@@ -11,245 +11,245 @@
  "lightmaps": {
   "architecture": {
    "files": {
-    "2048": "lightmap-architecture-2048.webp",
-    "4096": "lightmap-architecture-2048.webp"
+    "4096": "lightmap-architecture-4096.webp",
+    "2048": "lightmap-architecture-2048.webp"
    },
-   "range": 8.016,
-   "bakedResolution": 2048,
-   "mean": 0.9422,
-   "median": 0.6035
+   "range": 7.585,
+   "bakedResolution": 4096,
+   "mean": 0.9856,
+   "median": 0.6606
   },
   "fixtures": {
    "files": {
-    "2048": "lightmap-fixtures-2048.webp",
-    "4096": "lightmap-fixtures-2048.webp"
+    "4096": "lightmap-fixtures-4096.webp",
+    "2048": "lightmap-fixtures-2048.webp"
    },
-   "range": 4.604,
-   "bakedResolution": 2048,
-   "mean": 0.3837,
-   "median": 0.2013
+   "range": 5.29,
+   "bakedResolution": 4096,
+   "mean": 0.5167,
+   "median": 0.4758
   },
   "alcove": {
    "files": {
     "2048": "lightmap-alcove-2048.webp",
     "4096": "lightmap-alcove-2048.webp"
    },
-   "range": 5.543,
+   "range": 5.463,
    "bakedResolution": 2048,
-   "mean": 1.0792,
-   "median": 1.0859
+   "mean": 1.0808,
+   "median": 1.0879
   }
  },
  "meshes": {
   "arch_emit_skylight": {
    "material": "emit_skylight",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 2
   },
   "floor_mirror": {
    "material": "limestone_honed",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 2
   },
   "arch_grout": {
    "material": "grout",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 22
   },
   "arch_plaster": {
    "material": "plaster",
    "lightmap": "architecture",
-   "range": 8.016,
-   "triangles": 2640
+   "range": 7.585,
+   "triangles": 4022
   },
   "arch_shadow": {
    "material": "shadow",
    "lightmap": "architecture",
-   "range": 8.016,
-   "triangles": 160
+   "range": 7.585,
+   "triangles": 400
   },
   "arch_travertine": {
    "material": "travertine",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 548
   },
   "portal_glow": {
    "material": "emit_portal",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 2
   },
   "arch_emit_daylight": {
    "material": "emit_daylight",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 51
   },
   "arch_brass": {
    "material": "brass",
    "lightmap": "architecture",
-   "range": 8.016,
+   "range": 7.585,
    "triangles": 396
   },
   "curtains": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 1992
   },
   "fix_oak": {
    "material": "oak",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 6417
+   "range": 5.29,
+   "triangles": 6241
   },
   "fix_shadow": {
    "material": "shadow",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 362
+   "range": 5.29,
+   "triangles": 650
   },
   "bay_back_1": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "fix_brass": {
    "material": "brass",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 2512
+   "range": 5.29,
+   "triangles": 4248
   },
   "fix_emit_led": {
    "material": "emit_led",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 80
   },
   "bay_back_2": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "bay_back_3": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "bay_back_4": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "bay_back_5": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "bay_back_6": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "bay_back_7": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
-   "triangles": 25
+   "range": 5.29,
+   "triangles": 49
   },
   "fix_travertine": {
    "material": "travertine",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 1876
   },
   "fix_linen": {
    "material": "linen",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 932
   },
   "fix_cloth_a": {
    "material": "cloth_a",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 33182
   },
   "fix_cloth_b": {
    "material": "cloth_b",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 40538
   },
   "fix_cloth_c": {
    "material": "cloth_c",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 39975
   },
   "fix_paper": {
    "material": "paper",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 396
   },
   "fix_ceramic": {
    "material": "ceramic",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 1600
   },
   "fix_branch": {
    "material": "branch",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 972
   },
   "mirror_glass": {
    "material": "mirror",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 2
   },
   "curtains_sheer": {
    "material": "linen_sheer",
    "lightmap": "fixtures",
-   "range": 4.604,
+   "range": 5.29,
    "triangles": 2304
   },
   "alc_emit_alcove": {
    "material": "emit_alcove",
    "lightmap": "alcove",
-   "range": 5.543,
-   "triangles": 68
+   "range": 5.463,
+   "triangles": 132
   },
   "alcove_wall": {
    "material": "plaster",
    "lightmap": "alcove",
-   "range": 5.543,
+   "range": 5.463,
    "triangles": 800
   },
   "alc_travertine": {
    "material": "travertine",
    "lightmap": "alcove",
-   "range": 5.543,
+   "range": 5.463,
    "triangles": 799
   },
   "alc_plaster": {
    "material": "plaster",
    "lightmap": "alcove",
-   "range": 5.543,
-   "triangles": 1072
+   "range": 5.463,
+   "triangles": 2624
   }
  },
  "materials": {
@@ -683,5 +683,5 @@
    "watts": 110
   }
  ],
- "triangles": 139877
+ "triangles": 145131
 }

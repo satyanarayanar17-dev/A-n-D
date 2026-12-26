@@ -40,9 +40,9 @@ export function RailWalk({ pieces, children, labelledBy, decorative = false }: {
 
   return (
     <section ref={section} className="hs-rail" data-view="rail" data-decorative={decorative || undefined} aria-labelledby={labelledBy} style={{ '--pieces': count } as CSSProperties}>
-      <div className="hs-rail-pin" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      <div className="hs-rail-pin" data-pin="" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         onClickCapture={event => { if (dragged.current) { event.preventDefault(); event.stopPropagation(); dragged.current = false; } }}>
-        <div className="hs-rail-head" data-cover="">{children}</div>
+        <div className="hs-rail-head" data-cover="" data-over="">{children}</div>
         <ul className="hs-rail-list" aria-hidden={decorative || undefined}>
           {pieces.map((piece, index) => (
             <li key={piece.id}>
@@ -54,7 +54,7 @@ export function RailWalk({ pieces, children, labelledBy, decorative = false }: {
             </li>
           ))}
         </ul>
-        <div className="hs-meter" aria-hidden="true"><span>Walk the rail</span><i ref={meter} /></div>
+        <div className="hs-meter" data-under="66" aria-hidden="true"><span>Walk the rail</span><i ref={meter} /></div>
       </div>
     </section>
   );

@@ -54,6 +54,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     stock: Object.fromEntries((other.commerce?.variants ?? []).map(variant => [variantSizeLabel(variant), variant.stockLevel !== 'OUT_OF_STOCK'])),
   } : null;
 
+  const asset = garmentAsset(product), picture = (source: string | null | undefined, alt: string) => source ? <img className="hs-picture hs-chapter-picture" src={source} alt={alt} loading="lazy" decoding="async" width="1020" height="1230" /> : null;
   const readings = story ? [
     { realm: 'angels' as const, line: story.angelLine, text: story.angelStory ?? 'The Angel side of this pair is coming.' },
     { realm: 'demons' as const, line: story.demonLine, text: story.demonStory ?? 'The Demon side of this pair is coming.' },
@@ -62,7 +63,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <PageShell side={product.realm} scene counterpartHref={other ? `/products/${encodeURIComponent(other.id)}` : null} notice={!online ? <OfflineNotice /> : undefined}>
       <article className="hs-piece" data-view="product" aria-labelledby="piece-title">
-        <Fitting id={product.id} other={other && isMadeUp(other.id) ? other.id : null} title={product.title} front={product.frontCutout} back={product.backCutout} asset={garmentAsset(product)} madeUp={isMadeUp(product.id)} />
+        <Fitting id={product.id} other={other && isMadeUp(other.id) ? other.id : null} title={product.title} front={product.frontCutout} back={product.backCutout} asset={asset} madeUp={isMadeUp(product.id)} />
         <div className="hs-piece-panel" data-cover="">
           <nav className="hs-piece-crumbs" aria-label="Breadcrumb">
             <DoorLink to={product.realm} href={`/${product.realm}#wardrobe`}>← Back to the wardrobe</DoorLink>
@@ -79,6 +80,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {story && (
         <section className="hs-chapter" data-view="product-print" aria-labelledby="idea-title">
+          {picture(asset?.print, `${product.title}, the print up close`)}
           <div className="hs-chapter-copy" data-cover="">
             <h2 id="idea-title" className="ad-h2">{story.dropName}, <em>asked from both sides.</em></h2>
             <p className="ad-lead">{story.pairIdea}</p>
@@ -90,6 +92,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {story && (
         <section className="hs-chapter hs-chapter--left" data-view="product-back" aria-labelledby="readings-title">
+          {picture(asset?.back, `${product.title}, back view`)}
           <div className="hs-chapter-copy" data-cover="">
             <h2 id="readings-title" className="ad-eyebrow ad-eyebrow--accent">Two readings of one idea</h2>
             {readings.map(reading => (
@@ -104,12 +107,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       )}
 
       <section className="hs-chapter" data-view="product-cloth" aria-labelledby="quality-title">
+        {picture(asset?.detail, `${product.title}, the cloth and the hem up close`)}
         <div className="hs-chapter-copy" data-cover=""><QualityModule /></div>
       </section>
 
       <section className="hs-after" data-view="portal" aria-label="The other side, delivery and returns">
         <div className="ad-container hs-after-grid">
           {story && <OtherSide realm={product.realm} title={product.title} counterpart={counterpart} />}
+          {other && picture(garmentAsset(other)?.front, `${other.title}, front view`)}
           <DeliverySummary />
         </div>
       </section>

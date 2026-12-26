@@ -16,9 +16,11 @@ const CAMERA: Record<FittingView, string | null> = { front: null, back: null, pr
 export function Fitting({ id, other, title, front, back, asset, madeUp }: { id: string; other: string | null; title: string; front: string | null; back: string | null; asset: GarmentAsset | null; madeUp: boolean }) {
   const params = useSearchParams(), requested = normalizeFittingView(params.get('view'));
   const [view, setView] = useState<FittingView>(requested), [turning, setTurning] = useState(false);
-  const live = useHouse(news => news.mode === 'live') && madeUp, hold = useRef<{ id: number; x: number; y: number; going: boolean } | null>(null);
+  const mode = useHouse(news => news.mode), live = mode === 'live' && madeUp, [taken, setTaken] = useState(live), hold = useRef<{ id: number; x: number; y: number; going: boolean } | null>(null);
   useWish('product', useMemo(() => madeUp ? { id, other, back: view === 'back', view: CAMERA[view] } : null, [id, other, view, madeUp]));
   useEffect(() => { setView(requested); }, [requested]);
+  // The picture hangs exactly where the shirt will be; it fades once the shirt itself is there.
+  useEffect(() => { if (!live) { setTaken(false); return; } const id = setTimeout(() => setTaken(true), 900); return () => clearTimeout(id); }, [live]);
 
   function choose(next: FittingView) {
     setView(next); house.send('face');
@@ -37,14 +39,13 @@ export function Fitting({ id, other, title, front, back, asset, madeUp }: { id: 
   const label = FITTING_VIEWS.find(item => item.id === view)!.label.toLowerCase();
   return (
     <div className="hs-fitting" data-view-name={view} data-live={live}>
-      {live
-        ? <div className="hs-fitting-hold" role="group" tabIndex={0} aria-label={`${title}, ${label} view. Drag it, or use the left and right arrow keys, to turn it.`} data-turning={turning} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} />
-        : <div className="hs-fitting-picture"><GarmentPoster rendered={picture.rendered} original={picture.original} alt={`${title}, ${label} view`} width="1000" height="1200" fetchPriority="high" draggable={false} /></div>}
-      <div className="hs-fitting-tools" data-cover="">
+      {live && <div className="hs-fitting-hold" role="group" tabIndex={0} aria-label={`${title}, ${label} view. Drag it, or use the left and right arrow keys, to turn it.`} data-turning={turning} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} />}
+      {!taken && <div className="hs-fitting-picture" aria-hidden={live || undefined}><GarmentPoster rendered={picture.rendered} original={picture.original} alt={`${title}, ${label} view`} width="1000" height="1200" fetchPriority="high" draggable={false} /></div>}
+      <div className="hs-fitting-tools" data-cover="" data-under="">
         <div className="hs-choice" role="group" aria-label="Garment views">
           {FITTING_VIEWS.map(item => <button type="button" key={item.id} aria-pressed={view === item.id} disabled={item.id === 'back' && !back && !asset?.back} onClick={() => choose(item.id)}>{item.label}</button>)}
         </div>
-        {live && <p className="hs-fitting-hint">Touch the cloth. Drag to turn it.</p>}
+        {madeUp && mode !== 'still' && <p className="hs-fitting-hint" data-ready={live}>Touch the cloth. Drag to turn it.</p>}
       </div>
     </div>
   );

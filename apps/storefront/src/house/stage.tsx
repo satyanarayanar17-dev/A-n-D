@@ -21,21 +21,32 @@ function able() {
   try { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); gl?.getExtension('WEBGL_lose_context')?.loseContext(); return !!gl; } catch { return false; }
 }
 
+/** The gap between the header (or `[data-over]`) and the controls (`[data-under]`) of a section, as it is when the section fills the screen. */
+function gapOf(section: HTMLElement): [number, number] | undefined {
+  const under = section.querySelector('[data-under]'); if (!under) return undefined;
+  const top = (section.querySelector('[data-pin]') ?? section).getBoundingClientRect().top, over = section.querySelector('[data-over]')?.getBoundingClientRect().bottom, head = document.querySelector('.ad-header')?.getBoundingClientRect().height ?? 0;
+  const from = (over === undefined ? head : over - top) + 8, to = under.getBoundingClientRect().top - top - Number(under.getAttribute('data-under') || 0) - 8;
+  return to - from > 120 ? [from / innerHeight, to / innerHeight] : undefined;
+}
+
 function measure(): Stop[] {
-  const vh = innerHeight, stops: Stop[] = [];
+  const vh = innerHeight, narrow = innerWidth / vh < .82, stops: Stop[] = [];
   document.querySelectorAll<HTMLElement>('[data-view]').forEach(el => {
     const box = el.getBoundingClientRect(); if (!box.height) return;
     const top = box.top + scrollY, hold = Number(el.dataset.hold ?? '.18') * vh, tall = box.height > vh * 1.25;
     // A tall section holds for its whole length; a short one holds for a moment around its middle.
     const middle = Math.max(0, top + box.height / 2 - vh / 2), from = tall ? Math.max(0, top - (el.dataset.early ? vh * .25 : 0)) : Math.max(0, middle - hold), to = tall ? top + box.height - vh : middle + hold;
-    stops.push({ view: el.dataset.view!, from: stops.length ? Math.max(from, stops[stops.length - 1].to + 1) : 0, to: Math.max(to, from), dim: el.dataset.dim ? Number(el.dataset.dim) : undefined, soft: el.dataset.soft ? Number(el.dataset.soft) : undefined });
+    stops.push({ view: el.dataset.view!, from: stops.length ? Math.max(from, stops[stops.length - 1].to + 1) : 0, to: Math.max(to, from), dim: el.dataset.dim ? Number(el.dataset.dim) : undefined, soft: el.dataset.soft ? Number(el.dataset.soft) : undefined, gap: narrow ? gapOf(el) : undefined });
   });
-  const end = document.documentElement.scrollHeight - vh; if (stops.length) { const last = stops[stops.length - 1]; last.to = Math.max(last.to, end); if (last.from > end) last.from = Math.max(stops[stops.length - 2]?.to ?? 0, end - vh * .4); }
+  const end = document.documentElement.scrollHeight - vh;
+  // A page that is read: one look at the hall, then the room steps back behind the words.
+  if (!stops.length && house.wish.quiet) return [{ view: house.wish.opening, from: 0, to: vh * .05 }, { view: 'quiet', from: vh * .72, to: Math.max(end, vh) }];
+  if (stops.length) { const last = stops[stops.length - 1]; last.to = Math.max(last.to, end); if (last.from > end) last.from = Math.max(stops[stops.length - 2]?.to ?? 0, end - vh * .4); }
   return stops;
 }
 
-/** Which stretch of the page is on screen: the header turns solid over long lists and text. */
-function stamp() { const stops = measure(), at = stops.find(s => scrollY <= s.to) ?? stops[stops.length - 1]; if (at) document.documentElement.dataset.at = at.view; else delete document.documentElement.dataset.at; }
+/** Which stretch of the page is on screen: the header turns solid over long lists and text, and on phones as soon as the page moves under it. */
+function stamp() { document.documentElement.toggleAttribute('data-scrolled', scrollY > 24); const stops = measure(), at = stops.find(s => scrollY <= s.to) ?? stops[stops.length - 1]; if (at) document.documentElement.dataset.at = at.view; else delete document.documentElement.dataset.at; }
 
 /** The house itself, behind every page. It is set up once and never leaves while people move between pages. */
 export function HouseStage() {
@@ -58,6 +69,8 @@ export function HouseStage() {
       survey.current = look;
       new ResizeObserver(size).observe(surface); const body = new ResizeObserver(look); body.observe(document.body); off.push(() => body.disconnect());
       listen('scroll', () => own.setScroll(scrollY), { passive: true });
+      // A press may have opened or closed something that the room makes space for.
+      listen('click', () => requestAnimationFrame(look)); listen('keyup', () => requestAnimationFrame(look));
       listen('pointermove', e => { const over = e.target as Element | null; own.point(e.clientX, e.clientY, !over?.closest?.('[data-cover]')); own.setHover(over?.closest?.<HTMLElement>('[data-anchor]')?.dataset.anchor ?? null); }, { passive: true });
       listen('pointerdown', e => own.point(e.clientX, e.clientY, !(e.target as Element | null)?.closest?.('[data-cover]')), { passive: true });
       const leave = () => own.point(innerWidth / 2, innerHeight / 2, false); document.addEventListener('pointerleave', leave); off.push(() => document.removeEventListener('pointerleave', leave));

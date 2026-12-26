@@ -1,11 +1,26 @@
 /* The fitting alcove: the garment on the left, everything needed to buy it on the right; then one close look after another. */
 .hs-piece { position: relative; display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); min-height: 100svh; padding: calc(var(--hs-head) + 12px) var(--ad-gutter) clamp(20px, 3.4vh, 40px); }
+/* a close look brings the cloth right up to the words: they get the same soft side light as the chapters below */
+.hs-piece { isolation: isolate; }
+html[data-house='live'] .hs-piece::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 700ms var(--ad-ease); background: linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 86%, transparent), color-mix(in srgb, var(--ad-bg) 72%, transparent) 36%, transparent 54%); }
+html[data-house='live'] .hs-piece:has(.hs-fitting:is([data-view-name='print'], [data-view-name='cloth']))::before { opacity: 1; }
 .hs-fitting { position: relative; display: grid; align-items: end; justify-items: center; min-height: 0; }
 .hs-fitting-hold { position: absolute; inset: 0 0 90px calc(-1 * var(--ad-gutter)); cursor: grab; touch-action: pan-y; user-select: none; outline-offset: -6px; }
 .hs-fitting-hold[data-turning='true'] { cursor: grabbing; }
-.hs-fitting-picture { align-self: center; width: min(100%, 72svh); margin-bottom: 90px; }
-.hs-fitting-picture img { width: 100%; height: auto; }
+/*
+ * The picture of the shirt hangs exactly where the camera will show the shirt itself (measured: 31.5% across, its top 12.9% down,
+ * 58.6% of the screen high), so one becomes the other without a step. `--stand` follows the camera's shift on squarer windows.
+ */
+.hs-fitting { --stand: .3147; --beside: clamp(20px, 3vw, 56px); }
+@media (max-aspect-ratio: 138/100) { .hs-fitting { --stand: .331; } }
+@media (max-aspect-ratio: 129/100) { .hs-fitting { --stand: .36; } }
+@media (max-aspect-ratio: 115/100) { .hs-fitting { --stand: .42; } }
+@media (max-aspect-ratio: 105/100) { .hs-fitting { --stand: .47; } }
+.hs-fitting-picture { position: absolute; left: calc(var(--stand) * (175.76% + var(--beside) + 2 * var(--ad-gutter)) - var(--ad-gutter)); top: calc(2.6svh - var(--hs-head) - 12px); width: calc(75.8svh * .8293); height: 75.8svh; translate: -50% 0; pointer-events: none; }
+.hs-fitting-picture img { width: 100%; height: 100%; object-fit: contain; }
+.hs-fitting[data-live='true'] .hs-fitting-picture { opacity: 0; transition: opacity 320ms linear 280ms; }
 .hs-fitting-tools { position: absolute; bottom: 0; display: grid; justify-items: center; gap: 10px; }
+.hs-fitting-hint[data-ready='false'] { visibility: hidden; }
 .hs-fitting-hint { font-size: 12.5px; color: color-mix(in srgb, var(--ad-ink) 80%, transparent); }
 
 .hs-piece-panel { align-self: center; display: grid; gap: 14px; width: min(100%, 470px); }
@@ -40,6 +55,15 @@
 .hs-chapter::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 70%, transparent) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
 .hs-chapter--left::before { background: linear-gradient(to right, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 70%, transparent) 32%, transparent 56%); }
 
+/* without the live room each chapter shows a picture of what the camera would show */
+html:not([data-house='live']) .hs-chapter:has(> .hs-chapter-picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 110px); min-height: 0; padding-block: clamp(50px, 9vh, 120px); }
+html:not([data-house='live']) .hs-chapter--left > .hs-chapter-picture { order: 2; }
+html:not([data-house='live']) .hs-chapter-copy { margin-inline: 0; }
+html:not([data-house='live']) .hs-chapter::before { content: none; }
+html:not([data-house='live']) .hs-after-grid:has(> .hs-chapter-picture) { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); column-gap: clamp(24px, 6vw, 110px); }
+html:not([data-house='live']) .hs-after-grid > .hs-chapter-picture { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.hs-chapter-picture { justify-self: center; width: min(100%, 70svh); }
+
 /* the doorway to the other side, with delivery and returns beside it */
 .hs-after { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--hs-head) + 20px) 60px; }
 .hs-after-grid { display: grid; gap: clamp(36px, 6vh, 70px); }
@@ -59,12 +83,26 @@
   .hs-fitting { height: 78svh; margin-inline: calc(-1 * var(--ad-gutter)); }
   .hs-fitting-hold { inset: var(--hs-head) 0 70px; }
   .hs-fitting-tools { bottom: 14px; }
-  .hs-fitting-picture { width: 82vw; margin-bottom: 70px; }
+  .hs-fitting-picture { left: calc(var(--stand) * 100%); top: 2.6svh; }
   .hs-piece-panel { width: auto; padding: 22px 0 0; }
   .hs-piece { background: linear-gradient(to bottom, transparent 66svh, color-mix(in srgb, var(--ad-bg) 88%, transparent) 84svh); }
   .hs-after { align-items: end; padding-top: 58svh; background: linear-gradient(to bottom, transparent 30svh, color-mix(in srgb, var(--ad-bg) 90%, transparent) 62svh); }
-  .hs-after .hs-pool::before, .hs-chapter::before { content: none; }
+  .hs-after .hs-pool::before, .hs-chapter::before, html[data-house='live'] .hs-piece::before { content: none; }
   .hs-chapter { align-items: end; min-height: 130svh; }
   .hs-chapter-copy, .hs-chapter--left .hs-chapter-copy { width: auto; margin: 0; padding: 60px var(--ad-gutter) 24px; margin-inline: calc(-1 * var(--ad-gutter)); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ad-bg) 86%, transparent) 70px); }
 }
+@media (max-width: 820px) {
+  html:not([data-house='live']) :is(.hs-chapter:has(> .hs-chapter-picture), .hs-after-grid:has(> .hs-chapter-picture)) { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-house='live']) .hs-chapter--left > .hs-chapter-picture { order: 0; }
+  html:not([data-house='live']) .hs-after-grid > .hs-chapter-picture { grid-column: 1; grid-row: auto; }
+  html:not([data-house='live']) .hs-after { min-height: 0; padding-top: 40px; background: none; }
+  html:not([data-house='live']) .hs-chapter-copy { padding-block: 0; background: none; }
+}
 @media (max-width: 560px) { .ad-delivery dl > div { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-aspect-ratio: 82/100) {
+  /* an upright screen: the camera fills the gap between the header and the controls (`fill` in src/house/rig.ts), and so does the picture */
+  .hs-fitting { grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 8px; padding: calc(var(--hs-head) + 8px) 0 14px; }
+  .hs-fitting-tools { position: static; grid-row: 2; }
+  .hs-fitting-picture { position: relative; grid-row: 1; left: auto; top: auto; width: 100%; height: auto; translate: none; container-type: size; }
+  .hs-fitting-picture img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: min(125.1cqh, 105.9cqw); aspect-ratio: 1020 / 1230; translate: -50% -50.9%; }
+}

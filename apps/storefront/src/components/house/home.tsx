@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { BrandMark } from '@/components/brand/brand-mark';
 import { openingCopy } from '@/content/worlds';
 import { realmLabel, type Realm } from '@/lib/side';
 import { shopHref } from '@/lib/site-map';
@@ -20,7 +19,6 @@ export function Home({ remembered, pieces }: { remembered: Realm | null; pieces:
           <span className="hs-door-text"><span className="ad-door-label">{c.angels.label}</span><span className="ad-door-line">{c.angels.line}</span><span className="ad-door-cta">{c.angels.cta} <span aria-hidden="true">↗</span></span></span>
         </DoorLink>
         <div className="hs-hall-copy" data-cover="">
-          <BrandMark className="hs-hall-mark" />
           <h1 id="opening-title" className="ad-display">{c.headline}</h1>
           <p className="hs-hall-line">{c.line}</p>
           <p className="hs-hall-quiet">

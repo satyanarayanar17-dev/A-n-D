@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { again, picture as fetchPicture, sameAs } from './pictures';
 
 type Surface = { tint: [number, number, number]; roughness: number; metalness: number; textures?: { color?: string; normal?: string; rough?: string }; metresPerRepeat?: number; opacity?: number; sheen?: number };
 type Manifest = {
@@ -18,19 +19,15 @@ export type RoomUniforms = {
   /** Share of the baked light, and of the moving key lamp, that reaches the architecture. */
   lightLevel: THREE.IUniform<number>; lampLevel: THREE.IUniform<number>; lightTint: THREE.IUniform<THREE.Color>;
   /** The hall is split down the middle: the colour of the light on its pale half (left) and on its dark half (right). */
-  paleTint: THREE.IUniform<THREE.Color>; darkTint: THREE.IUniform<THREE.Color>; mirrorMap: THREE.IUniform<THREE.Texture | null>; mirrorMatrix: THREE.IUniform<THREE.Matrix4>; mirrorOn: THREE.IUniform<number>;
+  paleTint: THREE.IUniform<THREE.Color>; darkTint: THREE.IUniform<THREE.Color>;
+  /** Baked light above this (1 = a white wall reads white) is compressed. */
+  knee: THREE.IUniform<number>; mirrorMap: THREE.IUniform<THREE.Texture | null>; mirrorMatrix: THREE.IUniform<THREE.Matrix4>; mirrorOn: THREE.IUniform<number>;
 };
 
-/** A dropped connection should not close the shop: try twice more before giving up. */
-export async function again<T>(load: () => Promise<T>, times = 3): Promise<T> {
-  for (let i = 1; ; i++) { try { return await load(); } catch (error) { if (i >= times) throw error; await new Promise(r => setTimeout(r, 350 * i)); } }
-}
-
 const shared = new Map<string, Promise<THREE.Texture>>();
-const images = new THREE.TextureLoader();
 function picture(url: string): Promise<THREE.Texture> {
   let known = shared.get(url);
-  if (!known) { known = again(() => images.loadAsync(url)); known.catch(() => shared.delete(url)); shared.set(url, known); }
+  if (!known) { known = fetchPicture(url); known.catch(() => shared.delete(url)); shared.set(url, known); }
   return known;
 }
 
@@ -43,6 +40,7 @@ uniform float lightLevel;
 uniform float lampLevel;
 uniform vec3 lightTint;
 uniform vec3 paleTint;
+uniform float knee;
 uniform vec3 darkTint;
 #ifdef PLANAR_MIRROR
 uniform sampler2D mirrorMap;
@@ -67,9 +65,12 @@ vec3 roomRadiance(vec3 viewDir, vec3 n, float rough) {
 
 /** Baked light replaces the diffuse part of the environment; reflections stay live. */
 const bakedLight = /* glsl */`
-vec3 halfTint = lightLevel * lightTint * mix(paleTint, darkTint, step(0., vRoom.x));
+vec3 halfTint = mix(paleTint, darkTint, step(0., vRoom.x));
 #ifdef USE_LIGHTMAP
-  vec3 baked = texture2D(lightMap, vLightMapUv).rgb * lightMapIntensity * halfTint;
+  vec3 baked = texture2D(lightMap, vLightMapUv).rgb * lightMapIntensity;
+  // Right beside a lamp the light is whiter, and film rolls off before it burns out.
+  float bright = dot(baked, vec3(.2126, .7152, .0722)) * RECIPROCAL_PI;
+  baked *= mix(halfTint, vec3(1.), smoothstep(.7, 2.2, bright)) * (bright > knee ? (knee + (bright - knee) * .3) / bright : 1.) * lightLevel * lightTint;
   irradiance += baked;
   float lit = clamp(dot(baked, vec3(.2126, .7152, .0722)) * .55, 0., 1.);
   float reach = mix(sqrt(lit), 1., .25);
@@ -130,7 +131,7 @@ export class Room {
   constructor(readonly name: string, readonly box: RoomBox, readonly eye: THREE.Vector3) {
     this.group.name = name;
     this.uniforms = {
-      boxMin: { value: box.min }, boxMax: { value: box.max }, boxAt: { value: eye }, lightLevel: { value: 1 }, lampLevel: { value: 1 }, lightTint: { value: new THREE.Color(1, 1, 1) }, paleTint: { value: new THREE.Color(1, 1, 1) }, darkTint: { value: new THREE.Color(1, 1, 1) },
+      boxMin: { value: box.min }, boxMax: { value: box.max }, boxAt: { value: eye }, lightLevel: { value: 1 }, lampLevel: { value: 1 }, lightTint: { value: new THREE.Color(1, 1, 1) }, paleTint: { value: new THREE.Color(1, 1, 1) }, darkTint: { value: new THREE.Color(1, 1, 1) }, knee: { value: 1.4 },
       mirrorMap: { value: null }, mirrorMatrix: { value: new THREE.Matrix4() }, mirrorOn: { value: 0 },
     };
   }
@@ -140,8 +141,8 @@ export class Room {
     const manifest = await again(() => fetch(`${base}/manifest.json`).then(r => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json() as Promise<Manifest>; }));
     const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
     const lights = Object.entries(manifest.lightmaps).map(async ([key, entry]) => {
-      const file = entry.files[String(detail)] ?? Object.values(entry.files)[0], texture = await again(() => images.loadAsync(`${base}/${file}`));
-      texture.flipY = false; texture.colorSpace = THREE.SRGBColorSpace; texture.channel = 1; texture.anisotropy = 4; room.lightmaps.push(texture);
+      const file = entry.files[String(detail)] ?? Object.values(entry.files)[0], texture = await fetchPicture(`${base}/${file}`, false);
+      texture.colorSpace = THREE.SRGBColorSpace; texture.channel = 1; texture.anisotropy = 4; room.lightmaps.push(texture);
       return [key, { texture, range: entry.range }] as const;
     });
     const wanted = new Set(Object.values(manifest.meshes).map(m => m.material));
@@ -149,9 +150,9 @@ export class Room {
       const s = manifest.materials[key], repeat = 1 / (s.metresPerRepeat ?? 1), t = s.textures ?? {};
       const layer = async (url: string | undefined, color: boolean) => {
         if (!url) return null;
-        const own = (await picture(url)).clone(); own.wrapS = own.wrapT = THREE.RepeatWrapping; own.repeat.set(repeat, repeat); own.anisotropy = anisotropy; own.flipY = true;
+        const own = sameAs(await picture(url)); own.wrapS = own.wrapT = THREE.RepeatWrapping; own.repeat.set(repeat, repeat); own.anisotropy = anisotropy;
         if (color) own.colorSpace = THREE.SRGBColorSpace;
-        own.needsUpdate = true; return own;
+        return own;
       };
       const [map, normalMap, roughnessMap] = await Promise.all([layer(t.color, true), layer(t.normal, false), layer(t.rough, false)]);
       return [key, { surface: s, map, normalMap, roughnessMap }] as const;
@@ -171,7 +172,7 @@ export class Room {
         } else {
           const s = surface.get(info.material), lm = info.lightmap ? light.get(info.lightmap) : undefined, metal = (s?.surface.metalness ?? 0) > .5;
           const standard = new THREE.MeshStandardMaterial({ color: new THREE.Color(...(s?.surface.tint ?? [.5, .5, .5] as [number, number, number])), roughness: s?.surface.roughness ?? .8, metalness: s?.surface.metalness ?? 0, map: s?.map ?? null, normalMap: s?.normalMap ?? null, roughnessMap: s?.roughnessMap ?? null });
-          if (lm && !metal) { standard.lightMap = lm.texture; standard.lightMapIntensity = lm.range * Math.PI; }
+          if (lm && !metal) { standard.lightMap = lm.texture; standard.lightMapIntensity = (lm.range ?? 6) * Math.PI; }
           if (s?.surface.opacity !== undefined && s.surface.opacity < 1) { standard.transparent = true; standard.opacity = s.surface.opacity; standard.depthWrite = false; standard.side = THREE.DoubleSide; }
           if (/linen|velvet|cloth/.test(info.material)) standard.side = THREE.DoubleSide;
           patch(standard, room.uniforms, mirror); material = standard;
@@ -196,10 +197,11 @@ export class Room {
 
 /** Photograph a room from one point, for reflections and for the light that falls on shirts and sculpture. */
 export function photograph(renderer: THREE.WebGLRenderer, scene: THREE.Scene, at: THREE.Vector3, size = 256): THREE.Texture {
-  const target = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: false }), camera = new THREE.CubeCamera(.05, 40, target), pmrem = new THREE.PMREMGenerator(renderer);
+  const target = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType, generateMipmaps: false }), camera = new THREE.CubeCamera(.05, 40, target); let pmrem = darkroom.get(renderer); if (!pmrem) darkroom.set(renderer, pmrem = new THREE.PMREMGenerator(renderer));
   camera.position.copy(at); camera.updateMatrixWorld(true);
   camera.update(renderer, scene);
   const map = pmrem.fromCubemap(target.texture).texture;
-  target.dispose(); pmrem.dispose();
+  target.dispose();
   return map;
 }
+const darkroom = new WeakMap<THREE.WebGLRenderer, THREE.PMREMGenerator>();

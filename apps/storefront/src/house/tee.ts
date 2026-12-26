@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { loadPack, type Pack } from './pack';
 import { Cloth, type ClothPose } from './cloth';
-import { again } from './room';
+import { picture, type Porter } from './pictures';
 import { createFabric, type Fabric, type FabricTextures, type Print, type Rect } from './fabric';
 import type { Realm } from '@/lib/side';
 
@@ -17,15 +17,13 @@ export class TeeKit {
   readonly label: THREE.Texture;
   private readonly prints = new Map<string, Promise<THREE.Texture>>();
   private readonly geometry = new Map<string, THREE.BufferGeometry>();
-  private readonly loader = new THREE.TextureLoader();
-  private constructor(readonly cage: Pack, readonly light: Pack, readonly book: PrintBook, private readonly anisotropy: number, textures: FabricTextures, label: THREE.Texture) {
+  private constructor(readonly cage: Pack, readonly light: Pack, readonly book: PrintBook, private readonly anisotropy: number, textures: FabricTextures, label: THREE.Texture, private readonly porter: Porter | null) {
     this.textures = textures; this.label = label;
   }
 
-  static async load(anisotropy: number): Promise<TeeKit> {
-    const loader = new THREE.TextureLoader();
+  static async load(anisotropy: number, porter: Porter | null = null): Promise<TeeKit> {
     const map = async (file: string, repeat: boolean, aniso = anisotropy) => {
-      const texture = await again(() => loader.loadAsync(`${BASE}/${file}`));
+      const texture = await picture(`${BASE}/${file}`);
       texture.wrapS = texture.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; texture.anisotropy = aniso;
       return texture;
     };
@@ -33,7 +31,8 @@ export class TeeKit {
       loadPack(`${BASE}/tee-cage.bin`), loadPack(`${BASE}/tee-light.bin`), fetch(`${BASE}/prints/prints.json`).then(r => r.json() as Promise<PrintBook>),
       map('tee-height.webp', false), map('tee-mask.webp', false), map('knit.webp', true), map('stitch.webp', true), wovenLabel(),
     ]);
-    return new TeeKit(cage, light, book, anisotropy, { height, mask, knit, stitch }, label);
+    await porter?.bring([height, mask, knit, stitch, label]);
+    return new TeeKit(cage, light, book, anisotropy, { height, mask, knit, stitch }, label, porter);
   }
 
   /** The full-detail mesh, with topstitching and neck label; fetched only when a garment is seen up close. */
@@ -43,10 +42,10 @@ export class TeeKit {
     const file = `${id}-${side}${close ? '-close' : ''}.webp`;
     let pending = this.prints.get(file);
     if (!pending) {
-      pending = again(() => this.loader.loadAsync(`${BASE}/prints/${file}`)).then(texture => {
+      pending = picture(`${BASE}/prints/${file}`).then(async texture => {
         texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = this.anisotropy; texture.premultiplyAlpha = false;
         texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping;
-        return texture;
+        await this.porter?.bring([texture]); return texture;
       });
       pending.catch(() => this.prints.delete(file));
       this.prints.set(file, pending);
@@ -214,7 +213,7 @@ export class Tee {
     if (this.touching > 0) hand.drag.subVectors(contact.point, this.lastHand).multiplyScalar(60).clampLength(0, 2.6); else hand.drag.set(0, 0, 0);
     this.lastHand.copy(contact.point); hand.point.copy(contact.point);
     // A light palm: the cloth gives way along the line of sight, a little more where it hangs free.
-    hand.press.copy(localRay.direction).multiplyScalar(.034 * strength);
+    hand.press.copy(localRay.direction).multiplyScalar(.038 * strength);
     this.touching = 1;
     return distance;
   }

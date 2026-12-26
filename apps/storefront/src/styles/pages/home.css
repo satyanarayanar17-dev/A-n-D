@@ -8,17 +8,17 @@
 .hs-hall-quiet { align-self: end; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; font-size: var(--ad-fs-small); }
 .hs-hall-quiet a { display: inline-flex; align-items: center; min-height: 44px; color: color-mix(in srgb, var(--ad-ink) 86%, transparent); }
 .hs-hall-quiet a:hover { color: var(--ad-accent); }
-/* the hall itself carries the emblem; the drawn mark only stands in when the room cannot be shown */
-.hs-hall-mark { width: clamp(110px, 13vw, 190px); height: auto; margin-bottom: clamp(8px, 3vh, 40px); --ad-mark-angel: #d8b46a; --ad-mark-dagger: #efe7d6; --ad-mark-demon: #c43d52; }
-html[data-house] .hs-hall-mark { display: none; }
+/* while the house is being opened its own line stands here */
+.hs-hall-quiet { transition: opacity 700ms var(--ad-ease); }
+html[data-house='waiting'] .hs-hall-quiet { opacity: 0; }
 
 /* the lights go down towards the threshold and the ceiling, where the words are */
 .hs-hall::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(8 5 4 / .88), rgb(8 5 4 / .62) 15%, rgb(8 5 4 / .2) 30%, transparent 40%), linear-gradient(to bottom, rgb(8 5 4 / .5), rgb(8 5 4 / .34) 20%, transparent 34%); }
 
 /* the two doorways are links: the words stand at the threshold */
 .hs-door { position: absolute; bottom: 33%; z-index: 2; display: block; width: min(30vw, 320px); color: var(--ad-ink); text-align: center; }
-.hs-door[data-realm='angels'] { left: 8%; }
-.hs-door[data-realm='demons'] { right: 8%; }
+.hs-door[data-realm='angels'] { --side: -1; left: 8%; }
+.hs-door[data-realm='demons'] { --side: 1; right: 8%; }
 .hs-door-text { display: grid; justify-items: center; gap: 8px; }
 .ad-door-label { font: 400 clamp(26px, 2.6vw, 42px) / 1 var(--ad-font-serif); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; text-shadow: 0 1px 24px rgb(0 0 0 / .75); }
 .ad-door-line { max-width: 25ch; font-size: 13.5px; line-height: 1.5; color: color-mix(in srgb, var(--ad-ink) 88%, transparent); text-shadow: 0 1px 14px rgb(0 0 0 / .9); }
@@ -26,6 +26,10 @@ html[data-house] .hs-hall-mark { display: none; }
 .hs-door:is(:hover, :focus-visible) .ad-door-cta { background-size: 100% 1px; }
 .hs-door[data-realm='angels']:is(:hover, :focus-visible) .ad-door-cta { color: #e6c583; }
 .hs-door[data-realm='demons']:is(:hover, :focus-visible) .ad-door-cta { color: #f08c99; }
+/* where the camera sees the thresholds: from the far end of the hall in the first moment, from its middle in the picture that stays */
+.hs-door { --across: 34.5vh; --down: 26.9vh; }
+html[data-house='still'] .hs-door { --across: calc(.396 * max(100vh, 56.25vw)); --down: calc(.3085 * max(100vh, 56.25vw)); }
+@media (min-aspect-ratio: 8201/10000) { html:not([data-house='live']) .hs-door { left: calc(50% + var(--side) * min(var(--across), 40vw)); right: auto; top: min(calc(50svh + var(--down)), calc(100svh - 128px)); bottom: auto; width: max-content; translate: -50% 0; } }
 html[data-house='live'] .hs-door-text { position: absolute; left: 50%; top: calc(100% + 6px); width: max-content; translate: -50% 0; }
 
 /* the idea, beside the emblem, on the dark half of the hall */
@@ -34,11 +38,25 @@ html[data-house='live'] .hs-door-text { position: absolute; left: 50%; top: calc
 .hs-idea-copy .ad-h1 { font-size: clamp(46px, 5.6vw, 92px); }
 .hs-idea-copy .ad-lead { max-width: 42ch; }
 
+/* a low laptop window: one line under each door, and the middle of the threshold stays clear */
+@media (max-height: 760px) and (min-aspect-ratio: 82/100) {
+  .hs-hall-quiet { display: none; }
+  html[data-house='live'] .ad-door-line { max-width: none; }
+}
+/* a phone held sideways: the picture and the two doors, nothing else */
+@media (max-height: 520px) and (min-aspect-ratio: 82/100) {
+  .hs-hall :is(.hs-hall-line, .hs-hall-quiet, .ad-door-line) { display: none; }
+  .hs-hall-copy .ad-display { font-size: 28px; }
+  .ad-door-label { font-size: 21px; }
+  .hs-door-text { gap: 0; }
+}
+
 @media (max-aspect-ratio: 82/100) {
   /* a phone sees the emblem; the two doors wait side by side under it */
   .hs-hall { display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 0 1px; padding-bottom: 0; }
   .hs-hall-copy { grid-column: 1 / -1; grid-row: 1; position: static; translate: none; width: auto; padding: 0 var(--ad-gutter) 18px; gap: 8px; }
   .hs-hall-quiet { display: none; }
+  .hs-hall::before { background: linear-gradient(to top, rgb(8 5 4 / .9), rgb(8 5 4 / .72) 26%, rgb(8 5 4 / .36) 40%, transparent 52%), linear-gradient(to bottom, rgb(8 5 4 / .5), rgb(8 5 4 / .3) 14%, transparent 26%); }
   html .hs-hall .hs-door[data-anchor] { grid-row: 2; position: static; width: auto; height: auto; transform: none; opacity: 1; visibility: visible; pointer-events: auto; padding: 18px 12px 30px; }
   html .hs-hall .hs-door-text { position: static; width: auto; translate: none; }
   .hs-door[data-realm='angels'] { background: linear-gradient(to top, rgb(216 180 106 / .20), transparent 85%); border-top: 1px solid rgb(216 180 106 / .5); }

@@ -7,18 +7,37 @@
  *   [data-anchor]             a real link or button that sits exactly over a thing in the room (--x --y --w --h, in px)
  */
 .house-canvas, .house-still { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; }
-.house-canvas { display: block; opacity: 0; transition: opacity 900ms var(--ad-ease); }
+.house-canvas { display: block; opacity: 0; transition: opacity 320ms linear; }
 html[data-house='live'] .house-canvas { opacity: 1; }
 html[data-house='still'] .house-canvas { display: none; }
-.house-still { background: #0b0908 url('/media/house/still/hall.webp') center / cover no-repeat; }
-html:has([data-side-surface][data-side='angels']) .house-still { background-color: #d8cdbb; background-image: url('/media/house/still/angels.webp'); }
-html:has([data-side-surface][data-side='demons']) .house-still { background-color: #0b0708; background-image: url('/media/house/still/demons.webp'); }
-
-html:has([data-side='angels'] .hs-piece) .house-still { background-image: url('/media/house/still/angels-fitting.webp'); }
-html:has([data-side='demons'] .hs-piece) .house-still { background-image: url('/media/house/still/demons-fitting.webp'); }
+/*
+ * Two photographs of every view (tools/house/pictures.mjs), wide and upright. While the house is being opened the page shows the
+ * very first moment of the live view, so the picture itself comes to life; where there is no WebGL it shows the finished view.
+ */
+.house-still { background: #0b0908 var(--first) var(--first-at, 50%) 50% / cover no-repeat; }
+html[data-house='still'] .house-still { background-image: var(--still); background-position: center; }
+@media (max-aspect-ratio: 82/100) { .house-still { background-image: var(--first-tall); background-position: center; } html[data-house='still'] .house-still { background-image: var(--still-tall); } }
+:root { --first: url('/media/house/first/hall.webp'); --first-tall: url('/media/house/first/hall-tall.webp'); --first-at: 50%; --still: url('/media/house/still/hall.webp'); --still-tall: url('/media/house/still/hall-tall.webp'); }
+html:has(.hs-rail[data-decorative]) { --first: url('/media/house/first/rail.webp'); --first-tall: url('/media/house/first/rail-tall.webp'); --first-at: 50%; --still: url('/media/house/still/hall.webp'); --still-tall: url('/media/house/still/hall-tall.webp'); }
+html:has([data-side-surface][data-side='angels']) { --first: url('/media/house/first/angels.webp'); --first-tall: url('/media/house/first/angels-tall.webp'); --first-at: 50%; --still: url('/media/house/still/angels.webp'); --still-tall: url('/media/house/still/angels-tall.webp'); }
+html:has([data-side-surface][data-side='demons']) { --first: url('/media/house/first/demons.webp'); --first-tall: url('/media/house/first/demons-tall.webp'); --first-at: 50%; --still: url('/media/house/still/demons.webp'); --still-tall: url('/media/house/still/demons-tall.webp'); }
+html:has([data-side-surface][data-side='angels']) .house-still { background-color: #d8cdbb; }
+html:has([data-side='angels'] .hs-piece) { --first: url('/media/house/first/angels-fitting.webp'); --first-tall: url('/media/house/first/angels-fitting-tall.webp'); --first-at: 31.5%; --still: url('/media/house/still/angels-fitting.webp'); --still-tall: url('/media/house/still/angels-fitting-tall.webp'); }
+html:has([data-side='demons'] .hs-piece) { --first: url('/media/house/first/demons-fitting.webp'); --first-tall: url('/media/house/first/demons-fitting-tall.webp'); --first-at: 31.5%; --still: url('/media/house/still/demons-fitting.webp'); --still-tall: url('/media/house/still/demons-fitting-tall.webp'); }
+html:has([data-reads='story']) { --first: url('/media/house/first/story.webp'); --first-tall: url('/media/house/first/story-tall.webp'); --first-at: 70%; --still: url('/media/house/still/story.webp'); --still-tall: url('/media/house/still/story-tall.webp'); }
+html:has([data-reads='system']) { --first: url('/media/house/first/system.webp'); --first-tall: url('/media/house/first/system-tall.webp'); --first-at: 71%; --still: url('/media/house/still/system.webp'); --still-tall: url('/media/house/still/system-tall.webp'); }
+html:has([data-reads='lookbook']) { --first: url('/media/house/first/lookbook.webp'); --first-tall: url('/media/house/first/lookbook-tall.webp'); --first-at: 70%; --still: url('/media/house/still/lookbook.webp'); --still-tall: url('/media/house/still/lookbook-tall.webp'); }
+html:has([data-reads='after']) { --first: url('/media/house/first/after.webp'); --first-tall: url('/media/house/first/after-tall.webp'); --first-at: 69%; --still: url('/media/house/still/after.webp'); --still-tall: url('/media/house/still/after-tall.webp'); }
+html:has([data-reads='members']) { --first: url('/media/house/first/members.webp'); --first-tall: url('/media/house/first/members-tall.webp'); --first-at: 74%; --still: url('/media/house/still/members.webp'); --still-tall: url('/media/house/still/members-tall.webp'); }
+html:has([data-reads='help']) { --first: url('/media/house/first/help.webp'); --first-tall: url('/media/house/first/help-tall.webp'); --first-at: 72%; --still: url('/media/house/still/help.webp'); --still-tall: url('/media/house/still/help-tall.webp'); }
+html:has([data-reads='bag']) { --first: url('/media/house/first/bag.webp'); --first-tall: url('/media/house/first/bag-tall.webp'); --first-at: 80%; --still: url('/media/house/still/bag.webp'); --still-tall: url('/media/house/still/bag-tall.webp'); }
+html:has([data-reads='account']) { --first: url('/media/house/first/account.webp'); --first-tall: url('/media/house/first/account-tall.webp'); --first-at: 26.5%; --still: url('/media/house/still/account.webp'); --still-tall: url('/media/house/still/account-tall.webp'); }
+html:has([data-reads='page']) { --first: url('/media/house/first/page.webp'); --first-tall: url('/media/house/first/page-tall.webp'); --first-at: 72%; --still: url('/media/house/still/page.webp'); --still-tall: url('/media/house/still/page-tall.webp'); }
 
 .house-wait { position: fixed; left: 50%; bottom: 22px; z-index: 2; width: 168px; translate: -50% 0; font: 500 10px / 1 var(--ad-font-sans); letter-spacing: .2em; text-transform: uppercase; text-align: center; color: #efe7d6; pointer-events: none; }
 html:has([data-side-surface][data-side='angels']) .house-wait { color: #2a241d; }
+/* a phone has no room for the words: the line alone fills under the header */
+@media (max-width: 720px), (max-aspect-ratio: 82/100) { .house-wait { top: var(--hs-head); bottom: auto; width: calc(100% - 2 * var(--ad-gutter)); } .house-wait span { display: none; } .house-wait i { margin-top: 0; opacity: .7; } }
 .house-wait i { display: block; height: 1px; margin-top: 10px; background: currentcolor; transform-origin: left; transition: transform 400ms var(--ad-ease); }
 
 html { scrollbar-color: rgb(239 231 214 / .38) #0b0908; scrollbar-width: thin; }
@@ -28,17 +47,35 @@ html:has([data-side-surface][data-side='angels']) { scrollbar-color: rgb(42 36 2
 .storefront-root { position: relative; z-index: 1; background: none; }
 .ad-surface { background: none; }
 .ad-surface[data-scene] { overflow-x: clip; }
-.ad-surface:not([data-scene]) { background: color-mix(in srgb, var(--ad-bg) 84%, transparent); }
-.ad-surface[data-scene] .ad-main { margin-top: calc(-1 * var(--hs-head)); transition: opacity 620ms var(--ad-ease); }
+/*
+ * A page that is read opens onto a corner of the hall, with its words on the left of it. As the text begins the room
+ * steps back and the words get a quiet ground. `data-reads` is that corner's name in src/house/plan.ts.
+ */
+.ad-surface[data-reads] { position: relative; isolation: isolate; background: linear-gradient(to bottom, transparent 26svh, color-mix(in srgb, var(--ad-bg) 87%, transparent) 94svh); }
+.ad-surface[data-reads]::before { content: ''; position: absolute; inset: 0 0 auto; z-index: -1; height: 100svh; pointer-events: none; mask-image: linear-gradient(to bottom, #000 62%, transparent); background:
+  linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 66%, transparent), transparent 150px),
+  linear-gradient(to right, color-mix(in srgb, var(--ad-bg) 88%, transparent), color-mix(in srgb, var(--ad-bg) 72%, transparent) 34%, transparent 70%); }
+/* where there is something to do rather than something to read, the lights are lower everywhere */
+.ad-surface:is([data-reads='bag'], [data-reads='members'])::before { mask-image: none; background: linear-gradient(to right, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 70%, transparent) 46%, color-mix(in srgb, var(--ad-bg) 38%, transparent)); }
+html[data-house='live']:not([data-at='quiet']) .ad-surface[data-reads] .ad-header { background: none; border-bottom-color: transparent; backdrop-filter: none; }
+.ad-surface[data-reads] .ad-header { transition: background var(--ad-dur) var(--ad-ease), border-color var(--ad-dur) var(--ad-ease); }
+@media (min-width: 721px) and (min-aspect-ratio: 82/100) { .ad-surface[data-reads] :is(.ad-page-head > :not(.ad-container, nav), .ad-page-head > .ad-container > :not(nav), .ad-checkout > .ad-empty > *) { max-width: min(46vw, 760px); } }
+.ad-surface[data-scene] .ad-main { transition: opacity 620ms var(--ad-ease); }
 .ad-surface[data-scene] .ad-footer { margin-top: 0; transition: opacity 620ms var(--ad-ease); }
-html[data-moving] .ad-surface[data-scene] :is(.ad-main, .ad-footer) { opacity: 0; pointer-events: none; transition-duration: 220ms; }
+/* the words wait until the visitor has nearly come to a stop, and leave at once */
+html[data-house='live'] .ad-surface[data-scene] :is(.ad-main, .ad-footer) { transition-delay: 260ms; }
+html[data-moving] .ad-surface[data-scene] :is(.ad-main, .ad-footer) { opacity: 0; pointer-events: none; transition-duration: 220ms; transition-delay: 0ms; }
+/* a page that arrives while the house is open starts unseen, so its words never flash up before the walk begins */
+@starting-style { html[data-house='live'] .ad-surface[data-scene] :is(.ad-main, .ad-footer) { opacity: 0; } }
 :root { --hs-head: var(--ad-header-h); }
 
-.ad-surface[data-scene] .ad-header { background: none; border-bottom-color: transparent; backdrop-filter: none; }
+/* the header floats over the room instead of taking a strip of the page: every scene starts at the very top */
+.ad-surface[data-scene] .ad-header { position: fixed; left: 0; right: 0; background: none; border-bottom-color: transparent; backdrop-filter: none; }
 .ad-surface[data-scene] .ad-header::before { content: ''; position: absolute; inset: 0 0 -34px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 78%, transparent), color-mix(in srgb, var(--ad-bg) 40%, transparent) 55%, transparent); }
 html:is([data-at='quiet'], [data-at='shelf'], [data-at='product-cloth']) .ad-surface[data-scene] .ad-header { background: color-mix(in srgb, var(--ad-bg) 90%, transparent); backdrop-filter: blur(14px); }
+@media (max-width: 720px) { html[data-scrolled]:not([data-at='wardrobe'], [data-at='rail']) .ad-surface[data-scene] .ad-header { background: color-mix(in srgb, var(--ad-bg) 88%, transparent); backdrop-filter: blur(14px); } }
 .ad-surface[data-scene] .ad-header { transition: background var(--ad-dur) var(--ad-ease); }
-.ad-surface[data-scene] .ad-nav a, .ad-surface[data-scene] .ad-switch a { color: color-mix(in srgb, var(--ad-ink) 82%, var(--ad-muted)); }
+.ad-surface:is([data-scene], [data-reads]) :is(.ad-nav, .ad-switch) a { color: color-mix(in srgb, var(--ad-ink) 82%, var(--ad-muted)); }
 .ad-footer { background: color-mix(in srgb, var(--ad-bg) 88%, transparent); }
 
 /* things you can press in the room */
@@ -56,7 +93,7 @@ html:not([data-house='live']) .hs-live { display: none; }
 .hs-round:hover:not(:disabled) { background: var(--ad-ink); color: var(--ad-bg); }
 
 /* two or more small choices in a row */
-.hs-choice { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid color-mix(in srgb, var(--ad-ink) 26%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--ad-bg) 46%, transparent); }
+.hs-choice { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid color-mix(in srgb, var(--ad-ink) 26%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--ad-bg) 78%, transparent); backdrop-filter: blur(12px); }
 .hs-choice button { min-height: 44px; padding: 0 20px; border-radius: 999px; font: 500 var(--ad-fs-label) / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; color: var(--ad-ink); transition: background var(--ad-dur) var(--ad-ease), color var(--ad-dur) var(--ad-ease); }
 .hs-choice button[aria-pressed='true'] { background: var(--ad-button-bg); color: var(--ad-button-ink); }
 
@@ -75,9 +112,9 @@ html:not([data-house='live']) .hs-live { display: none; }
 .hs-tag[data-realm='demons'] .hs-tag-label small::before { background: #c43d52; }
 .hs-meter { display: none; }
 
-html[data-house='live'] .hs-rail { height: calc(100svh + min(var(--pieces) * 30vh, 380vh)); }
-html[data-house='live'] .hs-rail-pin { position: sticky; top: 0; height: 100svh; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; }
-html[data-house='live'] .hs-rail-pin::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 88%, transparent), color-mix(in srgb, var(--ad-bg) 58%, transparent) 16%, transparent 34%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 48%, transparent), transparent 26%); }
+html:is([data-house='waiting'], [data-house='live']) .hs-rail { height: calc(100svh + min(var(--pieces) * 30vh, 380vh)); }
+html:is([data-house='waiting'], [data-house='live']) .hs-rail-pin { position: sticky; top: 0; height: 100svh; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; }
+html:is([data-house='waiting'], [data-house='live']) .hs-rail-pin::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 88%, transparent), color-mix(in srgb, var(--ad-bg) 58%, transparent) 16%, transparent 34%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 72%, transparent), color-mix(in srgb, var(--ad-bg) 46%, transparent) 17%, transparent 33%); }
 html[data-house='live'] .hs-rail-pin:active { cursor: grabbing; }
 html[data-house='live'] .hs-tag-label { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; white-space: nowrap; transition: translate var(--ad-dur) var(--ad-ease); }
 html[data-house='live'] .hs-tag:is(:hover, :focus-visible) .hs-tag-label { translate: -50% -4px; }
@@ -89,9 +126,14 @@ html[data-house='live'] .hs-meter { position: absolute; left: 50%; bottom: clamp
 
 /* without the live room the same rail is a row of pictures */
 html[data-house='still'] .ad-surface[data-scene] .ad-main > :not(:first-child) { background: color-mix(in srgb, var(--ad-bg) 84%, transparent); }
-html:not([data-house='live']) .hs-rail[data-decorative] .hs-rail-list { display: none; }
-html:not([data-house='live']) .hs-rail-pin { min-height: 0; padding-bottom: clamp(48px, 7vw, 96px); }
-html:not([data-house='live']) .hs-rail-list { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 21vw, 290px); gap: clamp(16px, 2vw, 30px); padding: 34px var(--ad-gutter) 18px; overflow-x: auto; }
+html:not([data-house='waiting'], [data-house='live']) .hs-rail[data-decorative] .hs-rail-list { display: none; }
+html:not([data-house='waiting'], [data-house='live']) .hs-rail[data-decorative] { background: color-mix(in srgb, var(--ad-bg) 84%, transparent); }
+html:not([data-house='waiting'], [data-house='live']) .hs-rail[data-decorative] .hs-rail-pin { padding-bottom: 18px; }
+html:not([data-house='waiting'], [data-house='live']) .hs-rail-pin { min-height: 0; padding-bottom: clamp(48px, 7vw, 96px); }
+html:not([data-house='waiting'], [data-house='live']) .hs-rail-list { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 21vw, 290px); gap: clamp(16px, 2vw, 30px); padding: 34px var(--ad-gutter) 18px; overflow-x: auto; }
+/* while it is being lit: if that takes long, pictures of the shirts wait where they will hang */
+html[data-house='waiting'] .hs-rail-list { position: absolute; left: 0; right: 0; top: 50%; display: grid; grid-auto-flow: column; grid-auto-columns: min(38svh, 62vw); gap: clamp(10px, 1.4vw, 22px); justify-content: safe center; padding-inline: var(--ad-gutter); overflow-x: auto; scrollbar-width: none; translate: 0 -46%; animation: hs-late 900ms var(--ad-ease) 3.6s both; }
+@keyframes hs-late { from { opacity: 0; visibility: hidden; } }
 .hs-picture { width: 100%; height: auto; }
 
 .hs-rail-head--alone { padding-bottom: 30px; }
@@ -101,10 +143,13 @@ html:not([data-house='live']) .hs-rail-list { display: grid; grid-auto-flow: col
 .ad-drop-head--brief .ad-drop-lines { grid-column: 2; grid-row: 1 / 3; margin: 0; }
 
 /* the same pieces as a list, on the hall's dark: easier to compare, search and read out */
+.hs-list .ad-lead { margin-bottom: clamp(30px, 5vh, 56px); }
 .hs-list { position: relative; padding-top: clamp(90px, 16vh, 170px); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ad-bg) 82%, transparent) 180px); }
 
+@media (max-height: 520px) { html[data-house='live'] .hs-meter { display: none; } }
+@media (max-width: 380px) { .hs-choice button { padding: 0 13px; letter-spacing: .07em; } }
 @media (max-width: 720px) {
-  :root { --hs-head: 117px; }
+  :root { --hs-head: 98px; }
   .hs-rail-head { gap: 6px 14px; padding-top: calc(var(--hs-head) + 8px); }
   .ad-drop-head--brief { grid-template-columns: 1fr; }
   .ad-drop-head--brief .ad-drop-lines { grid-column: 1; grid-row: auto; }
@@ -112,4 +157,13 @@ html:not([data-house='live']) .hs-rail-list { display: grid; grid-auto-flow: col
   .hs-rail-head:has(> .ad-link) { flex-wrap: nowrap; align-items: baseline; }
   .hs-rail-head .ad-h1, .hs-rail-head .ad-h2 { font-size: clamp(27px, 8.2vw, 38px); }
   .hs-rail-head .ad-link { white-space: nowrap; }
+}
+
+/* upright screens: a page that is read shows the room first and its words under it; where there is something to do, the words stay at the top */
+@media (max-width: 720px), (max-aspect-ratio: 82/100) {
+  .ad-surface[data-reads] { background: linear-gradient(to bottom, transparent 20svh, color-mix(in srgb, var(--ad-bg) 88%, transparent) 58svh); }
+  .ad-surface[data-reads]::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 82%, transparent), color-mix(in srgb, var(--ad-bg) 58%, transparent) 84px, transparent 190px); }
+  .ad-surface:is([data-reads='bag'], [data-reads='members'])::before { background: color-mix(in srgb, var(--ad-bg) 74%, transparent); }
+  .ad-surface:is([data-reads='story'], [data-reads='system'], [data-reads='lookbook'], [data-reads='after']) .ad-page-head { padding-top: 40svh; }
+  .ad-surface:is([data-reads='help'], [data-reads='page']) .ad-page-head { padding-top: 26svh; }
 }

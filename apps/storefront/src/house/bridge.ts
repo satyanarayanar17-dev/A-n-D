@@ -10,13 +10,13 @@ export type Wish = {
   /** `other`: the piece on the other side of its pair, seen through the doorway. */
   product: { id: string; back: boolean; view: string | null; other?: string | null } | null;
   rail: { ids: string[]; active: number | null } | null;
-  /** Reading pages: the room steps back. */
-  quiet: boolean;
+  /** Reading pages: after a first look (`opening`) the room steps back. */
+  quiet: boolean; opening: string;
 };
 /** What the house tells the page. */
 export type News = { mode: 'waiting' | 'live' | 'still'; ready: boolean; progress: number; place: Place | null; hover: string | null; moving: boolean };
 
-const wish: Wish = { place: 'hall', wardrobe: null, product: null, rail: null, quiet: true };
+const wish: Wish = { place: 'hall', wardrobe: null, product: null, rail: null, quiet: true, opening: 'page' };
 let news: News = { mode: 'waiting', ready: false, progress: 0, place: null, hover: null, moving: false };
 const listeners = new Set<() => void>(), actions = new Map<string, () => void>();
 

@@ -5,7 +5,8 @@ import type { Pack } from './pack';
  * Live cloth for one garment: a cage of about 540 particles joined by stretch and bend constraints
  * (small-step position-based dynamics). The drape itself was solved offline; here only the motion
  * away from it is simulated, so the shirt always settles back into its natural folds. The detailed
- * mesh follows the cage in the vertex shader through a small texture of positions and rotations.
+ * mesh follows the cage in the vertex shader through a small texture of positions, rotations and
+ * creases: folds finer than the cage appear where the cloth is pushed together, and relax slowly.
  */
 export type ClothPose = 'worn' | 'hang-a' | 'hang-b' | 'hang-c';
 
@@ -34,6 +35,12 @@ function topology(pack: Pack): Shared {
 }
 
 const STEP = 1 / 240;
+/** How far a moving hand takes the cloth with it: metres for each metre per second. */
+const CARRY = .016;
+
+type Cut = { facing?: { pairs: Uint16Array; way: Float32Array; least: Float32Array }; tangentWeights?: Float32Array[]; strain?: { fit: Float32Array; short: Float32Array }[] };
+const cuts = new WeakMap<Pack, Partial<Record<ClothPose, Cut>>>();
+function cut(pack: Pack, pose: ClothPose): Cut { let all = cuts.get(pack); if (!all) cuts.set(pack, all = {}); return all[pose] ??= {}; }
 
 export class Cloth {
   readonly texture: THREE.DataTexture;
@@ -57,6 +64,11 @@ export class Cloth {
   private readonly restFrame: Float32Array;
   private readonly data: Float32Array;
   private readonly worn: boolean;
+  /** Per particle: how the lengths of its edges add up to the strain of the cloth, along the weave and across it. */
+  private readonly strain: { fit: Float32Array; short: Float32Array }[];
+  /** Per particle: how deep the creases are that run across each of four directions, 45 degrees apart. */
+  private readonly crease: Float32Array;
+  private creased = 0;
   private left = 0;
   private quiet = 1;
   private clock = Math.random() * 100;
@@ -84,9 +96,11 @@ export class Cloth {
     const length = (a: number, b: number) => Math.hypot(this.rest[a * 3] - this.rest[b * 3], this.rest[a * 3 + 1] - this.rest[b * 3 + 1], this.rest[a * 3 + 2] - this.rest[b * 3 + 2]);
     this.edgeRest = Float32Array.from({ length: s.edges.length / 2 }, (_, k) => length(s.edges[k * 2], s.edges[k * 2 + 1]));
     this.bendRest = Float32Array.from({ length: s.bends.length / 2 }, (_, k) => length(s.bends[k * 2], s.bends[k * 2 + 1]));
-    this.facing = this.layers();
+    // What only depends on how the shirt hangs is worked out once for all shirts that hang that way.
+    const known = cut(pack, pose);
+    this.facing = known.facing ??= this.layers();
     // Tangent weights: how each neighbour edge contributes to a steady reference direction.
-    this.tangentWeights = s.neighbours.map((list, i) => {
+    this.tangentWeights = known.tangentWeights ??= s.neighbours.map((list, i) => {
       const nx = this.normal[i * 3], ny = this.normal[i * 3 + 1], nz = this.normal[i * 3 + 2];
       let tx = 0 - nx * ny, ty = 1 - ny * ny, tz = 0 - nz * ny; // "up" projected onto the cloth
       if (Math.hypot(tx, ty, tz) < .3) { tx = 1 - nx * nx; ty = -ny * nx; tz = -nz * nx; }
@@ -94,11 +108,47 @@ export class Cloth {
       return Float32Array.from(list, j => ((this.rest[j * 3] - this.rest[i * 3]) * tx + (this.rest[j * 3 + 1] - this.rest[i * 3 + 1]) * ty + (this.rest[j * 3 + 2] - this.rest[i * 3 + 2]) * tz));
     });
     this.restFrame = new Float32Array(n * 9);
-    this.data = new Float32Array(n * 2 * 4);
-    this.texture = new THREE.DataTexture(this.data, n, 2, THREE.RGBAFormat, THREE.FloatType);
+    this.data = new Float32Array(n * 3 * 4);
+    this.texture = new THREE.DataTexture(this.data, n, 3, THREE.RGBAFormat, THREE.FloatType);
     this.texture.minFilter = this.texture.magFilter = THREE.NearestFilter;
     this.frames(this.restFrame);
+    this.crease = this.data.subarray(n * 8);
+    this.strain = known.strain ??= s.neighbours.map((list, i) => this.fit(list, i));
     this.write();
+  }
+
+  /** Least squares: the strain (across, along, shear) that explains best how much every edge at this particle has changed. */
+  private fit(list: number[], i: number) {
+    const { rest: r, restFrame: f } = this, o = i * 9, rows: [number, number, number][] = [], short = new Float32Array(list.length), m = [.02, 0, 0, .02, 0, .02];
+    list.forEach((j, k) => {
+      const dx = r[j * 3] - r[i * 3], dy = r[j * 3 + 1] - r[i * 3 + 1], dz = r[j * 3 + 2] - r[i * 3 + 2];
+      // On both layers the pattern's own left-to-right runs against the second axis of the frame.
+      const u = -(dx * f[o + 3] + dy * f[o + 4] + dz * f[o + 5]), v = dx * f[o] + dy * f[o + 1] + dz * f[o + 2], l = Math.hypot(u, v) || 1, a = u / l, b = v / l, row: [number, number, number] = [a * a, b * b, 2 * a * b];
+      rows.push(row); short[k] = 1 / Math.max(1e-5, Math.hypot(dx, dy, dz));
+      m[0] += row[0] * row[0]; m[1] += row[0] * row[1]; m[2] += row[0] * row[2]; m[3] += row[1] * row[1]; m[4] += row[1] * row[2]; m[5] += row[2] * row[2];
+    });
+    const [A0, B0, C0, D0, E0, F0] = m, c0 = D0 * F0 - E0 * E0, c1 = C0 * E0 - B0 * F0, c2 = B0 * E0 - C0 * D0, det = A0 * c0 + B0 * c1 + C0 * c2, c3 = A0 * F0 - C0 * C0, c4 = B0 * C0 - A0 * E0, c5 = A0 * D0 - B0 * B0;
+    return { fit: Float32Array.from(rows.flatMap(([p, q, s]) => [(c0 * p + c1 * q + c2 * s) / det, (c1 * p + c3 * q + c4 * s) / det, (c2 * p + c4 * q + c5 * s) / det])), short };
+  }
+
+  /** Cotton cannot be made shorter: where it is pushed together it buckles. A crease comes at once and takes a moment to fall out. */
+  private buckle(dt: number) {
+    const { x, crease, strain, s: { neighbours, count } } = this, come = 1 - Math.exp(-dt * 20), go = 1 - Math.exp(-dt * 1.2), want = creaseScratch(count); let most = 0;
+    for (let i = 0; i < count; i++) {
+      const list = neighbours[i], { fit, short } = strain[i], i3 = i * 3; let across = 0, along = 0, shear = 0;
+      for (let k = 0; k < list.length; k++) {
+        const j = list[k] * 3, dx = x[j] - x[i3], dy = x[j + 1] - x[i3 + 1], dz = x[j + 2] - x[i3 + 2], e = Math.sqrt(dx * dx + dy * dy + dz * dz) * short[k] - 1;
+        across += fit[k * 3] * e; along += fit[k * 3 + 1] * e; shear += fit[k * 3 + 2] * e;
+      }
+      const pushed = Math.hypot((across - along) / 2, shear) - (across + along) / 2 - .006, deep = pushed > 0 ? Math.min(.42, Math.sqrt(pushed)) : 0, way = .5 * Math.atan2(2 * shear, across - along) + Math.PI / 2;
+      for (let k = 0; k < 4; k++) { const c = Math.cos(2 * (way - k * Math.PI / 4)); want[i * 4 + k] = c > 0 ? deep * c * c * c : 0; }
+    }
+    // A fold is longer than one edge of the cage: every particle listens to those around it.
+    for (let i = 0; i < count; i++) {
+      const list = neighbours[i], share = .62 / list.length;
+      for (let k = 0; k < 4; k++) { const at = i * 4 + k; let w = want[at] * .38; for (let n = 0; n < list.length; n++) w += want[list[n] * 4 + k] * share; crease[at] += (w - crease[at]) * (w > crease[at] ? come : go); if (crease[at] > most) most = crease[at]; }
+    }
+    this.creased = most;
   }
 
   /** For every particle, the nearest one on the layer behind it. Whatever the shirt does, the two never trade places. */
@@ -148,7 +198,7 @@ export class Cloth {
     }
   }
 
-  /** Send positions and rotations to the vertex shader: row 0 = offset, row 1 = quaternion. */
+  /** Send the shape to the vertex shader: row 0 = offset, row 1 = quaternion, row 2 = creases. */
   private write() {
     const { count } = this.s, now = frameScratch(count), rest = this.restFrame, d = this.data, x = this.x, r = this.rest;
     this.frames(now);
@@ -221,9 +271,9 @@ export class Cloth {
           if (w > .004) {
             // Ease towards the pressed place, and let the moving hand carry cloth along with it.
             const pull = 340 * w;
-            ax += (rest[a] + hand.press.x * w - px) * pull + (hand.drag.x - v[a]) * w * 9;
-            ay += (rest[b] + hand.press.y * w - py) * pull + (hand.drag.y - v[b]) * w * 9;
-            az += (rest[c] + hand.press.z * w - pz) * pull + (hand.drag.z - v[c]) * w * 9;
+            ax += (rest[a] + (hand.press.x + hand.drag.x * CARRY) * w - px) * pull + (hand.drag.x - v[a]) * w * 12;
+            ay += (rest[b] + (hand.press.y + hand.drag.y * CARRY) * w - py) * pull + (hand.drag.y - v[b]) * w * 12;
+            az += (rest[c] + (hand.press.z + hand.drag.z * CARRY) * w - pz) * pull + (hand.drag.z - v[c]) * w * 12;
           }
         }
         v[a] = (v[a] + ax * h) * damp; v[b] = (v[b] + ay * h) * damp; v[c] = (v[c] + az * h) * damp;
@@ -244,9 +294,9 @@ export class Cloth {
         if (step === steps - 1) motion = Math.max(motion, speed);
       }
     }
-    this.write();
+    this.buckle(dt); this.write();
     this.quiet += dt;
-    if (motion > 4e-5) this.quiet = Math.min(this.quiet, .2);
+    if (motion > 4e-5 || this.creased > .012) this.quiet = Math.min(this.quiet, .2);
     if (this.quiet > .8 && !hand && !air) { this.awake = false; }
     return true;
   }
@@ -268,7 +318,8 @@ export class Cloth {
 }
 
 const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), P = new THREE.Vector3();
-let frameBuffer = new Float32Array(0), normalBuffer = new Float32Array(0);
+let frameBuffer = new Float32Array(0), normalBuffer = new Float32Array(0), creaseBuffer = new Float32Array(0);
+function creaseScratch(count: number) { if (creaseBuffer.length < count * 4) creaseBuffer = new Float32Array(count * 4); return creaseBuffer; }
 function frameScratch(count: number) { if (frameBuffer.length < count * 9) frameBuffer = new Float32Array(count * 9); return frameBuffer; }
 
 function normals(x: Float32Array, index: Uint16Array, count: number) {

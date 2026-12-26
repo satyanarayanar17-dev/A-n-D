@@ -3,6 +3,7 @@ import { Air } from './air';
 import { Sculpture } from './emblem';
 import { BAYS, bayX, EMBLEM, FITTING, LONG_RAIL, longRailX, PIECES, PLINTH, RAIL, ROOM_PORTAL, type Place, type V3 } from './plan';
 import { Doorway } from './passage';
+import { picturesOf, type Porter } from './pictures';
 import { photograph, Room } from './room';
 import { buildHanger, RAIL_ABOVE_SHOULDER, Tee, TeeKit, type HangerLook } from './tee';
 
@@ -50,7 +51,7 @@ export class Hung {
 const way = new THREE.Vector3(), step = new THREE.Vector3();
 
 let kit: Promise<TeeKit> | null = null;
-export function teeKit(anisotropy: number) { kit ??= TeeKit.load(anisotropy); kit.catch(() => { kit = null; }); return kit; }
+export function teeKit(anisotropy: number, porter: Porter) { kit ??= TeeKit.load(anisotropy, porter); kit.catch(() => { kit = null; }); return kit; }
 
 export class Floor {
   readonly scene = new THREE.Scene();
@@ -65,8 +66,10 @@ export class Floor {
   private empty: THREE.Group | null = null;
   readonly doors: Partial<Record<'angels' | 'demons', Doorway>> = {};
   ready = false; loading: Promise<void> | null = null;
-  constructor(readonly place: Place, private readonly renderer: THREE.WebGLRenderer, private readonly detail: { lightmap: 2048 | 4096; shadow: number; particles: number }) {
+  constructor(readonly place: Place, private readonly renderer: THREE.WebGLRenderer, private readonly detail: { lightmap: 2048 | 4096; shadow: number; particles: number }, private readonly porter: Porter) {
     this.key.castShadow = detail.shadow > 0; this.key.shadow.mapSize.set(detail.shadow || 512, detail.shadow || 512); this.key.shadow.bias = -.0005; this.key.shadow.normalBias = .006; this.key.shadow.radius = 4.5; this.key.shadow.camera.near = .6; this.key.shadow.camera.far = 13;
+    // The rim lamp stands behind: without a shadow of its own its light would come through a shirt's back and glow in the folds of its front.
+    this.rim.castShadow = detail.shadow > 1024; this.rim.shadow.mapSize.setScalar(Math.round(detail.shadow / 2) || 512); this.rim.shadow.bias = -.0006; this.rim.shadow.normalBias = .008; this.rim.shadow.radius = 3; this.rim.shadow.camera.near = .4; this.rim.shadow.camera.far = 9;
     this.scene.add(this.key, this.key.target, this.rim, this.rim.target); this.scene.background = new THREE.Color(place === 'demons' ? 0x050304 : place === 'hall' ? 0x0a0807 : 0xd8cfc0);
   }
 
@@ -75,24 +78,29 @@ export class Floor {
     return this.loading;
   }
   private async build() {
-    const { place, renderer } = this, anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const { place, renderer, porter } = this, anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const box = place === 'hall' ? { min: new THREE.Vector3(-8, 0, -5), max: new THREE.Vector3(8, 8, 11) } : { min: new THREE.Vector3(-4.2, 0, -9.0), max: new THREE.Vector3(4.2, 4.6, 7.5) };
     const eye = place === 'hall' ? new THREE.Vector3(0, 2.2, 3.4) : new THREE.Vector3(0, 1.7, -2.6);
-    const [room, sculpture, shirts] = await Promise.all([Room.load(place, box, eye, this.detail.lightmap, anisotropy), Sculpture.make(place === 'hall' ? 'emblem' : place), teeKit(anisotropy)]);
+    const [room, sculpture, shirts] = await Promise.all([Room.load(place, box, eye, this.detail.lightmap, anisotropy), Sculpture.make(place === 'hall' ? 'emblem' : place), teeKit(anisotropy, porter)]);
+    await porter.bring(picturesOf(room.group)); await porter.bring(picturesOf(sculpture.root));
     this.room = room; this.kit = shirts; this.scene.add(room.group);
-    if (place === 'hall') { room.uniforms.paleTint.value.setRGB(.93, 1.05, 1.24); room.uniforms.darkTint.value.setRGB(.98, .84, .86); }   // limestone in daylight, basalt at night
+    if (place === 'hall') { room.uniforms.paleTint.value.setRGB(.93, 1.05, 1.24); room.uniforms.darkTint.value.setRGB(.98, .84, .86); room.uniforms.knee.value = .85; }   // limestone in daylight, basalt at night
+    // A black picture stands in for the reflections until they have been taken, so every material is prepared only once.
+    const metals: THREE.MeshStandardMaterial[] = []; room.group.traverse(o => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'envMap' in m && 'metalness' in m) metals.push(m); });
+    const dark = photograph(renderer, new THREE.Scene(), eye), reflect = (map: THREE.Texture) => { this.scene.environment = map; metals.forEach(m => { m.envMap = map; }); };
+    reflect(dark); await porter.rehearse(this.scene);
     // Photograph the bare room: these pictures light everything that moves.
     const shots: [Station | 'room', V3][] = place === 'hall' ? [['room', [0, 2.2, 3.4]], ['sculpture', [0, 2.6, .6]], ['rail', [0, 1.6, 3.6]]] : [['room', [0, 1.7, -2.6]], ['sculpture', [0, 1.9, -.2]], ['wardrobe', [0, 1.6, -8.75]], ['fitting', [3.9, 1.5, -4.2]]];
-    for (const [name, at] of shots) { const cards = name === 'sculpture' ? this.cards() : null; if (cards) this.scene.add(cards); this.envs[name] = photograph(renderer, this.scene, new THREE.Vector3(...at), name === 'fitting' || name === 'rail' ? 128 : 256); cards?.removeFromParent(); }
+    for (const [name, at] of shots) { const cards = name === 'sculpture' ? this.cards() : null; if (cards) this.scene.add(cards); this.envs[name] = photograph(renderer, this.scene, new THREE.Vector3(...at), 256); cards?.removeFromParent(); await porter.pause(); }
     this.hangDoors(room);
-    this.scene.environment = this.envs.room!;
-    room.group.traverse(o => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'envMap' in m && 'metalness' in m) { m.envMap = this.envs.room!; m.needsUpdate = true; } });
+    reflect(this.envs.room!); dark.dispose();
     this.sculpture = sculpture; sculpture.light = { map: this.envs.sculpture!, level: place === 'demons' ? .8 : 1 };
     if (place === 'hall') { sculpture.root.position.set(...EMBLEM); sculpture.root.scale.setScalar(1.36); } else { sculpture.root.position.set(PLINTH[0], 1.98, PLINTH[2]); sculpture.root.scale.setScalar(1.36); this.mount(sculpture.root); }
     sculpture.open(0, true); this.scene.add(sculpture.root);
     this.air = new Air(place, this.detail.particles, place === 'hall' ? { low: new THREE.Vector3(-6, .1, -4), high: new THREE.Vector3(6, 6, 8) } : { low: new THREE.Vector3(-4, .05, -8), high: new THREE.Vector3(4, 4.3, 6.5) }); this.air.light = { map: this.envs.room!, level: 1 }; this.scene.add(this.air.root);
     // The room is stocked from the start: it can already be seen through its doorway.
     if (place !== 'hall') this.stock(PIECES[place]);
+    await porter.rehearse(this.scene);
     this.ready = true;
   }
   /**
@@ -180,9 +188,13 @@ export class Floor {
 
   /** The long rail waits out of sight under the ceiling and is let down when the visitor comes to it. */
   private raised = 1; private railUp = 0;
+  /** Low enough to read what hangs on it. */
+  get railDown() { return this.raised < .3; }
   private letDown(dt: number, calm: boolean) {
     if (!this.rail.length) return; const want = this.wantStation === 'rail' ? 0 : 1;
-    if (this.raised !== want) this.raised = calm ? want : THREE.MathUtils.clamp(this.raised + Math.sign(want - this.raised) * dt / (want ? .8 : 1.25), 0, 1);
+    // On its way down it starts just above what the visitor can see.
+    if (!want && this.raised > .46) this.raised = .46;
+    if (this.raised !== want) this.raised = calm ? want : THREE.MathUtils.clamp(this.raised + Math.sign(want - this.raised) * dt / (want ? .8 : 1.6), 0, 1);
     const k = this.raised, up = (k * k * (3 - 2 * k)) * 3.9, group = this.scene.getObjectByName('long-rail'), shown = k < .995; if (group) { group.visible = shown; group.position.y = up; }
     for (const h of this.rail) { h.tee.root.visible = shown && Math.abs(h.home.x - this.wantX) < 4.4; if (up !== this.railUp) { h.home.y += up - this.railUp; h.goal.copy(h.home); h.tee.root.position.copy(h.home); } }
     this.railUp = up;
@@ -190,8 +202,8 @@ export class Floor {
 
   focus(station: Station, x: number) { this.wantStation = station; this.wantX = x; }
 
-  update(dt: number, time: number, opts: { near: Station; calm: boolean; scale: number; onlyLook: boolean }) {
-    const { calm } = opts;
+  update(dt: number, time: number, opts: { near: Station; calm: boolean; scale: number; onlyLook: boolean; lit?: boolean }) {
+    const { calm } = opts; if (opts.lit) { this.station = this.wantStation; this.lamp = 1; this.lampX = this.wantX; }
     if (this.station !== this.wantStation) { this.lamp = Math.max(0, this.lamp - dt / .3); if (this.lamp === 0 || this.station === null) { this.station = this.wantStation; this.lampX = this.wantX; } } else this.lamp = Math.min(1, this.lamp + dt / .8);
     this.lampX += (this.wantX - this.lampX) * (1 - Math.exp(-dt * 4));
     const lamps = this.station ? LAMPS[this.place][this.station] ?? LAMPS[this.place].sculpture! : null;

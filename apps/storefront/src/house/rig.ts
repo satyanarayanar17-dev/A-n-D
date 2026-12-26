@@ -5,7 +5,7 @@ import type { Frame, V3, View } from './plan';
 export function frame(view: View, aspect: number, out: Frame = { at: [0, 0, 0], look: [0, 0, 0], fov: 38, span: 1, shift: 0, lift: 0 }): Frame {
   const narrow = aspect < .82 ? view.narrow : undefined;
   out.at = [...(narrow?.at ?? view.at)]; out.look = [...(narrow?.look ?? view.look)]; out.fov = narrow?.fov ?? view.fov; out.span = narrow?.span ?? view.span ?? 1;
-  out.shift = narrow?.shift ?? (aspect < .82 ? 0 : view.shift ?? 0) * THREE.MathUtils.smoothstep(aspect, .82, 1.45); out.lift = narrow?.lift ?? view.lift ?? 0;
+  out.shift = narrow?.shift ?? (aspect < .82 ? 0 : view.shift ?? 0) * THREE.MathUtils.smoothstep(aspect, .82, 1.45); out.lift = (narrow?.lift ?? view.lift ?? 0) + (narrow?.rise ?? 0) * (1 - THREE.MathUtils.smoothstep(aspect, .5, .74));
   const dx = out.at[0] - out.look[0], dy = out.at[1] - out.look[1], dz = out.at[2] - out.look[2], distance = Math.hypot(dx, dy, dz);
   const half = Math.tan(THREE.MathUtils.degToRad(out.fov) / 2), need = out.span / 2 / distance / aspect;
   if (need > half) {
@@ -13,6 +13,16 @@ export function frame(view: View, aspect: number, out: Frame = { at: [0, 0, 0], 
     if (need > wide) { const back = Math.min(need / wide, 1.5); out.at = [out.look[0] + dx * back, out.look[1] + dy * back, out.look[2] + dz * back]; }
   }
   return out;
+}
+
+/**
+ * On a narrow page the words leave a gap for what stands in the room. This stands the visitor so that the stretch from
+ * `top` to `bottom` (metres) fills it, from `from` to `to` (shares of the screen's height), and `f.span` still fits across.
+ */
+export function fill(f: Frame, top: number, bottom: number, [from, to]: readonly [number, number], aspect: number): Frame {
+  const distance = Math.hypot(f.at[0] - f.look[0], f.at[1] - f.look[1], f.at[2] - f.look[2]), half = Math.max((top - bottom) / Math.max(.12, to - from), f.span / aspect) / 2 / distance;
+  f.fov = THREE.MathUtils.radToDeg(Math.atan(half)) * 2; f.lift = .5 - (from + to) / 2 - ((top + bottom) / 2 - f.look[1]) / (2 * distance * half);
+  return f;
 }
 
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;

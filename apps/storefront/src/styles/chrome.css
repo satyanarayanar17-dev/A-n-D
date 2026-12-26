@@ -63,11 +63,14 @@
 
 /* ---- responsive ------------------------------------------------------------------------ */
 @media (max-width: 1060px) {
-  .ad-header-inner { grid-template-columns: auto 1fr auto; }
+  .ad-header-inner { grid-template-columns: auto auto 1fr auto; }
   .ad-nav { display: none; }
   .ad-header .ad-menu-toggle { display: inline-flex; }
   .ad-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ad-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .ad-actions .ad-label { display: none; }
 }
 @media (max-width: 720px) {
   :root { --ad-header-h: 64px; }
