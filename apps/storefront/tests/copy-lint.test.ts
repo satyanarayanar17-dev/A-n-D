@@ -31,6 +31,7 @@ function literals(file: string): { text: string; line: number }[] {
   };
   const visit = (node: ts.Node) => {
     if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return; // module specifiers are not copy
+    if ((ts.isTemplateExpression(node) || ts.isNoSubstitutionTemplateLiteral(node)) && /\/\*\s*glsl\s*\*\/\s*$/.test(text.slice(node.getFullStart(), node.getStart(source)))) return; // shader code: its sin() is a wave
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) add(node, node.text);
     else if (ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) add(node, node.text);
     else if (ts.isJsxText(node)) add(node, node.text);

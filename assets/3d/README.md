@@ -1,5 +1,7 @@
 # Blender wardrobe sources
 
+> The rooms, the emblem sculpture and the material sources of the 3D house are in [house](./house/); see [the house design](../../docs/house/design.md). The garments described below were made for the storefront before it. They are kept, but the storefront no longer shows them.
+
 These are original Angels & Demons garment visualizations. Each garment is an editable Blender source with packed artwork textures, studio lights, a framed camera, true front/back cloth surfaces, open neck/sleeves/hem, fabric thickness, sewn shoulder/side boundaries, and a subtle hanging animation. GLB exports contain the garment only; the storefront supplies its rail and hangers separately.
 
 The source images contain existing folds and lighting. Their artwork is preserved, but the resulting fit, fabric appearance, folds and modeled sides are design visualizations, not measurements or scans of manufactured garments. No external models, purchased assets or third-party artwork were used.

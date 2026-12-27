@@ -1,6 +1,6 @@
 # Storefront
 
-Next.js 16 App Router storefront for Angels & Demons: clothing made in Angel and Demon pairs. It carries the **Choose Your Side** opening, the two worlds with their 3D wardrobe rail, Shop All, drops, product stories and THE OTHER SIDE of each pair, a persistent bag, guest-first checkout, order confirmation and tracking, the editorial and information pages, and verified customer accounts with profile/address management, owned order history, fulfillment tracking and return requests.
+Next.js 16 App Router storefront for Angels & Demons: clothing made in Angel and Demon pairs. It is one live 3D building, designed in [docs/house/design.md](../../docs/house/design.md): the entrance hall where you **Choose Your Side**, the two boutiques with their wardrobe walls, and a fitting alcove for every piece. It also carries Shop All, drops, product stories and THE OTHER SIDE of each pair, a persistent bag, guest-first checkout, order confirmation and tracking, the editorial and information pages, and verified customer accounts with profile/address management, owned order history, fulfillment tracking and return requests.
 
 Payments go to a **mock Razorpay gateway** (or Razorpay test mode, or the local simulator, per the commerce `PAYMENT_MODE`), email goes to a private local outbox, and delivery and refunds are manual local workflows. No real payment gateway, carrier or external email service is contacted.
 

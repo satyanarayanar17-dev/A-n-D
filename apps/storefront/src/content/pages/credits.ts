@@ -16,7 +16,7 @@ export interface CreditItem {
 export const CREDITS = {
   meta: {
     title: 'Credits',
-    description: 'Credits and licence notices for the icons, fonts, software and temporary images used by Angels & Demons.',
+    description: 'Credits and licence notices for the icons, fonts, materials, software and temporary images used by Angels & Demons.',
   },
   head: {
     eyebrow: 'Credits',
@@ -53,10 +53,24 @@ export const CREDITS = {
     },
     {
       id: 'three',
-      title: '3D garment views',
-      paragraphs: ['The 3D views of each piece run on three.js, used under the MIT licence. Copyright the three.js authors.'],
+      title: 'The 3D house',
+      paragraphs: ['The rooms and the garments are drawn live with three.js, used under the MIT licence. Copyright the three.js authors.'],
       links: [{ label: 'three.js', href: 'https://threejs.org/' }],
       packages: ['three'],
+    },
+    {
+      id: 'materials',
+      title: 'Stone, wood and cloth',
+      paragraphs: [
+        'The surfaces of the rooms begin as scanned materials from ambientCG and Poly Haven, given to everyone under CC0 1.0. The rooms, the sculptures and the garments themselves were made for Angels & Demons.',
+        'To show every print at the size of a real shirt, the original pictures were enlarged with Real-ESRGAN, used under the BSD 3-Clause licence. Copyright Xintao Wang.',
+      ],
+      links: [
+        { label: 'ambientCG', href: 'https://ambientcg.com/' },
+        { label: 'Poly Haven', href: 'https://polyhaven.com/' },
+        { label: 'CC0 1.0', href: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+        { label: 'Real-ESRGAN', href: 'https://github.com/xinntao/Real-ESRGAN' },
+      ],
     },
     {
       id: 'framework',

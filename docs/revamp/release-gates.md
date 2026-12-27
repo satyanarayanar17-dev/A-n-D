@@ -112,8 +112,8 @@ After Hours (`/after-hours`, with the members' pages below it) is built and gate
 | --- | --- | --- |
 | [ ] | Full suite green against a clean stack | `npm run verify:source`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:check-drift`, and `npm run test:e2e` (see [e2e.md](../development/e2e.md)); `docs/revamp/qa-findings.md` has no open item. |
 | [ ] | Responsive matrix and accessibility | `tests/e2e/site.responsive.spec.ts` at 390, 768 and 1440, `tests/e2e/a11y.spec.ts` with zero serious or critical findings; the moderate list in `qa-findings.md` is cleared or accepted. |
-| [ ] | Real devices | At least one recent iPhone (Safari) and one mid-range Android phone (Chrome): the opening, a world with its 3D rail, a product page, the bag and a test checkout. The automated suite runs Chrome only. |
-| [ ] | Weight | `tests/e2e/weight.spec.ts` green: no WebGL, canvas or model files outside the two worlds and the product page; consider the poster-first rail on low-memory and data-saver devices before launch. |
+| [ ] | Real devices | At least one recent iPhone (Safari) and one mid-range Android phone (Chrome): the entrance hall, both boutiques and the walk between them, a shirt in the fitting alcove, the bag and a test checkout. The automated suite runs Chrome only. |
+| [ ] | Weight | `tests/e2e/weight.spec.ts` green: a browser without WebGL, or with Save-Data, gets pictures and downloads no models, light maps or renderer. Measure the live house on a real mid-range phone and a slow connection before launch. |
 | [ ] | The copy rules hold | `npm run test --workspace @angels-demons/storefront` (copy lint) and the rendered-page checks in `content-pages.spec.ts` pass. |
 | [ ] | Rollback | A previous build and database snapshot can be restored in minutes; the plan is written. |
 

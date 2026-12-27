@@ -8,7 +8,7 @@ import { otherRealm, realmLabel, type Realm } from '@/lib/side';
 import { shopHref } from '@/lib/site-map';
 import type { RailPiece } from '@/lib/rail-pieces';
 import { DoorLink } from './door-link';
-import '@/styles/pages/wardrobe.css';
+import '@/styles/pages/boutique.css';
 
 const STORAGE_KEY = 'ad-wardrobe-rail';
 

@@ -66,7 +66,8 @@ export const ROOM_VIEWS: Record<string, View> = {
   door: { at: [0, 1.6, 7.3], look: [0, 1.75, -1.2], fov: 38, span: 3.4 },
   arrival: { at: [0, 1.55, 5.4], look: [0, 1.86, -1.2], fov: 38, span: 3.3, narrow: { span: 2.5, at: [0, 1.5, 6.4], look: [0, 1.7, -1.2], lift: .08 } },
   sculpture: { at: [-1.5, 1.45, 2.75], look: [.1, 1.98, -1.2], fov: 38, span: 2.9, shift: -.13, narrow: { at: [-1.1, 1.45, 3.7], look: [.05, 1.8, -1.2], span: 2.7, shift: 0, lift: .16 } },
-  wardrobe: { at: [0, 1.5, -4.95], look: [0, 1.60, -9.28], fov: 36, span: 1.35, narrow: { span: 1.12, lift: .05 } },
+  // Far enough back that the arches stand whole between the heading and the bar.
+  wardrobe: { at: [0, 1.53, -4.12], look: [0, 1.65, -9.28], fov: 36, span: 1.35, narrow: { at: [0, 1.5, -4.95], look: [0, 1.60, -9.28], span: 1.12, lift: .05 } },
   shelf: { at: [-1.2, 1.45, 1.4], look: [4.2, 1.5, 2.7], fov: 36, span: 2.2, dim: .75, soft: .25 },
   portal: { at: [-.7, 1.5, -3.6], look: [-4.6, 1.66, -4.2], fov: 38, span: 2.3, shift: .16, narrow: { shift: 0, lift: .1, span: 1.9 } },
   quiet: { at: [1.2, 1.35, 4.8], look: [-2.2, 1.7, -2.4], fov: 34, span: 3, drift: .5, dim: .55, soft: .9 },

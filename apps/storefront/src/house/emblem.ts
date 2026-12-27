@@ -126,9 +126,9 @@ function wingMaterial(finish: Finish | 'membrane', maps: Maps, uniforms: WingUni
     if (fold) shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${foldWing}\n#ifdef WING_SKIN\nvarying float vThin;\nvarying vec2 vWing;\n#endif`)
       .replace('#include <fog_vertex>', '#include <fog_vertex>\n#ifdef WING_SKIN\nvThin = flex; vWing = position.xy;\n#endif')
-      .replace('#include <beginnormal_vertex>', `float reach; float turned = foldAngle(position.xy, reach); float cs = cos(turned), sn = sin(turned);
+      .replace('#include <beginnormal_vertex>', /* glsl */`float reach; float turned = foldAngle(position.xy, reach); float cs = cos(turned), sn = sin(turned);
         vec3 objectNormal = vec3(mat2(cs, sn, -sn, cs) * normal.xy, normal.z);`)
-      .replace('#include <begin_vertex>', `vec2 spread = mat2(cs, sn, -sn, cs) * (position.xy - wrist) + wrist;
+      .replace('#include <begin_vertex>', /* glsl */`vec2 spread = mat2(cs, sn, -sn, cs) * (position.xy - wrist) + wrist;
         float ripple = sin(clock * 1.7 + position.x * 5. - position.y * 3.) * .010 + sin(clock * 2.9 + position.y * 9.) * .004;
         vec3 transformed = vec3(spread, position.z - reach * (1. - fan) * .10) + objectNormal * flex * (ripple + gust * .055 * (.6 + .4 * sin(clock * 6. + position.x * 8.)));
         transformed.z += reach * reach * gust * .05;`);
@@ -146,7 +146,7 @@ function wingShadow(uniforms: WingUniforms) {
   m.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\n${foldWing}`)
-      .replace('#include <begin_vertex>', 'float reach; float turned = foldAngle(position.xy, reach); float cs = cos(turned), sn = sin(turned); vec3 transformed = vec3(mat2(cs, sn, -sn, cs) * (position.xy - wrist) + wrist, position.z - reach * (1. - fan) * .10 + reach * reach * gust * .05);');
+      .replace('#include <begin_vertex>', /* glsl */`float reach; float turned = foldAngle(position.xy, reach); float cs = cos(turned), sn = sin(turned); vec3 transformed = vec3(mat2(cs, sn, -sn, cs) * (position.xy - wrist) + wrist, position.z - reach * (1. - fan) * .10 + reach * reach * gust * .05);`);
   };
   m.customProgramCacheKey = () => 'ad-wing-shadow';
   return m;

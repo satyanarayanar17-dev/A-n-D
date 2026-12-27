@@ -50,6 +50,33 @@ export class Hung {
 }
 const way = new THREE.Vector3(), step = new THREE.Vector3();
 
+/**
+ * A rounded metal lip around each alcove of the wardrobe, over the line where the front meets its lining.
+ * The outline is the one the alcoves were cut with (`opening` in tools/blender/house/build-boutiques.py).
+ */
+function lips(place: 'angels' | 'demons', metal: THREE.Material) {
+  const low = .70, spring = 2.15, top = 2.65, face = -9, position: number[] = [], normal: number[] = [], index: number[] = [];
+  const outline = (grow: number): [number, number][] => {
+    const h = .5 + grow, up = top + grow - spring, p: [number, number][] = [[h, low]];
+    if (place === 'angels') for (let i = 0; i <= 56; i++) { const a = Math.PI * i / 56; p.push([h * Math.cos(a), spring + up * Math.sin(a)]); }
+    else p.push([h, spring], [h - up * .56, spring + up], [-h + up * .56, spring + up], [-h, spring]);
+    p.push([-h, low]); return p;
+  };
+  // Across the profile: from inside the alcove, over the rounded front, back to the wood.
+  const steps = [{ grow: -.004, z: -.03, out: -1, front: 0 }, { grow: -.004, z: .004, out: -.8, front: .6 }, { grow: .004, z: .009, out: -.25, front: 1 }, { grow: .024, z: .009, out: .25, front: 1 }, { grow: .032, z: .004, out: .8, front: .6 }, { grow: .032, z: -.002, out: 1, front: 0 }], lines = steps.map(s => outline(s.grow)), count = lines[0].length;
+  for (let bay = 0; bay < BAYS; bay++) for (let k = 0; k < count - 1; k++) {
+    // On a straight-sided opening every side keeps its own direction; on a round one the light runs along the curve.
+    const at = position.length / 3, round = place === 'angels';
+    for (const e of [k, k + 1]) steps.forEach((s, i) => {
+      const line = lines[i], a = round ? line[Math.max(0, e - 1)] : line[k], b = round ? line[Math.min(count - 1, e + 1)] : line[k + 1], length = Math.hypot(b[0] - a[0], b[1] - a[1]), ox = (b[1] - a[1]) / length, oy = -(b[0] - a[0]) / length, n = Math.hypot(s.out, s.front);
+      position.push(bayX(bay) + line[e][0], line[e][1], face + s.z); normal.push(ox * s.out / n, oy * s.out / n, s.front / n);
+    });
+    for (let i = 0; i < steps.length - 1; i++) { const a = at + i, b = a + steps.length; index.push(a, a + 1, b, b, a + 1, b + 1); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3)); g.setIndex(index);
+  const mesh = new THREE.Mesh(g, metal); mesh.name = 'alcove-lips'; return mesh;
+}
+
 let kit: Promise<TeeKit> | null = null;
 export function teeKit(anisotropy: number, porter: Porter) { kit ??= TeeKit.load(anisotropy, porter); kit.catch(() => { kit = null; }); return kit; }
 
@@ -99,7 +126,7 @@ export class Floor {
     sculpture.open(0, true); this.scene.add(sculpture.root);
     this.air = new Air(place, this.detail.particles, place === 'hall' ? { low: new THREE.Vector3(-6, .1, -4), high: new THREE.Vector3(6, 6, 8) } : { low: new THREE.Vector3(-4, .05, -8), high: new THREE.Vector3(4, 4.3, 6.5) }); this.air.light = { map: this.envs.room!, level: 1 }; this.scene.add(this.air.root);
     // The room is stocked from the start: it can already be seen through its doorway.
-    if (place !== 'hall') this.stock(PIECES[place]);
+    if (place !== 'hall') { this.stock(PIECES[place]); this.scene.add(lips(place, this.hanger(place).metal)); }
     await porter.rehearse(this.scene);
     this.ready = true;
   }

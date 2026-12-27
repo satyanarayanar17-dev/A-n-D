@@ -51,6 +51,8 @@ html:not([data-house='live']) .hs-wardrobe[data-open='true'] .hs-bays { visibili
   .hs-wardrobe-controls { justify-content: space-between; }
   .rail-scrubber { flex: 1; width: auto; }
   .hs-wardrobe-head .ad-eyebrow { display: none; }
+  /* here the heading stands inside the arch: its metal fades out behind the words */
+  html[data-house='live'] .hs-wardrobe-pin::before { background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 56%, transparent) 22%, transparent 36%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 94%, transparent) calc(var(--hs-head) + 24px), color-mix(in srgb, var(--ad-bg) 80%, transparent) calc(var(--hs-head) + 66px), transparent calc(var(--hs-head) + 150px)); }
   .hs-hand { inset: auto 0 0; top: auto; grid-template-columns: 1fr auto; align-items: center; width: auto; translate: none; gap: 9px; padding: 22px var(--ad-gutter) 24px; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 94%, transparent) 72%, transparent); }
   .hs-hand::before { content: none; }
   .hs-hand > * { grid-column: 1 / -1; }

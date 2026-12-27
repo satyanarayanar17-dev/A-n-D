@@ -70,7 +70,7 @@ test.describe('the opening is light: no web fonts beyond the declared families',
 
     // Pictures: the room behind the page, the garments on the rail (loaded as they come near) and the header's small SVG icons.
     const images = requests.filter(request => request.resourceType() === 'image').map(request => new URL(request.url()).pathname);
-    expect(images.filter(path => !/^\/media\/(icons\/[a-z0-9-]+\.svg|house\/(still|pieces)\/[a-z-]+\.webp)$/.test(path)), 'nothing but the house and its garments').toEqual([]);
+    expect(images.filter(path => !/^\/media\/(icons\/[a-z0-9-]+\.svg|house\/(first|still|pieces)\/[a-z-]+\.webp)$/.test(path)), 'nothing but the house and its garments').toEqual([]);
 
     const fonts = requests.filter(request => request.resourceType() === 'font').map(request => request.url());
     for (const url of fonts) expect(new URL(url).origin, `font ${url} is served by this site, not a font CDN`).toBe('http://127.0.0.1:3000');

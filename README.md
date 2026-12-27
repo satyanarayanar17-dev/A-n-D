@@ -1,10 +1,10 @@
 # Angels & Demons platform
 
-Clothing made in Angel and Demon pairs: two expressions of one person. A Next.js storefront (choose a side, the two worlds, a shop, drops, product stories, guest-first checkout, order tracking and the information pages) on a Vendure commerce backend, with a 3D "living wardrobe" on the world and product pages. The original artwork and design studies remain preserved; application code lives in separate workspaces.
+Clothing made in Angel and Demon pairs: two expressions of one person. A Next.js storefront (choose a side, the two worlds, a shop, drops, product stories, guest-first checkout, order tracking and the information pages) on a Vendure commerce backend, inside a live 3D building: an entrance hall and two boutiques that stay open behind every page. The original artwork and design studies remain preserved; application code lives in separate workspaces.
 
 **This is a development build.** Payments go to a mock Razorpay gateway, email goes to a private local outbox, prices and stock are fixtures, and the site asks search engines to stay away. What must be true before a public launch is listed in [docs/revamp/release-gates.md](./docs/revamp/release-gates.md).
 
-Start with the [revamp plan and spec traceability](./docs/revamp/revamp-plan.md), the [end-to-end tests and local environment](./docs/development/e2e.md), the [checkout and payments API](./docs/development/checkout-api.md) and the [interactive wardrobe and Blender runbook](./docs/development/interactive-wardrobe.md).
+Start with the [revamp plan and spec traceability](./docs/revamp/revamp-plan.md), the [end-to-end tests and local environment](./docs/development/e2e.md), the [checkout and payments API](./docs/development/checkout-api.md) and [the design of the 3D house](./docs/house/design.md).
 
 ## Repository map
 
@@ -15,9 +15,10 @@ Start with the [revamp plan and spec traceability](./docs/revamp/revamp-plan.md)
 | [packages/catalog](./packages/catalog/) | Shared approved artwork metadata and the pairs, drops and display-name overlay; not an authority for prices or stock |
 | [tools](./tools/) | Development setup, the mock Razorpay gateway, source verification, brand and lookbook asset scripts, and tests |
 | [tests/e2e](./tests/e2e/) | Playwright browser and API specs, including the responsive, accessibility and page-weight suites |
-| [docs/development](./docs/development/) | Local runbooks: end-to-end tests, checkout API, security baseline, wardrobe |
+| [docs/house](./docs/house/) | The 3D house: the idea, how the rooms and shirts are made, where the code is |
+| [docs/development](./docs/development/) | Local runbooks: end-to-end tests, checkout API, security baseline |
 | [docs/revamp](./docs/revamp/) | The revamp plan, backend design, release gates, QA findings and lookbook stand-in notes |
-| [assets/3d](./assets/3d/) | Editable Blender masters, textures and render QA for the garment models |
+| [assets/3d](./assets/3d/) | Editable Blender masters, textures and render QA: the rooms and the emblem (`house/`) and the earlier garment models |
 | `eed/` | **Local-only archive, ignored by git.** Design reviews, concept images, reference videos, the architecture report and historical validation records, kept out of the codebase. See `eed/README.md` |
 | [dist](./dist/) | Preserved original source and assets — **never clean this directory as build output** |
 
@@ -25,11 +26,11 @@ Start with the [revamp plan and spec traceability](./docs/revamp/revamp-plan.md)
 
 | Route | What it is |
 | --- | --- |
-| `/` | **Choose Your Side**: always shown; a remembered side is only a quiet "Continue as" shortcut |
-| `/angels`, `/demons` | The two worlds: statement, qualities, the 3D wardrobe rail, the drops and a door to the other side |
+| `/` | **Choose Your Side**: the entrance hall with its two doors, always shown; a remembered side is only a quiet "Continue as" shortcut |
+| `/angels`, `/demons` | The two boutiques: statement, qualities, the wardrobe wall, the drops and a door to the other side |
 | `/shop` | Shop All (13 pieces); `?side=angels` or `?side=demons`, `drop`, `q` and `sort` filter it. `/collections` redirects here |
 | `/drops`, `/drops/[slug]` | The four drops and the pairs in each |
-| `/products/[slug]` | A piece's story, 3D and image gallery, size and buy box, and THE OTHER SIDE of its pair |
+| `/products/[slug]` | The fitting alcove: the shirt in 3D with four views, its story, size and buy box, and THE OTHER SIDE of its pair |
 | `/cart`, `/checkout`, `/order/[code]`, `/track` | The bag, guest-first checkout (no account needed), the order confirmation and order lookup |
 | `/lookbook`, `/our-story`, `/the-system` | Editorial pages (the lookbook uses temporary stand-in images, clearly tagged) |
 | `/help`, `/help/faqs`, `/help/size-guide`, `/help/shipping`, `/help/returns`, `/privacy`, `/terms`, `/credits` | Information and legal pages; every unconfirmed number or clause is a visible "to be confirmed" placeholder |
