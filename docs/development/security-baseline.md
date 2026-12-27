@@ -1,6 +1,6 @@
 # Development security baseline
 
-Checked 31 October 2026. This is a local development foundation, not a production security assessment.
+Checked 31 October 2026; dependency review updated 27 December 2026. This is a local development foundation, not a production security assessment.
 
 ## Implemented boundaries
 
@@ -16,13 +16,18 @@ Checked 31 October 2026. This is a local development foundation, not a productio
 
 ## Dependency review
 
-The initial install reported high/critical findings. The final audit at this milestone reports **zero high, zero critical and 14 moderate findings**, including parent-package rollups rather than 14 independently exploitable bugs. Registry results can change; rerun `npm audit` when changing dependencies.
+The initial install reported high/critical findings. The audit of 27 December 2026 reports **zero high, zero critical and 8 moderate findings**, including parent-package rollups rather than 8 independently exploitable bugs. Registry results can change; rerun `npm audit` when changing dependencies.
 
 Applied changes:
 
 - Updated `concurrently` to 9.2.5 to remove the vulnerable `shell-quote` dependency.
 - Removed unused Vendure CLI and email plugin dependencies. The email plugin is not required for this catalog/cart milestone and brought unused Nodemailer/template dependencies.
 - Pinned `@graphql-tools/utils` 12.1.0 through an override, including the Nest dependency path. Scoped overrides select `graphql-scalars` 2.0.1 and `csv-parse` 7.0.3 for Vendure. Review these exceptions on Vendure upgrades and remove them when upstream dependency ranges include the fixes.
+- Fixed the advisories published by 27 December 2026 (2 critical, 6 high). `vite` 7.3.8, `cross-spawn` 7.1.2 and `http-proxy-middleware` 3.0.11 are updates inside the existing ranges. The others need scoped overrides, because their parents ask for older versions:
+  - `ws` 8.23.4 and `es-toolkit` 1.54.0 for `@nestjs/graphql` 14.0.3. Vendure 3.8.1 accepts only the 14.0 line; from 14.2.2 on, `@nestjs/graphql` brings fixed versions itself.
+  - `node-gyp` 13.2.0 for `re2` 1.23.3. It replaces `tar` 7 with `tar` 8, the first line with the fixes. `node-gyp` runs only when the prebuilt `re2` file cannot be downloaded during installation, and then needs Node 24.15 or later.
+
+  The overrides name the exact parent versions, so they stop applying when a parent is upgraded: run `npm audit` again then.
 
 The selected patches preserve the APIs used by this application; types, schema generation, builds and connected catalog/cart tests were rerun after the changes. A dependency downgrade suggested by npm was not applied.
 
@@ -34,4 +39,4 @@ Remaining moderate findings involve upstream glob/minimatch build/migration tool
 
 The revamp added further launch gates that belong beside these: closing the account pre-hijack hole on the server (not only in the storefront), moving the in-process rate limiters to a shared store, deliberately replacing the development-only startup block, staffed human moderation and an age rule before the community opens, an enforced Content Security Policy, analytics only with consent, and turning on `SITE_INDEXING` only at launch. [docs/revamp/release-gates.md](../revamp/release-gates.md) is the single checklist for all of them, cross-checked against this baseline and the launch gates in [checkout-api.md](./checkout-api.md).
 
-Relevant advisories: [GraphQL Tools prototype pollution](https://github.com/advisories/GHSA-c4qx-w738-7hr3), [GraphQL scalar ReDoS](https://github.com/advisories/GHSA-x8rm-f576-gq67), [shell-quote parsing](https://github.com/advisories/GHSA-395f-4hp3-45gv).
+Relevant advisories: [GraphQL Tools prototype pollution](https://github.com/advisories/GHSA-c4qx-w738-7hr3), [GraphQL scalar ReDoS](https://github.com/advisories/GHSA-x8rm-f576-gq67), [shell-quote parsing](https://github.com/advisories/GHSA-395f-4hp3-45gv), [Vite development server](https://github.com/advisories/GHSA-p4f5-76q4-ffq7), [cross-spawn on Windows](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [http-proxy-middleware crash](https://github.com/advisories/GHSA-hvp5-3mrg-q5hg), [ws memory use](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), [es-toolkit template](https://github.com/advisories/GHSA-mc5p-3gj7-h877), [node-tar](https://github.com/advisories/GHSA-7c32-79xj-j3jp).

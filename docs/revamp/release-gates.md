@@ -92,7 +92,7 @@ After Hours (`/after-hours`, with the members' pages below it) is built and gate
 | [ ] | **Backups and a restore exercise** | None. | Automated database and media backups exist, a restore has been performed and timed, and the recovery targets in the architecture report are met. |
 | [ ] | **Monitoring, alerting and on-call** | None is wired in. | Error tracking, uptime checks, payment-failure and job-queue alerts, and a named on-call exist. |
 | [ ] | **Hosting, region and budget; media storage and CDN** | Local only; media comes from local paths and an allowlist that accepts loopback commerce URLs. | Hosting region and budget are decided; a CDN origin is added deliberately to the allowlist in `apps/storefront/src/lib/media.ts`; cache rules keep customer responses uncached. |
-| [ ] | **Dependency audit and independent review** | `npm audit`: zero high and zero critical, 14 moderate upstream findings (see the security baseline). | The audit is rerun at launch, remaining findings are reviewed for reachability, and an independent security review has been done. |
+| [ ] | **Dependency audit and independent review** | `npm audit`: zero high and zero critical, 8 moderate upstream findings (see the security baseline). | The audit is rerun at launch, remaining findings are reviewed for reachability, and an independent security review has been done. |
 | [ ] | **Live carrier and fulfilment** | Delivery tracking is manual; no carrier is booked. | The carrier integration (or a documented manual process) is chosen and tested; `delivery.tracking` is confirmed. |
 | [ ] | **Protected audit retention** | Audit rows live in the same development database. | Audit and payment records are retained and protected per the privacy text and accounting rules. |
 | [ ] | **Vendure licensing and distribution terms** | Open. | Resolved before production handoff. |
@@ -132,7 +132,7 @@ Every "next security milestone" in [security-baseline.md](../development/securit
 | Live carrier integration | 6, Live carrier and fulfilment |
 | Protected audit retention | 6, Protected audit retention |
 | Independent backups and restore exercises | 6, Backups and a restore exercise |
-| Dependency findings (14 moderate, upstream) | 6, Dependency audit and independent review |
+| Dependency findings (8 moderate, upstream) | 6, Dependency audit and independent review |
 | Development-only startup, `rzp_live_` and mail-transport blocks | 6, Remove the development-only startup block; 1, Live Razorpay account |
 | Pre-hijack launch gate (checkout-api section 15) | 6, Close the account pre-hijack hole server-side |
 | In-memory limits (checkout-api section 15) | 6, Rate limiters move out of process memory |
