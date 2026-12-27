@@ -100,6 +100,8 @@ export class House {
   private adapt(name: string, f: Frame, aspect: number): Frame {
     const { wardrobe, rail, product } = house.wish, gap = aspect < .82 ? this.stops.find(s => s.view === name)?.gap : undefined;
     if (name === 'wardrobe' && wardrobe) {
+      // Under a wide window's heading and over its bar, the arches stand whole at any height. A phone held sideways has no room for that: it stays close to the shirts.
+      if (aspect >= .82 && this.height > 520 && !wardrobe.open) { f.look[2] = -9; fill(f, 2.71, .70, [THREE.MathUtils.clamp(152 / this.height, .15, .26), THREE.MathUtils.clamp(1 - 150 / this.height, .74, .80)], aspect); }
       const x = bayX(wardrobe.open ? wardrobe.active : wardrobe.at), wide = Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * (f.at[2] - f.look[2]) * aspect, room = Math.max(0, 4.5 - wide), cx = THREE.MathUtils.clamp(x, -room, room);
       if (wardrobe.open) { const n = aspect < .82; f.at = [x + (n ? 0 : .12), 1.52, -6.22]; f.look = [x, 1.60, -9.0]; f.fov = n ? 40 : 35; f.shift = n ? 0 : -.15; f.lift = n ? .15 : 0; frameSpan(f, n ? .80 : 1.1, 1.75, aspect); return gap ? fill({ ...f, look: [x, 1.6, -7.98] }, 1.99, 1.18, gap, aspect) : f; }
       f.at = [mix(cx, x, .25), f.at[1], f.at[2]]; f.look = [cx, f.look[1], f.look[2]];

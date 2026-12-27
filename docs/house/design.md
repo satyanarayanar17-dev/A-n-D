@@ -87,6 +87,8 @@ The approved pictures themselves are unchanged. The bag, the orders and the emai
 
 The house watches how long its pictures take and lowers the resolution first, then the floor's reflection. `?tier=high`, `?tier=middle` and `?tier=low` fix the starting point. With reduced motion a change of room is a short fade, and the camera follows the scroll directly, without steps, sway or breath.
 
+Measured on 27 December 2026 with the production build on the development laptop (AMD Radeon integrated graphics, Chrome, 1440 × 900): the first picture is there in under a second, the live room after about 2.5 seconds, and a frame takes 14 to 21 ms. A first visit fetches 14 to 17 MB before the room is live and about 28 MB in all, because the other rooms are fetched ahead. Phones were only emulated, and slow connections were not measured.
+
 After any change to a room, a garment, a lamp or a view, take the photographs again while `npm run dev` runs, and do not edit the storefront meanwhile:
 
 ```sh

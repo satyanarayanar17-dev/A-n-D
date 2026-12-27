@@ -69,6 +69,11 @@ html:not([data-house='live']) .hs-wardrobe[data-open='true'] .hs-bays { visibili
 }
 /* a phone held sideways */
 @media (max-height: 520px) and (min-aspect-ratio: 82/100) {
+  .hs-wardrobe-pin { padding-bottom: 10px; }
+  .hs-wardrobe-head h2 { font-size: 24px; }
+  .hs-wardrobe-head .ad-eyebrow, .selected-piece .ad-eyebrow { display: none; }
+  .hs-wardrobe-bar { gap: 0 24px; }
+  .selected-piece h3 { font-size: 24px; }
   .hs-hand { gap: 9px; }
   .hs-hand :is(.hs-hand-line, .hs-hand-steps) { display: none; }
   .hs-hand .ad-h1 { font-size: 34px; }
