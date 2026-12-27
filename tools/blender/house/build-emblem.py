@@ -3,7 +3,7 @@
     blender --background --factory-startup --python tools/blender/house/build-emblem.py -- [--geometry] [--export] [--mask] [--render front,gilt,lacquer,threequarter,feathers] [--samples 160]
 
 --geometry re-runs emblem_geometry.py first (needs a Python with numpy, scipy, opencv, scikit-image:
-set EMBLEM_PYTHON, default is the session's venv).
+set EMBLEM_PYTHON to it, default is the `python` on the PATH).
 """
 import bpy, sys, os, json, math, subprocess
 import numpy as np

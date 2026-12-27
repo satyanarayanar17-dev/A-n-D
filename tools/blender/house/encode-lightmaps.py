@@ -8,7 +8,7 @@ from PIL import Image
 
 THEME = sys.argv[1]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SCRATCH = sys.argv[2] if len(sys.argv) > 2 else '.local/house/boutiques'
+SCRATCH = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, '.local/house/boutiques')
 OUT = os.path.join(ROOT, 'apps/storefront/public/media/house', THEME)
 build = json.load(open(os.path.join(SCRATCH, f'{THEME}-build.json')))
 rng = np.random.default_rng(3)
@@ -113,7 +113,11 @@ manifest = dict(
 )
 json.dump(manifest, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1)
 
-src = json.load(open(os.path.join(SCRATCH, 'tex', 'sources_used.json')))
+src = {}
+for listed in [os.path.join(ROOT, 'assets/3d/house', t, 'sources.json') for t in ('angels', 'demons')]:   # tile sets already credited in the repository
+    if os.path.exists(listed): src.update(json.load(open(listed))['textures'])
+fresh = os.path.join(SCRATCH, 'tex', 'sources_used.json')                                                    # and any new ones
+if os.path.exists(fresh): src.update(json.load(open(fresh)))
 usedtex = {s.get('tex') for n, s in build['materials'].items() if n in used and s.get('tex')}
 json.dump(dict(note='All tile sets are CC0 1.0. Geometry, lighting and lightmaps are made by tools/blender/house/build-boutiques.py; no downloaded models.',
                textures={k: v for k, v in src.items() if k in usedtex}),

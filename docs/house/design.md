@@ -89,6 +89,32 @@ The house watches how long its pictures take and lowers the resolution first, th
 
 Measured on 27 December 2026 with the production build on the development laptop (AMD Radeon integrated graphics, Chrome, 1440 × 900): the first picture is there in under a second, the live room after about 2.5 seconds, and a frame takes 14 to 21 ms. A first visit fetches 14 to 17 MB before the room is live and about 28 MB in all, because the other rooms are fetched ahead. Phones were only emulated, and slow connections were not measured.
 
+## Rebuilding
+
+Everything the site needs is already in `public/media/house`. The scripts are only for changing it. They need Blender 5.2, and a Python with numpy, scipy, numba, opencv, pillow, scikit-image and onnxruntime. Raw work goes to the ignored `.local/house` folder. Run them from the repository root.
+
+```sh
+B="blender -b --factory-startup -P tools/blender/house"
+
+# the emblem and the hall (EMBLEM_PYTHON names the Python above if it is not the one on the PATH)
+$B/build-emblem.py -- --export
+$B/build-hall.py -- --export --bake 4096 --samples 512 && python tools/blender/house/hall_lightmap_post.py
+
+# one boutique: angels or demons
+$B/build-boutiques.py -- angels bake,export,save final && python tools/blender/house/encode-lightmaps.py angels
+
+# the shape of the shirts, from the finished drapes (drape.py and ao.py make new ones)
+python tools/house/garment/export.py assets/3d/house/garment apps/storefront/public/media/house/garment
+
+# the seams and the knit, then the artwork and the washed grain
+python tools/house/garment/construct.py apps/storefront/public/media/house/garment
+python tools/house/garment/upscale.py <Real-ESRGAN x4 model.onnx> .local/house/big
+python tools/house/garment/decals.py .local/house/big apps/storefront/public/media/house/garment/prints
+python tools/house/garment/wash.py .local/house/big apps/storefront/public/media/house/garment/wash.webp demons-rapture
+```
+
+The header of each script lists its other options. The enlargement model is not in the repository; it is published by the Real-ESRGAN project.
+
 After any change to a room, a garment, a lamp or a view, take the photographs again while `npm run dev` runs, and do not edit the storefront meanwhile:
 
 ```sh

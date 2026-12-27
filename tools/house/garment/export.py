@@ -3,7 +3,8 @@ a coarse cage that carries the live cloth simulation.
 
   python export.py <drape folder> <output folder>
 
-Drapes: final-{worn,hang-a,hang-b,hang-c}.npz, each with an ao-*.npz beside it (see ao.py).
+Drapes: {worn,hang-a,hang-b,hang-c}.npz from drape.py, each with an ao-*.npz beside it (see ao.py).
+The finished ones are kept in assets/3d/house/garment.
 """
 import json, os, sys, gzip
 import numpy as np
@@ -162,7 +163,7 @@ u8 = lambda x: np.clip(np.round(x * 255), 0, 255).astype(np.uint8)
 
 def main(src, out):
     os.makedirs(out, exist_ok=True)
-    fine = [np.load(f'{src}/final-{n}.npz') for n in POSES]; ao = [np.load(f'{src}/ao-{n}.npz') for n in POSES]
+    fine = [np.load(f'{src}/{n}.npz') for n in POSES]; ao = [np.load(f'{src}/ao-{n}.npz') for n in POSES]
     flat, tris, tl, layer = fine[0]['flat'], fine[0]['tris'], fine[0]['tri_layer'], fine[0]['layer']
     for f in fine: assert len(f['flat']) == len(flat)
     P = [f['p'].astype(float) for f in fine]; N = [normals(p, tris) for p in P]

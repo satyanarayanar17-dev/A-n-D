@@ -26,7 +26,7 @@ STEPS = argv[1].split(',')
 QUALITY = argv[2] if len(argv) > 2 else 'quick'
 A = THEME == 'angels'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SCRATCH = os.environ.get('BOUTIQUE_SCRATCH', '.local/house/boutiques')
+SCRATCH = os.environ.get('BOUTIQUE_SCRATCH', os.path.join(ROOT, '.local/house/boutiques'))
 TEXDIR = os.path.join(ROOT, 'apps/storefront/public/media/house/textures')
 OUTDIR = os.environ.get('BOUTIQUE_OUT') or os.path.join(ROOT, 'apps/storefront/public/media/house', THEME)
 SRCDIR = os.path.join(ROOT, 'assets/3d/house', THEME)
