@@ -27,12 +27,12 @@ export class TeeKit {
       texture.wrapS = texture.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; texture.anisotropy = aniso;
       return texture;
     };
-    const [cage, light, book, height, mask, knit, stitch, label] = await Promise.all([
+    const [cage, light, book, height, mask, knit, stitch, wash, label] = await Promise.all([
       loadPack(`${BASE}/tee-cage.bin`), loadPack(`${BASE}/tee-light.bin`), fetch(`${BASE}/prints/prints.json`).then(r => r.json() as Promise<PrintBook>),
-      map('tee-height.webp', false), map('tee-mask.webp', false), map('knit.webp', true), map('stitch.webp', true), wovenLabel(),
+      map('tee-height.webp', false), map('tee-mask.webp', false), map('knit.webp', true), map('stitch.webp', true), map('wash.webp', true), wovenLabel(),
     ]);
-    await porter?.bring([height, mask, knit, stitch, label]);
-    return new TeeKit(cage, light, book, anisotropy, { height, mask, knit, stitch }, label, porter);
+    await porter?.bring([height, mask, knit, stitch, wash, label]);
+    return new TeeKit(cage, light, book, anisotropy, { height, mask, knit, stitch, wash }, label, porter);
   }
 
   /** The full-detail mesh, with topstitching and neck label; fetched only when a garment is seen up close. */

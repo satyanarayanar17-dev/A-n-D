@@ -6,7 +6,7 @@ import { keyOnly } from './room';
  * dye, enzyme-wash fading at every seam, knit loops, rib, twin-needle hems, ink that fills the
  * knit, soft fibre sheen and baked occlusion in the folds. Sizes are in metres of flat pattern.
  */
-export type FabricTextures = { height: THREE.Texture; mask: THREE.Texture; knit: THREE.Texture; stitch: THREE.Texture };
+export type FabricTextures = { height: THREE.Texture; mask: THREE.Texture; knit: THREE.Texture; stitch: THREE.Texture; wash: THREE.Texture };
 export type Rect = [number, number, number, number];
 export type Print = { map: THREE.Texture | null; rect: Rect };
 
@@ -48,6 +48,8 @@ centroid varying vec3 vSurface;
 uniform sampler2D fabricHeight;
 uniform sampler2D fabricMask;
 uniform sampler2D knitMap;
+uniform sampler2D washMap;
+uniform float washDepth;
 uniform sampler2D printFront;
 uniform sampler2D printBack;
 uniform vec4 frontRect;
@@ -66,7 +68,7 @@ vec2 knitUv = vec2(0.);
 float knitShare = 1.;
 vec3 fadedDye(vec3 c, float wash) {
   // Enzyme wash: the body is only slightly cloudy, while every raised edge loses most of its dye.
-  float edge = smoothstep(.20, .95, wash);
+  float edge = smoothstep(.17, .62, wash);
   c *= 1. + (min(wash, .30) - .15) * 1.7;
   float l = dot(c, vec3(.2126, .7152, .0722));
   vec3 bare = pow(max(c, vec3(1e-4)), vec3(.62)) * mix(.92, 1.10, smoothstep(.05, .5, l));
@@ -96,7 +98,10 @@ const albedo = /* glsl */`
   float a = sleeve * sign(cloth.x) * .977; float ca = cos(a), sa = sin(a);
   knitUv = (mat2(ca, -sa, sa, ca) * cloth) / .024;
   vec4 knit = texture2D(knitMap, knitUv);
-  vec3 c = fadedDye(dye, washFade);
+  // The mottled dye of the approved shirts themselves (tools/house/garment/wash.py), in steps of its own spread; read a second time, larger, so the tile is never seen.
+  vec2 at = knitUv * (.024 / .215);
+  float mottle = (texture2D(washMap, at, -.9).r - .5) * 7.4 + (texture2D(washMap, at.yx * .27 + .31).r - .5) * 2.;
+  vec3 c = fadedDye(dye, washFade * (1. + 1.45 * washDepth * mottle)) * exp(mottle * washDepth * (1. - .5 * insideCloth));
   c *= mix(1., .70 + .60 * knit.g, .85 * knitShare * knitAmount) * (1. - .42 * cavity);
   vec4 ink = back ? readPrint(printBack, backRect, cloth) : readPrint(printFront, frontRect, cloth);
   inkCover = ink.a * printAmount * (1. - insideCloth);
@@ -112,7 +117,7 @@ const relief = /* glsl */`
   vec2 e = vec2(1. / 2048., 1. / 3072.);
   float hx = texture2D(fabricHeight, vAtlasIn + vec2(e.x, 0.)).r - texture2D(fabricHeight, vAtlasIn - vec2(e.x, 0.)).r;
   float hy = texture2D(fabricHeight, vAtlasIn + vec2(0., e.y)).r - texture2D(fabricHeight, vAtlasIn - vec2(0., e.y)).r;
-  vec2 slope = vec2(hx, hy) * .0024 / vec2(2. * e.x * ${ATLAS_W.toFixed(3)}, 2. * e.y * ${(LAYER_H * 2).toFixed(3)});
+  vec2 slope = vec2(hx, hy) * .0038 / vec2(2. * e.x * ${ATLAS_W.toFixed(3)}, 2. * e.y * ${(LAYER_H * 2).toFixed(3)});
   if (knitAmount > 0.) {
     vec2 px = max(abs(dFdx(knitUv)), abs(dFdy(knitUv)));
     float near = 1. - smoothstep(.02, .10, max(px.x, px.y));
@@ -144,7 +149,7 @@ const occlusion = /* glsl */`
   float fold = pow(clamp(open, 0., 1.), 1.25) * (1. - .5 * cavity) * (1. - min(.4, creaseShade * creaseDepth * .55));
   reflectedLight.indirectDiffuse *= fold; reflectedLight.indirectSpecular *= fold;
   float held = mix(1., smoothstep(0., .75, open), .55) * (1. - .35 * cavity);
-  reflectedLight.directDiffuse *= held; reflectedLight.directSpecular *= held * mix(.5, 1., inkCover);
+  reflectedLight.directDiffuse *= held; reflectedLight.directSpecular *= held * mix(.5, .7, inkCover);
   #ifdef USE_SHEEN
     sheenSpecularIndirect *= fold; sheenSpecularDirect *= held * mix(1., .30, inkCover);
   #endif
@@ -186,11 +191,11 @@ vec2 creases(vec2 p) {
 
 export function createFabric(textures: FabricTextures, cage: THREE.Texture, labelMap: THREE.Texture | null): Fabric {
   const uniforms: Record<string, THREE.IUniform> = {
-    cage: { value: cage }, fabricHeight: { value: textures.height }, fabricMask: { value: textures.mask }, knitMap: { value: textures.knit },
+    cage: { value: cage }, fabricHeight: { value: textures.height }, fabricMask: { value: textures.mask }, knitMap: { value: textures.knit }, washMap: { value: textures.wash }, washDepth: { value: .12 },
     printFront: { value: emptyPrint() }, printBack: { value: emptyPrint() }, frontRect: { value: new THREE.Vector4(0, 0, 1, 1) }, backRect: { value: new THREE.Vector4(0, 0, 1, 1) },
     dye: { value: new THREE.Color(.5, .5, .5) }, printAmount: { value: 1 }, knitAmount: { value: 1 }, glow: { value: 0 }, creaseDepth: { value: 3.2 },
   };
-  const cloth = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .93, metalness: 0, specularIntensity: .32, sheen: 1, sheenRoughness: .52 });
+  const cloth = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: .93, metalness: 0, specularIntensity: .2, sheen: 1, sheenRoughness: .52 });
   cloth.diffuseRoughness = .9;
   cloth.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
@@ -245,8 +250,11 @@ export function createFabric(textures: FabricTextures, cage: THREE.Texture, labe
       uniforms.printFront.value = front.map ?? emptyPrint(); uniforms.printBack.value = back.map ?? emptyPrint();
       (uniforms.frontRect.value as THREE.Vector4).set(...front.rect); (uniforms.backRect.value as THREE.Vector4).set(...back.rect);
       const l = dye.r * .2126 + dye.g * .7152 + dye.b * .0722;
-      cloth.sheenColor.copy(dye).lerp(new THREE.Color(1, .97, .93), .42).multiplyScalar(THREE.MathUtils.lerp(.34, .16, THREE.MathUtils.smoothstep(l, .02, .5)));
-      stitch.color.copy(dye).lerp(new THREE.Color(l > .3 ? .93 : .5, l > .3 ? .89 : .49, l > .3 ? .82 : .47), l > .3 ? .35 : .32);
+      cloth.sheenColor.copy(dye).lerp(new THREE.Color(1, .97, .93), .42).multiplyScalar(THREE.MathUtils.lerp(.2, .1, THREE.MathUtils.smoothstep(l, .02, .5)));
+      // Measured on the approved pictures: the darker the dye, the more the wash shows.
+      uniforms.washDepth.value = THREE.MathUtils.lerp(.15, .016, THREE.MathUtils.smoothstep(Math.pow(l, 1 / 2.2), .1, .85));
+      // The thread took the same dye as the cloth and gave a little more of it back.
+      stitch.color.copy(dye).lerp(new THREE.Color(l > .3 ? .93 : .5, l > .3 ? .89 : .5, l > .3 ? .82 : .5), l > .3 ? .22 : .13);
     },
     dispose() { cloth.dispose(); stitch.dispose(); label.dispose(); depth.dispose(); },
   };

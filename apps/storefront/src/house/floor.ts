@@ -18,7 +18,7 @@ const LAMPS: Record<Place, Partial<Record<Station, { key: Lamp; rim: Lamp }>>> =
   angels: {
     sculpture: { key: { from: [-3.3, 3.7, 2.7], to: [0, 1.9, -1.2], color: 0xfff3de, power: 26, angle: .42, soft: .8 }, rim: { from: [2.6, 3.9, -4.1], to: [.1, 2.1, -1.2], color: 0xf2f5ff, power: 30, angle: .48, soft: .8 } },
     wardrobe: { key: { from: [-1.5, 3.7, -5.3], to: [0, 1.45, -9.28], color: 0xfff6ea, power: 20, angle: .78, soft: 1 }, rim: { from: [1.5, 2.9, -7.4], to: [0, 1.6, -9.28], color: 0xfff0dc, power: 3, angle: .7, soft: 1 } },
-    fitting: { key: { from: [2.35, 3.15, -2.55], to: [4.35, 1.46, -4.2], color: 0xfff7ec, power: 19, angle: .40, soft: .9 }, rim: { from: [5.55, 3.05, -5.35], to: [4.35, 1.55, -4.2], color: 0xfff8ee, power: 12, angle: .5, soft: .8 } },
+    fitting: { key: { from: [2.35, 3.15, -2.55], to: [4.35, 1.46, -4.2], color: 0xfff7ec, power: 12.5, angle: .40, soft: .9 }, rim: { from: [5.55, 3.05, -5.35], to: [4.35, 1.55, -4.2], color: 0xfff8ee, power: 9, angle: .5, soft: .8 } },
   },
   demons: {
     sculpture: { key: { from: [-2.9, 3.9, 2.5], to: [-.1, 1.95, -1.2], color: 0xfff0e2, power: 40, angle: .40, soft: .8 }, rim: { from: [1.7, 3.1, -4.6], to: [.05, 2.0, -1.2], color: 0xff3a3e, power: 74, angle: .5, soft: .8 } },
@@ -141,7 +141,7 @@ export class Floor {
     (metal as THREE.MeshStandardMaterial).envMap = this.envs.room!; void root;
   }
   private hanger(kind: 'angels' | 'demons') { let look = this.hangers.get(kind); if (!look) { look = HANGERS[kind](); this.hangers.set(kind, look); } return look; }
-  private light(tee: Tee, station: Station) { const env = this.envs[station] ?? this.envs.room!; for (const m of [tee.fabric.cloth, tee.fabric.stitch, tee.fabric.label]) { m.envMap = env; m.envMapIntensity = this.place === 'demons' ? 1.25 : 1; } }
+  private light(tee: Tee, station: Station) { const env = this.envs[station] ?? this.envs.room!; for (const m of [tee.fabric.cloth, tee.fabric.stitch, tee.fabric.label]) { m.envMap = env; m.envMapIntensity = this.place === 'demons' ? 1.25 : this.place === 'angels' ? .72 : 1; } }
 
   /** Fill the seven bays. */
   stock(ids: (string | null)[]) {

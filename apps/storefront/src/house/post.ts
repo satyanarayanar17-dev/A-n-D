@@ -41,7 +41,7 @@ void main() {
 
 const last = /* glsl */`
 varying vec2 vUv; uniform sampler2D map; uniform sampler2D glowMap; uniform sampler2D softMap; uniform vec2 softPx;
-uniform float glow; uniform float soften; uniform float dim; uniform float exposure; uniform float veil; uniform vec3 veilColour; uniform float vignette; uniform float time; uniform float aspect; uniform float warmth; uniform float contrast; uniform float saturation; uniform vec2 veilAt; uniform float curve; uniform float grain;
+uniform float glow; uniform float soften; uniform float dim; uniform float exposure; uniform float veil; uniform vec3 veilColour; uniform float vignette; uniform float time; uniform float aspect; uniform float warmth; uniform float contrast; uniform float saturation; uniform vec2 veilAt; uniform float curve; uniform float grain; uniform vec2 px; uniform float crisp;
 vec3 neutral(vec3 c) {
   float start = .8 - .04, x = min(c.r, min(c.g, c.b)), offset = x < .08 ? x - 6.25 * x * x : .04; c -= offset;
   float peak = max(c.r, max(c.g, c.b)); if (peak < start) return c;
@@ -59,6 +59,11 @@ vec3 agx(vec3 c) {
 float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void main() {
   vec3 c = texture2D(map, vUv).rgb;
+  if (crisp > 0.) {
+    // Smoothed edges also soften threads and lettering: a lens-like touch of acutance gives them back, held in so that no edge gets a halo.
+    const vec3 eye = vec3(.2126, .7152, .0722); float l = dot(c, eye), around = dot(texture2D(map, vUv + px * vec2(1., 0.)).rgb + texture2D(map, vUv - px * vec2(1., 0.)).rgb + texture2D(map, vUv + px * vec2(0., 1.)).rgb + texture2D(map, vUv - px * vec2(0., 1.)).rgb, eye) * .25;
+    c *= 1. + clamp((l - around) / max(l, 1e-4) * crisp, -.16, .16);
+  }
   if (soften > .001) {
     vec3 s = texture2D(softMap, vUv).rgb * .28; s += (texture2D(softMap, vUv + softPx * vec2(.9, .4)).rgb + texture2D(softMap, vUv + softPx * vec2(-.9, -.4)).rgb + texture2D(softMap, vUv + softPx * vec2(-.4, .9)).rgb + texture2D(softMap, vUv + softPx * vec2(.4, -.9)).rgb) * .18;
     c = mix(c, s, soften);
@@ -130,7 +135,7 @@ export class Finish {
     vertexShader: vertex, fragmentShader: last, depthTest: false, depthWrite: false, toneMapped: false,
     uniforms: {
       map: { value: null }, glowMap: { value: null }, softMap: { value: null }, softPx: { value: new THREE.Vector2() }, glow: { value: .08 }, soften: { value: 0 }, dim: { value: 1 }, exposure: { value: 1 }, veil: { value: 0 }, veilColour: { value: new THREE.Color(1, 1, 1) },
-      vignette: { value: .3 }, time: { value: 0 }, aspect: { value: 1 }, warmth: { value: 0 }, contrast: { value: .1 }, saturation: { value: 1 }, veilAt: { value: new THREE.Vector2(.5, .5) }, curve: { value: .35 }, grain: { value: 1 },
+      vignette: { value: .3 }, time: { value: 0 }, aspect: { value: 1 }, warmth: { value: 0 }, contrast: { value: .1 }, saturation: { value: 1 }, veilAt: { value: new THREE.Vector2(.5, .5) }, curve: { value: .35 }, grain: { value: 1 }, px: { value: new THREE.Vector2() }, crisp: { value: 0 },
     },
   });
   private readonly clean = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: clean, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { map: { value: null }, px: { value: new THREE.Vector2() }, time: { value: 0 } } });
@@ -180,6 +185,7 @@ export class Finish {
     u.map.value = source; u.glowMap.value = this.ups[0]?.texture ?? source; u.softMap.value = this.ups[Math.min(2, this.ups.length - 1)]?.texture ?? soft.texture; u.softPx.value.set(1.6 / soft.width, 1.6 / soft.height);
     const g = this.grade; u.glow.value = g.glow; u.exposure.value = g.exposure; u.warmth.value = g.warmth; u.contrast.value = g.contrast; u.saturation.value = g.saturation; u.vignette.value = g.vignette; u.curve.value = g.curve;
     u.soften.value = options.soften; u.dim.value = options.dim; u.veil.value = options.veil; u.veilColour.value.copy(options.veilColour); u.veilAt.value.copy(options.veilAt); u.time.value = time; u.aspect.value = aspect;
+    u.px.value.set(1 / this.width, 1 / this.height); u.crisp.value = options.soften > .3 || options.veil > .5 ? 0 : this.plain ? .5 : .8;
     u.grain.value = this.plain ? 0 : 1; this.pass(renderer, this.last, this.plain);
     if (this.plain) { const c = this.clean.uniforms; c.map.value = this.plain.texture; c.px.value.set(1 / this.width, 1 / this.height); c.time.value = time; this.pass(renderer, this.clean, null); }
   }
