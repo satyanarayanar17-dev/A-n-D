@@ -43,7 +43,7 @@ export class House {
   private readonly tier: (typeof TIERS)[Tier];
   private place: Place | null = null; private passage: Passage | null = null;
   private stops: Stop[] = []; private scroll = 0;
-  private readonly pointer = { x: 0, y: 0, inside: false, down: false, moved: 0, dx: 0, dy: 0 };
+  private readonly pointer = { x: 0, y: 0, inside: false, moved: 0, dx: 0, dy: 0 };
   private readonly ray = new THREE.Raycaster();
   private width = 1; private height = 1; private scale = 1; private time = 0; private last = 0; private raf = 0; private running = false;
   private veil = 1; private readonly veilColour = VEIL.hall.clone(); private readonly veilAt = new THREE.Vector2(.5, .55);
@@ -177,12 +177,12 @@ export class House {
       if (!this.entered) { this.arrive(this.place!); this.unseen = 3; this.held = .36; this.veil = 0; }
       this.veil = Math.max(0, this.veil - dt / 1.15);
     }
-    const seen = this.floor!; if (!seen.ready) { this.present(time, 1, null); return; }
+    const seen = this.floor!; if (!seen.ready) { this.present(time, null); return; }
     if (!this.unseen) house.tell({ place: this.place, ready: true, mode: 'live' });
 
     // Stock what this page shows.
     const both = this.passage?.kind === 'wipe' ? [seen, this.get(this.passage.to)] : [seen];
-    const subject = both[both.length - 1]; if (subject.place === wish.place) { if (wish.wardrobe) subject.stock(wish.wardrobe.ids); if (wish.product && this.lastProduct !== `${subject.place}/${wish.product.id}`) { this.lastProduct = `${subject.place}/${wish.product.id}`; this.spinBase = 0; this.spin = 0; void subject.wear(wish.product.id); } if (subject.place === 'hall') subject.hang(wish.rail?.ids ?? []); }
+    const subject = both[both.length - 1]; if (subject.place === wish.place) { if (wish.wardrobe) subject.stock(wish.wardrobe.ids); if (wish.product && this.lastProduct !== `${subject.place}/${wish.product.id}`) { this.lastProduct = `${subject.place}/${wish.product.id}`; this.spinBase = 0; this.spin = 0; void subject.wear(wish.product.id).catch(this.failed); } if (subject.place === 'hall') subject.hang(wish.rail?.ids ?? []); }
     if (!wish.product) this.lastProduct = '';
 
     // The visitor.
@@ -196,22 +196,22 @@ export class House {
     this.station = station; this.atPortal = !!through && !!through.door?.turns || want.view === 'portal' || want.next === 'portal';
     // Shirts in hand.
     const open = wish.wardrobe?.open && station === 'wardrobe' && want.weight > .3;
-    if (wish.wardrobe) seen.bays.forEach((h, i) => { if (!h) return; const mine = open && i === wish.wardrobe!.active; if (mine) h.goal.set(h.home.x, h.home.y - .045, -7.98); else { h.goal.copy(h.home); if (!open && this.hover === `bay:${i}`) h.goal.z += .13; } h.tee.turnTarget = mine ? (wish.wardrobe!.back ? Math.PI : 0) + this.pointer.x * .22 : (i % 2 ? 1 : -1) * .05; if (mine && !h.tee.close) void h.tee.setClose(); });
+    if (wish.wardrobe) seen.bays.forEach((h, i) => { if (!h) return; const mine = open && i === wish.wardrobe!.active; if (mine) h.goal.set(h.home.x, h.home.y - .045, -7.98); else { h.goal.copy(h.home); if (!open && this.hover === `bay:${i}`) h.goal.z += .13; } h.tee.turnTarget = mine ? (wish.wardrobe!.back ? Math.PI : 0) + this.pointer.x * .22 : (i % 2 ? 1 : -1) * .05; if (mine && !h.tee.close) void h.tee.setClose().catch(() => undefined); });
     this.inHand = open ? wish.wardrobe!.active : null; const wantBlur = through ? 0 : (open ? .55 : FOCUS[station]) * (want.weight > .4 ? 1 : 0); this.blur += (wantBlur - this.blur) * near(3.4); if (this.blur < .004) this.blur = 0;
     const lit = moodOf(this.place!, station), level = open ? .55 : lit.light, lamp = open ? .8 * lit.lamp : lit.lamp, share = station === 'sculpture' ? 1 : want.weight, toward = near(3.2); this.lightLevel += (mix(1, level, share) - this.lightLevel) * toward; this.lampLevel += (mix(1, lamp, share) - this.lampLevel) * toward; if (seen.room) { seen.room.uniforms.lightLevel.value = this.lightLevel; seen.room.uniforms.lampLevel.value = this.lampLevel; seen.room.uniforms.lightTint.value.lerp(tone.copy(PLAIN.tint).lerp(lit.tint, share), toward); }
-    if (seen.fitting && wish.product) { const back = wish.product.back || want.view === 'product-back'; seen.fitting.turnTarget = (back ? Math.PI : 0) + this.spinBase + this.spin + (this.spinHeld || this.calm ? 0 : this.pointer.x * .16); if (!this.spinHeld && Math.abs(this.spin) > .001 && !this.pointer.down) this.spin *= 1; }
+    if (seen.fitting && wish.product) { const back = wish.product.back || want.view === 'product-back'; seen.fitting.turnTarget = (back ? Math.PI : 0) + this.spinBase + this.spin + (this.spinHeld || this.calm ? 0 : this.pointer.x * .16); }
     this.touch(seen, station, want.weight);
 
     // Light and life.
     const x = station === 'wardrobe' ? bayX((open ? wish.wardrobe?.active : wish.wardrobe?.at) ?? 3) * (open ? 1 : .7) : station === 'rail' ? this.railX(wish.rail?.ids.length ?? 1) : 0, sculptureOpen = this.passage && !this.passage.switched && this.passage.kind !== 'wipe' ? .4 : wish.quiet ? mix(1, .8, this.soft) : 1;
     if (this.veil < .8) seen.sculpture?.open(sculptureOpen);
-    for (const f of both) { f.focus(station, x); f.update(dt, time, { near: station, calm: this.calm, scale: this.height * this.renderer.getPixelRatio() / Math.tan(THREE.MathUtils.degToRad(this.rig.camera.fov / 2)) * .5, onlyLook: false, lit: this.unseen > 0 && station === 'fitting' }); }
+    for (const f of both) { f.focus(station, x); f.update(dt, time, { near: station, calm: this.calm, scale: this.height * this.renderer.getPixelRatio() / Math.tan(THREE.MathUtils.degToRad(this.rig.camera.fov / 2)) * .5, lit: this.unseen > 0 && station === 'fitting' }); }
     for (const side of ['angels', 'demons'] as const) {
       const door = seen.doors[side]; if (!door) continue; const other = this.floors.get(side), u = door.material.uniforms; door.shown = Math.min(1, Math.max(0, door.shown + (other?.ready ? dt / 1.6 : -1))); door.hot += ((this.hover === `door:${side}` || this.hover === 'portal' ? 1 : 0) - door.hot) * (1 - Math.exp(-dt * 6)); u.shown.value = ease(door.shown); u.hot.value = door.hot; u.time.value = this.calm ? 0 : time;
-      const across: Station = seen.place === 'hall' ? 'sculpture' : 'fitting'; if (across === 'fitting') { if (!this.atPortal || this.passage && !through) continue; if (other?.ready && !through) void other.wear(wish.product?.other ?? (side === 'angels' ? 'angels-divine' : 'demons-tempt')); }
-      if (other?.ready) { other.focus(across, 0); other.sculpture?.open(.82 + door.hot * .18); other.update(dt, time, { near: across, calm: this.calm, scale: this.height * this.renderer.getPixelRatio() * 1.2, onlyLook: false }); }
+      const across: Station = seen.place === 'hall' ? 'sculpture' : 'fitting'; if (across === 'fitting') { if (!this.atPortal || this.passage && !through) continue; if (other?.ready && !through) void other.wear(wish.product?.other ?? (side === 'angels' ? 'angels-divine' : 'demons-tempt')).catch(() => undefined); }
+      if (other?.ready) { other.focus(across, 0); other.sculpture?.open(.82 + door.hot * .18); other.update(dt, time, { near: across, calm: this.calm, scale: this.height * this.renderer.getPixelRatio() * 1.2 }); }
     }
-    this.present(time, aspect, this.passage?.kind === 'wipe' ? this.passage : null);
+    this.present(time, this.passage?.kind === 'wipe' ? this.passage : null);
     this.placeAnchors(want.view, want.weight);
     // The house is opened once it has been drawn a few times with the garments this page is about in their places.
     if (this.unseen) { this.waited += real; const set = wish.product ? seen.dressed : wish.rail?.ids.length ? seen.rail.length > 0 && seen.rail.slice(0, 5).every(h => h.tee.mesh.visible) : true; if (set || this.waited > 2.5) this.unseen--; if (!this.unseen) this.porter.open = true; return; }
@@ -224,7 +224,7 @@ export class House {
       this.ray.setFromCamera(aim2.set(pointer.x, pointer.y), this.rig.camera);
       const open = house.wish.wardrobe?.open ? floor.bays[house.wish.wardrobe.active]?.tee : null;
       const list = station === 'fitting' ? [floor.fitting] : station === 'wardrobe' ? (open ? [open] : floor.bays.map(b => b?.tee ?? null)) : station === 'rail' ? floor.rail.map(h => h.tee) : [];
-      for (const tee of list) { if (!tee || hit) continue; tee.root.getWorldPosition(v); const x = Math.hypot(v.x - this.ray.ray.origin.x, 0); void x; if (tee.touch(this.ray.ray, station === 'fitting' ? 1 : 1.25) !== null) hit = tee; }
+      for (const tee of list) { if (!tee || hit) continue; if (tee.touch(this.ray.ray, station === 'fitting' ? 1 : 1.25) !== null) hit = tee; }
       if (station === 'sculpture' && floor.sculpture) {
         const at = floor.place === 'hall' ? EMBLEM : PLINTH, plane = plane0.setComponents(0, 0, 1, -at[2]), speed = Math.hypot(pointer.dx, pointer.dy);
         if (speed > .004 && this.ray.ray.intersectPlane(plane, v) && Math.abs(v.x) < 2.3 && v.y > .5 && v.y < 4.4) floor.sculpture.stir(THREE.MathUtils.clamp(pointer.dx * 1.6 + Math.sign(pointer.dx || 1) * Math.abs(pointer.dy) * .5, -.35, .35), v);
@@ -233,7 +233,7 @@ export class House {
     if (this.touched && this.touched !== hit) this.touched.release(); this.touched = hit; pointer.dx = pointer.dy = 0;
   }
 
-  private present(time: number, aspect: number, wipe: Passage | null) {
+  private present(time: number, wipe: Passage | null) {
     this.frame++; const { renderer, finish, rig } = this, floor = this.floor!, target = wipe ? this.get(wipe.to) : null; renderer.info.reset();
     const grade: Grade = GRADES[(target && wipe!.time > .8 ? target : floor).place]; (Object.keys(grade) as (keyof Grade)[]).forEach(k => { finish.grade[k] += (grade[k] - finish.grade[k]) * (this.unseen || this.veil > .95 ? 1 : .09); });
     const draw = (f: Floor, to: THREE.WebGLRenderTarget) => {
@@ -255,12 +255,11 @@ export class House {
     let door: THREE.Vector2 | undefined; if (wipe) { v.set(...ROOM_PORTAL).project(rig.camera); door = aim2.set(THREE.MathUtils.clamp(v.x * .5 + .5, -.15, 1.15), THREE.MathUtils.clamp(v.y * .5 + .5, .1, .9)).clone(); if (v.z > 1) door.set(-.1, .5); }
     if (this.passage?.kind === 'walk' && !this.passage.switched) { v.set(...HALL_PORTAL[this.passage.to === 'demons' ? 'demons' : 'angels']).project(rig.camera); this.veilAt.set(v.x * .5 + .5, v.y * .5 + .5); } else this.veilAt.lerp(aim2.set(.5, .56), .06);
     finish.present(renderer, time, { wipe: wipe ? mix(sweep(wipe.time / WIPE), THREE.MathUtils.clamp(wipe.time / WIPE, 0, 1), .45) : null, door, rim: wipe ? RIM[wipe.to] : undefined, soften: this.soft, dim: this.dim, veil: this.veil, veilColour: this.veilColour, veilAt: this.veilAt });
-    void aspect;
   }
 
   /** Real links and buttons sit exactly over the things they stand for. */
   private placeAnchors(view: string, weight: number) {
-    const { camera } = this.rig, narrow = this.width / this.height < .82;
+    const { camera } = this.rig;
     this.anchors.forEach((el, key) => {
       const [kind, value] = key.split(':'), i = Number(value); let at: V3 | null = null, w = .8, h = .9, on = false;
       if (kind === 'door') { at = HALL_PORTAL[value as 'angels' | 'demons']; w = 2.3; h = 4.0; on = view === 'hall' || view === 'far'; }
@@ -274,7 +273,7 @@ export class House {
       hh = Math.abs(.5 - v2.set(at[0], at[1] + h / 2, at[2]).project(camera).y * .5 - y / this.height) * this.height;
       const shown = on && ahead && weight > .55 && this.veil < .35 && !this.passage; hw = Math.min(hw, this.width); hh = Math.min(hh, this.height * 1.2);
       el.style.setProperty('--x', `${(x - hw).toFixed(1)}px`); el.style.setProperty('--y', `${(y - hh).toFixed(1)}px`); el.style.setProperty('--w', `${(hw * 2).toFixed(1)}px`); el.style.setProperty('--h', `${(hh * 2).toFixed(1)}px`);
-      const flag = shown ? 'yes' : 'no'; if (el.dataset.near !== flag) el.dataset.near = flag; void narrow;
+      const flag = shown ? 'yes' : 'no'; if (el.dataset.near !== flag) el.dataset.near = flag;
     });
   }
   setHover(key: string | null) { this.hover = key; }

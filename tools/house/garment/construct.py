@@ -7,12 +7,19 @@
 """
 import sys, os
 import numpy as np, cv2
+from PIL import Image
 from pattern import *
 from pattern import bezier
 
 S = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 G = lambda x, s: np.exp(-(x / s) ** 2)
 rng = np.random.default_rng(11)
+
+
+def save(path, values, size=None, **how):
+    """0 to 1 in red, green, blue (and cover), saved small enough for the browser."""
+    im = Image.fromarray((np.clip(values, 0, 1) * 255).round().astype(np.uint8))
+    (im.resize(size, Image.LANCZOS) if size else im).save(path, method=5, **how)
 
 
 def noise(h, w, lo, hi, sx=1., sy=1., power=1., seed=None, tile=True):
@@ -107,8 +114,7 @@ def atlas(out, W=2048):
         heights.append(h); masks.append(np.stack([np.clip(.30 * wash + .78 * fade, 0, 1), np.clip(cav, 0, 1), thick], 2))
         print('layer', 'back' if back else 'front', 'relief mm', h.min().round(2), h.max().round(2), flush=True)
     H2 = np.vstack(heights); M = np.vstack(masks)
-    cv2.imwrite(f'{out}/tee-height.png', (np.clip(.5 + H2 / 2.4, 0, 1) * 255).round().astype(np.uint8))
-    cv2.imwrite(f'{out}/tee-mask.png', (M[..., ::-1] * 255).round().astype(np.uint8))
+    save(f'{out}/tee-height.webp', .5 + H2 / 2.4, quality=94); save(f'{out}/tee-mask.webp', M, quality=86)
 
 
 def knit(out, N=1024, wales=32, courses=42):
@@ -135,7 +141,7 @@ def knit(out, N=1024, wales=32, courses=42):
     pad = 24; wrap = np.pad(relief, pad, mode='wrap'); relief = cv2.GaussianBlur(wrap, (0, 0), 1.5)[pad:-pad, pad:-pad]
     relief = np.clip(relief + fuzz * .035 + slub * .03, 0, 1.15) / 1.15
     shade = np.clip(.5 + .30 * (relief - .55) + slub * .055 + fuzz * .035 + mott * .03, 0, 1)
-    cv2.imwrite(f'{out}/knit.png', (np.stack([np.zeros_like(relief), shade, relief], 2) * 255).round().astype(np.uint8))
+    save(f'{out}/knit.webp', np.stack([relief, shade, np.zeros_like(relief)], 2), quality=90)
 
 
 def stitch(out, W=1024, H=128, count=8):
@@ -155,7 +161,7 @@ def stitch(out, W=1024, H=128, count=8):
     height = cv2.GaussianBlur(height, (0, 0), 1.3)
     mm = W / (count * 3.0); gx = np.gradient(np.hstack([height[:, -8:], height, height[:, :8]]), axis=1)[:, 8:-8] * mm; gy = np.gradient(height, axis=0) * (H - 1) / 3.0
     n = np.stack([-gx, gy, np.ones_like(gx)], 2); n /= np.linalg.norm(n, axis=2, keepdims=True)
-    im = np.dstack([n[..., ::-1] * .5 + .5, cover]); cv2.imwrite(f'{out}/stitch.png', (np.clip(im, 0, 1) * 255).round().astype(np.uint8))
+    save(f'{out}/stitch.webp', np.dstack([n * .5 + .5, cover]), size=(512, 64), lossless=True, exact=True)
 
 
 if __name__ == '__main__':

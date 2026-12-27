@@ -202,8 +202,6 @@ export class Tee {
     return true;
   }
 
-  setShadows(on: boolean) { this.mesh.castShadow = on; }
-
   /** A pointer over the shirt. `ray` is in world space; returns the distance to the cloth, or null. */
   touch(ray: THREE.Ray, strength = 1): number | null {
     toLocal.copy(this.swing.matrixWorld).invert(); localRay.copy(ray).applyMatrix4(toLocal);

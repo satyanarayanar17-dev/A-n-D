@@ -124,11 +124,10 @@ export class Room {
   readonly group = new THREE.Group();
   readonly named = new Map<string, THREE.Mesh>();
   readonly floors: THREE.Mesh[] = [];
-  readonly glows = new Map<string, { material: THREE.MeshBasicMaterial; color: THREE.Color; level: number }>();
   readonly uniforms: RoomUniforms;
   private readonly materials: THREE.Material[] = [];
   private readonly lightmaps: THREE.Texture[] = [];
-  constructor(readonly name: string, readonly box: RoomBox, readonly eye: THREE.Vector3) {
+  constructor(name: string, box: RoomBox, eye: THREE.Vector3) {
     this.group.name = name;
     this.uniforms = {
       boxMin: { value: box.min }, boxMax: { value: box.max }, boxAt: { value: eye }, lightLevel: { value: 1 }, lampLevel: { value: 1 }, lightTint: { value: new THREE.Color(1, 1, 1) }, paleTint: { value: new THREE.Color(1, 1, 1) }, darkTint: { value: new THREE.Color(1, 1, 1) }, knee: { value: 1.4 },
@@ -167,8 +166,7 @@ export class Room {
       let material = made.get(id);
       if (!material) {
         if (glow || info.material.startsWith('emit')) {
-          const color = new THREE.Color(...(glow?.color ?? [1, 1, 1] as [number, number, number])), level = glow?.intensity ?? 1, basic = new THREE.MeshBasicMaterial({ color: color.clone().multiplyScalar(level), side: THREE.DoubleSide });
-          room.glows.set(key.startsWith('portal') ? key : info.material, { material: basic, color, level }); material = basic;
+          const color = new THREE.Color(...(glow?.color ?? [1, 1, 1] as [number, number, number])), level = glow?.intensity ?? 1; material = new THREE.MeshBasicMaterial({ color: color.multiplyScalar(level), side: THREE.DoubleSide });
         } else {
           const s = surface.get(info.material), lm = info.lightmap ? light.get(info.lightmap) : undefined, metal = (s?.surface.metalness ?? 0) > .5;
           const standard = new THREE.MeshStandardMaterial({ color: new THREE.Color(...(s?.surface.tint ?? [.5, .5, .5] as [number, number, number])), roughness: s?.surface.roughness ?? .8, metalness: s?.surface.metalness ?? 0, map: s?.map ?? null, normalMap: s?.normalMap ?? null, roughnessMap: s?.roughnessMap ?? null });
@@ -186,8 +184,6 @@ export class Room {
     room.group.add(gltf.scene);
     return room;
   }
-
-  setGlow(key: string, amount: number) { const g = this.glows.get(key); if (g) g.material.color.copy(g.color).multiplyScalar(g.level * amount); }
 
   dispose() {
     this.group.traverse(o => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose(); });

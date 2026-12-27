@@ -21,7 +21,7 @@ export const THRESHOLD = 7.42;
 export class Doorway {
   readonly material: THREE.ShaderMaterial; readonly target: THREE.WebGLRenderTarget; private readonly camera = new THREE.PerspectiveCamera();
   shown = 0; hot = 0; private frame = 0; private readonly step = new THREE.Matrix4(); private readonly edge = new THREE.Plane();
-  constructor(readonly opening: Opening, glow: THREE.Color, private readonly tint: number) {
+  constructor(readonly opening: Opening, glow: THREE.Color) {
     const { x, z, exit } = opening;
     if (exit === undefined) { this.step.makeTranslation(-x, 0, THRESHOLD - z); this.edge.setComponents(0, 0, -1, THRESHOLD - .04); }
     else { this.step.set(-1, 0, 0, exit + x, 0, 1, 0, 0, 0, 0, -1, 2 * z, 0, 0, 0, 1); this.edge.setComponents(1, 0, 0, -exit - .02); }
@@ -61,7 +61,7 @@ export class Doorway {
     camera.matrixWorld.multiplyMatrices(this.step, eye.matrixWorld); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
     clipAt(camera, this.edge);
     const px = Math.floor((x0 * .5 + .5) * w) - 1, py = Math.floor((y0 * .5 + .5) * h) - 1; target.scissorTest = true; target.scissor.set(Math.max(0, px), Math.max(0, py), Math.ceil((x1 - x0) * .5 * w) + 3, Math.ceil((y1 - y0) * .5 * h) + 3);
-    renderer.setRenderTarget(target); renderer.clear(); renderer.render(scene, camera); void this.tint;
+    renderer.setRenderTarget(target); renderer.clear(); renderer.render(scene, camera);
   }
   dispose() { this.material.dispose(); this.target.dispose(); }
 }

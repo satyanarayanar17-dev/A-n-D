@@ -122,7 +122,7 @@ export class Floor {
     this.hangDoors(room);
     reflect(this.envs.room!); dark.dispose();
     this.sculpture = sculpture; sculpture.light = { map: this.envs.sculpture!, level: place === 'demons' ? .8 : 1 };
-    if (place === 'hall') { sculpture.root.position.set(...EMBLEM); sculpture.root.scale.setScalar(1.36); } else { sculpture.root.position.set(PLINTH[0], 1.98, PLINTH[2]); sculpture.root.scale.setScalar(1.36); this.mount(sculpture.root); }
+    if (place === 'hall') { sculpture.root.position.set(...EMBLEM); sculpture.root.scale.setScalar(1.36); } else { sculpture.root.position.set(PLINTH[0], 1.98, PLINTH[2]); sculpture.root.scale.setScalar(1.36); this.mount(); }
     sculpture.open(0, true); this.scene.add(sculpture.root);
     this.air = new Air(place, this.detail.particles, place === 'hall' ? { low: new THREE.Vector3(-6, .1, -4), high: new THREE.Vector3(6, 6, 8) } : { low: new THREE.Vector3(-4, .05, -8), high: new THREE.Vector3(4, 4.3, 6.5) }); this.air.light = { map: this.envs.room!, level: 1 }; this.scene.add(this.air.root);
     // The room is stocked from the start: it can already be seen through its doorway.
@@ -146,12 +146,12 @@ export class Floor {
     const glow = { angels: new THREE.Color(1.5, 1.28, .98), demons: new THREE.Color(1.25, .05, .055) };
     if (this.place !== 'hall') {
       // In a boutique a vaulted passage leads to the other one, and comes out in front of its fitting alcove.
-      const side = this.place === 'angels' ? 'demons' as const : 'angels' as const, [px, , pz] = ROOM_PORTAL, end = px - 1.18, door = new Doorway({ x: end, z: pz, width: 1.9, height: 3.2, exit: 1.15 }, glow[side], 1);
+      const side = this.place === 'angels' ? 'demons' as const : 'angels' as const, [px, , pz] = ROOM_PORTAL, end = px - 1.18, door = new Doorway({ x: end, z: pz, width: 1.9, height: 3.2, exit: 1.15 }, glow[side]);
       const pane = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.3), door.material); pane.position.set(end, 1.65, pz); pane.rotation.y = Math.PI / 2; this.scene.add(pane); this.doors[side] = door; return;
     }
     for (const side of ['angels', 'demons'] as const) {
       const mesh = room.named.get(`portal_${side}_glow`); if (!mesh) continue; mesh.updateWorldMatrix(true, false); mesh.geometry.computeBoundingBox(); const b = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
-      const door = new Doorway({ x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, width: b.max.x - b.min.x, height: b.max.y }, glow[side], side === 'angels' ? 1 : 1.3);
+      const door = new Doorway({ x: (b.min.x + b.max.x) / 2, z: (b.min.z + b.max.z) / 2, width: b.max.x - b.min.x, height: b.max.y }, glow[side]);
       door.material.uniforms.level.value = side === 'angels' ? 1 : 1.3; mesh.material = door.material; this.doors[side] = door;
     }
   }
@@ -162,13 +162,16 @@ export class Floor {
     const hung = station === 'wardrobe' && open !== null ? this.bays[open] : null; return hung ? [hung.tee.root] : [];
   }
   /** Slim rods carry the wings, as a museum would mount them. */
-  private mount(root: THREE.Object3D) {
+  private mount() {
     const metal = this.hanger(this.place === 'demons' ? 'demons' : 'angels').metal;
     for (const x of [-.115, .115]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(.0075, .0075, 1.05, 16), metal); rod.position.set(x, .38 + .525, PLINTH[2] - .05); rod.castShadow = true; const foot = new THREE.Mesh(new THREE.CylinderGeometry(.034, .036, .012, 32), metal); foot.position.set(x, .386, PLINTH[2] - .05); this.scene.add(rod, foot); }
-    (metal as THREE.MeshStandardMaterial).envMap = this.envs.room!; void root;
+    (metal as THREE.MeshStandardMaterial).envMap = this.envs.room!;
   }
   private hanger(kind: 'angels' | 'demons') { let look = this.hangers.get(kind); if (!look) { look = HANGERS[kind](); this.hangers.set(kind, look); } return look; }
   private light(tee: Tee, station: Station) { const env = this.envs[station] ?? this.envs.room!; for (const m of [tee.fabric.cloth, tee.fabric.stitch, tee.fabric.label]) { m.envMap = env; m.envMapIntensity = this.place === 'demons' ? 1.25 : this.place === 'angels' ? .72 : 1; } }
+
+  /** A shirt appears when its artwork has arrived; without it the hanger stays empty. */
+  private dress(tee: Tee, id: string) { tee.mesh.visible = false; tee.dress(id, false).then(() => { tee.mesh.visible = true; }, () => undefined); }
 
   /** Fill the seven bays. */
   stock(ids: (string | null)[]) {
@@ -178,7 +181,7 @@ export class Floor {
     this.bays = Array.from({ length: BAYS }, (_, i) => {
       const id = ids[i]; const at: V3 = [bayX(i), RAIL.y, RAIL.z];
       if (!id) { if (i < ids.length || kind === 'demons') { const h = buildHanger(look); h.position.set(at[0], at[1] - RAIL_ABOVE_SHOULDER, at[2]); this.scene.add(h); this.empty = h; } return null; }
-      const hung = new Hung(this.kit!, id, i, look, at); this.light(hung.tee, 'wardrobe'); hung.tee.mesh.visible = false; void hung.tee.dress(id, false).then(() => { hung.tee.mesh.visible = true; }); this.scene.add(hung.tee.root); return hung;
+      const hung = new Hung(this.kit!, id, i, look, at); this.light(hung.tee, 'wardrobe'); this.dress(hung.tee, id); this.scene.add(hung.tee.root); return hung;
     });
     this.tint(look);
   }
@@ -191,7 +194,7 @@ export class Floor {
     this.railUp = 0; if (!ids.length) { this.rail = []; this.raised = 1; return; }
     this.rail = ids.map((id, i) => {
       const kind = id.startsWith('demons') ? 'demons' as const : 'angels' as const, look = this.hanger(kind), hung = new Hung(this.kit!, id, i, look, [longRailX(i, ids.length), LONG_RAIL.y, LONG_RAIL.z]); this.tint(look);
-      this.light(hung.tee, 'rail'); hung.tee.mesh.visible = false; void hung.tee.dress(id, false).then(() => { hung.tee.mesh.visible = true; }); this.scene.add(hung.tee.root); return hung;
+      this.light(hung.tee, 'rail'); this.dress(hung.tee, id); this.scene.add(hung.tee.root); return hung;
     });
     const group = new THREE.Group(), half = (ids.length * LONG_RAIL.pitch) / 2 + .35, split = longRailX(ids.filter(id => !id.startsWith('demons')).length, ids.length) - LONG_RAIL.pitch / 2; group.name = 'long-rail';
     const tube = (x0: number, x1: number, m: THREE.Material) => { if (x1 - x0 < .01) return; const t = new THREE.Mesh(new THREE.CylinderGeometry(.0115, .0115, x1 - x0, 20), m); t.rotation.z = Math.PI / 2; t.position.set((x0 + x1) / 2, LONG_RAIL.y, LONG_RAIL.z); t.castShadow = true; group.add(t); };
@@ -209,7 +212,8 @@ export class Floor {
     if (!this.fitting) { this.fitting = new Tee(this.kit, { pose: 'worn' }); this.fitting.root.position.set(FITTING[0], FITTING[1] + .36, FITTING[2]); this.fitting.root.rotation.y = -Math.PI / 2; this.fitting.mesh.visible = false; this.light(this.fitting, 'fitting'); this.scene.add(this.fitting.root); }
     const tee = this.fitting; await tee.dress(id, false); if (this.fittingId !== id) return false;
     tee.mesh.visible = true; this.dressed = true; if (!first) tee.settle(.8);
-    void tee.setClose().then(() => { if (this.fittingId === id) { this.light(tee, 'fitting'); void tee.dress(id, true); } });
+    // Closer up it gets its stitches and finer artwork; it can do without them.
+    void tee.setClose().then(() => { if (this.fittingId === id) { this.light(tee, 'fitting'); return tee.dress(id, true); } }).catch(() => undefined);
     return true;
   }
 
@@ -229,7 +233,7 @@ export class Floor {
 
   focus(station: Station, x: number) { this.wantStation = station; this.wantX = x; }
 
-  update(dt: number, time: number, opts: { near: Station; calm: boolean; scale: number; onlyLook: boolean; lit?: boolean }) {
+  update(dt: number, time: number, opts: { near: Station; calm: boolean; scale: number; lit?: boolean }) {
     const { calm } = opts; if (opts.lit) { this.station = this.wantStation; this.lamp = 1; this.lampX = this.wantX; }
     if (this.station !== this.wantStation) { this.lamp = Math.max(0, this.lamp - dt / .3); if (this.lamp === 0 || this.station === null) { this.station = this.wantStation; this.lampX = this.wantX; } } else this.lamp = Math.min(1, this.lamp + dt / .8);
     this.lampX += (this.wantX - this.lampX) * (1 - Math.exp(-dt * 4));
@@ -242,7 +246,6 @@ export class Floor {
       }
       if (this.station === 'rail') this.rim.color.lerpColors(gold, crimson, THREE.MathUtils.smoothstep(this.lampX, -.6, .6));
     }
-    if (opts.onlyLook) return;
     this.letDown(dt, calm); this.sculpture?.update(dt, time, calm); this.air?.update(dt, time, opts.scale);
     const air = calm ? 0 : 1;
     if (opts.near === 'wardrobe') this.bays.forEach(h => { if (h) { h.move(dt, calm); h.tee.update(dt, air); } });

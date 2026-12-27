@@ -201,6 +201,8 @@ test.describe('keyboard only', () => {
     // Focus moves into the drawer (the close button first) and never reaches the page behind while tabbing around.
     // A native modal dialog may hand focus to the browser's own controls between its last and first stop; that is fine.
     await expect.poll(() => where(page, 'dialog.ad-drawer')).toBe('dialog');
+    // While the bag is being fetched, its close button is the only control.
+    await expect(drawer.locator('.ad-drawer-body')).toHaveAttribute('aria-busy', 'false');
     const visited = new Set<string>();
     for (let step = 0; step < 8; step += 1) {
       await page.keyboard.press(step < 5 ? 'Tab' : 'Shift+Tab');

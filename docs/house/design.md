@@ -56,14 +56,21 @@ In the browser, `house/tee.ts` builds the garment, `house/fabric.ts` shades it a
 
 ### Where the approved picture hides the print
 
-An approved picture shows a worn shirt, so some of its print lies under a sleeve or behind a fold. These parts were completed by hand and should be checked against the original artwork files before production:
+An approved picture shows a worn shirt, so some of its print lies under a sleeve or behind a fold, and some folds and stitches look like print. These parts were completed or cleaned by hand and should be checked against the original artwork files before production:
 
-| Piece | What was completed |
+| Piece | What was completed or cleaned |
 | --- | --- |
 | `demons-wicked`, `demons-bloom`, `angels-light` | The tips of the artwork that run under the sleeves |
+| `angels-dawn-bloom` | The left petal on the front and the leaf on the back, closed with an outline where a sleeve covers their edge |
 | `angels-heaven` | The clouds, carried round the sides and faded out over the last 1.7 cm before the hem |
-| Backs of `angels-halo`, `angels-light`, `demons-tempt`, `demons-wicked` | The lettering, cleaned to one colour |
+| Front of `angels-light` | The foot of the star, drawn on where the hem stitches cross it |
+| Back of `angels-bloom` | Set 5% smaller, so that the fold at the sleeve does not hide the last letter |
+| `angels-halo` | The rays, without the dark rims that sharpening left in the picture |
+| All backs except `angels-dawn-bloom`, and the small word on the front of `demons-bloom` | The lettering, cleaned to one colour |
+| All pieces | Marks of folds, hem stitches and sleeve shadows beside the artwork, removed |
 | All pieces | A woven neck label with the brand mark, which is new |
+
+The tables in `regions.py` (from `STRAY` down) list each correction by piece. Those for tips and lettering are in `decals.py`.
 
 The approved pictures themselves are unchanged. The bag, the orders and the emails still use them. The shop, the rails and the picture mode use photographs of the 3D shirts.
 

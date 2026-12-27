@@ -11,7 +11,7 @@ import numpy as np, cv2
 from PIL import Image
 from pattern import NECK_FRONT, NECK_BACK, HEM_MID, HEM_HALF
 from prints import *
-from regions import FRONT, BACK, LAND
+from regions import FRONT, BACK, LAND, STRAY, OWN_COLOUR, ALONE, SLEEVE, RAYS, SEAMS
 
 CENTRE = 385.
 K = 4
@@ -36,13 +36,42 @@ def ink_and_cover(name, side, folder):
     solid = cv2.resize(cv2.GaussianBlur(solid, (0, 0), 1.2), (BW, BH), interpolation=cv2.INTER_LINEAR)
     guide = cv2.resize(cv2.dilate(low['cover'], np.ones((3, 3))), (BW, BH), interpolation=cv2.INTER_LINEAR)
     cover = (tone * solid + edge * (1 - solid)) * smooth(.02, .22, guide) * region
+    k = np.maximum(ink @ base / (base @ base), 1e-3)   # how bright a colour is, measured in the cloth's own
+    if (name, side) in OWN_COLOUR:
+        off = np.linalg.norm(ink - k[..., None] * base, axis=2) / (k * np.linalg.norm(base)); off = cv2.GaussianBlur(off.astype(np.float32), (0, 0), 1.5)
+        cover *= np.where(k > 1.02, smooth(*OWN_COLOUR[name, side], off), 1.).astype(np.float32)
+    for points in STRAY.get((name, side), ()):
+        gone = np.zeros((BH, BW), np.uint8); cv2.fillPoly(gone, [(np.array(points) * K).round().astype(np.int32)], 255); cover *= 1 - cv2.GaussianBlur(gone, (0, 0), 1.6).astype(np.float32) / 255
+    if (name, side) in RAYS:
+        words, *ring = RAYS[name, side]; dark = np.zeros((BH, BW), np.uint8)
+        for (middle, axes, turn), full in zip(ring, (1, 0)): cv2.ellipse(dark, (tuple(v * K for v in middle), tuple(v * K for v in axes), turn), full, -1)
+        cv2.fillPoly(dark, [(np.array(words) * K).round().astype(np.int32)], 1); dark = cv2.GaussianBlur(dark.astype(np.float32), (0, 0), 2.)
+        cover *= dark + (1 - dark) * smooth(1.02, 1.16, k.astype(np.float32))
+    for above, below in SEAMS.get((name, side), ()):
+        (y0, l0, r0), (y1, l1, r1) = np.array(above) * K, np.array(below) * K; rows = np.arange(int(y0) + 1, int(y1)); t = ((rows - y0) / (y1 - y0))[:, None]; left, right = l0 + (l1 - l0) * t, r0 + (r1 - r0) * t; u = (np.arange(BW)[None] - left) / (right - left)
+        for layer in (ink, cover):
+            a, b = (cv2.remap(layer, (l + u * (r - l)).astype(np.float32), np.full(u.shape, y, np.float32), cv2.INTER_LINEAR) for y, l, r in ((int(y0), l0, r0), (int(y1), l1, r1))); w = t[..., None] if layer.ndim == 3 else t; near = np.clip(np.minimum(u + .35, 1.35 - u) / .1, 0, 1); near = near[..., None] if layer.ndim == 3 else near
+            layer[rows] = layer[rows] * (1 - near) + (a * (1 - w) + b * w) * near
+    for way, line, rim in SLEEVE.get((name, side), ()):
+        line = np.array(line, np.float32) * K; rows = np.arange(int(line[0, 1]), int(line[-1, 1])); at = np.interp(rows, line[:, 1], line[:, 0])[:, None]; x = np.arange(BW, dtype=np.float32)[None]
+        past = (x - at) * way; within = (past > 0) & (past < 12 * K); back = np.where(within, at - past * way * .8, x).astype(np.float32); y = np.broadcast_to(rows[:, None], back.shape).astype(np.float32)
+        ink[rows] = cv2.remap(ink, back, y, cv2.INTER_LINEAR); cover[rows] = cv2.remap(cover, back, y, cv2.INTER_LINEAR)
+        rim = (np.array(rim) * K).round().astype(np.int32); gone = np.zeros((BH, BW), np.uint8); edge_ = rim[0, 0] + way * 40 * K; cv2.fillPoly(gone, [np.vstack([rim, [[edge_, rim[-1, 1]], [edge_, rim[0, 1]]]])], 255); cover *= 1 - cv2.GaussianBlur(gone, (0, 0), 1.6).astype(np.float32) / 255
+        pen = np.zeros((BH, BW), np.uint8); cv2.polylines(pen, [rim], False, 255, 3, cv2.LINE_AA); pen = cv2.GaussianBlur(pen, (0, 0), 1.).astype(np.float32) / 255 * .8; full = ink[cover > .9]; dark = np.median(full[np.argsort(full.sum(1))[:len(full) // 50]], axis=0)
+        ink = (ink * (1 - pen[..., None]) + dark * pen[..., None]).astype(np.float32); cover = np.maximum(cover, pen)
     if (name, side) in LETTERS:
         x0, y0, x1, y1 = (int(v * K) for v in LETTERS[name, side]); part = A[y0:y1, x0:x1] - base_lab; far_ = np.linalg.norm(part, axis=2)
         pick = far_ > np.percentile(far_[cover[y0:y1, x0:x1] > .5], 78); d = np.median(part[pick], axis=0); along = (part @ d) / (d @ d)
         cover[y0:y1, x0:x1] = smooth(.34, .70, along) * region[y0:y1, x0:x1]; colour = np.median(ink[y0:y1, x0:x1][pick], axis=0); ink[y0:y1, x0:x1] = ink[y0:y1, x0:x1] * .35 + colour * .65
     # Drop marks that never become proper ink: folds, hem stitches and stains in the photograph.
     q = cv2.resize(cover, (W, H), interpolation=cv2.INTER_AREA); n, marks, stats, _ = cv2.connectedComponentsWithStats((q > .05).astype(np.uint8), connectivity=8)
-    top = np.zeros(n); np.maximum.at(top, marks.ravel(), q.ravel()); weak = (top < (.42 if (name, side) not in FAINT_ART else 0)) | ((stats[:, 4] < 5) & (top < .7)); weak[0] = False
+    top = np.zeros(n); np.maximum.at(top, marks.ravel(), q.ravel()); weak = (top < (.42 if (name, side) not in FAINT_ART else 0)) | ((stats[:, 4] < 5) & (top < .7))
+    if name in ALONE:
+        way, most = ALONE[name]; tint = cv2.resize(A[..., 0] - base_lab[0], (W, H), interpolation=cv2.INTER_AREA); mean = np.bincount(marks.ravel(), (tint * q).ravel(), n) / np.maximum(np.bincount(marks.ravel(), q.ravel(), n), 1e-6)
+        kept = np.zeros(n, bool); box = LETTERS.get((name, side))
+        if box: kept[np.unique(marks[int(box[1]):int(box[3]), int(box[0]):int(box[2])])] = True
+        weak |= (mean * way > 0) & (stats[:, 4] <= most) & ~kept
+    weak[0] = False
     drop = cv2.resize(cv2.dilate(weak[marks].astype(np.float32), np.ones((3, 3))), (BW, BH), interpolation=cv2.INTER_LINEAR); cover = cover * (1 - np.clip(drop, 0, 1))
     a, b = blur_masked(ink, (cover > .85).astype(np.float32), 5.); near = np.clip(b / .04, 0, 1); spread = a / np.maximum(b, 1e-4)
     mixin = near * (1 - smooth(.6, .95, cover))[..., None]; ink = ink * (1 - mixin) + spread * mixin
@@ -66,13 +95,18 @@ CARRIES_ON = {('angels-heaven', 'front')}   # the cloud bank simply continues ar
 TIPS = {('demons-wicked', 'front'): [(212, 344, 489, 350, 50), (568, 353, 508, 352, 52)],
         ('demons-bloom', 'front'): [(577, 356, 421, 386, 30), (577, 437, 474, 464, 16), (575, 552, 682, 614, 24)],
         ('angels-light', 'front'): [(197, 444, 459, 441, 34), (586, 585, 614, 617, 28)]}
+# Set a little smaller than in the picture, because the fold at the armhole would swallow the last letter: (scale, metres to the side, height that stays).
+SMALLER = {('angels-bloom', 'back'): (.95, -.006, -.137)}
 # One-colour lettering on the small back pictures: (x0, y0, x1, y1). Anything that is not the letter colour is a smudge.
-LETTERS = {('angels-halo', 'back'): (306, 184, 484, 211), ('angels-light', 'back'): (322, 170, 440, 191), ('demons-tempt', 'back'): (314, 180, 452, 205), ('demons-wicked', 'back'): (286, 192, 478, 224)}
+LETTERS = {('angels-halo', 'back'): (306, 184, 484, 211), ('angels-light', 'back'): (322, 170, 440, 191), ('demons-tempt', 'back'): (314, 180, 452, 205), ('demons-wicked', 'back'): (286, 192, 478, 224),
+           ('angels-heaven', 'back'): (330, 159, 438, 180), ('angels-awakening', 'back'): (328, 187, 444, 213), ('angels-divine', 'back'): (326, 244, 450, 276), ('angels-bloom', 'back'): (231, 212, 559, 249),
+           ('demons-fire', 'back'): (325, 155, 436, 175), ('demons-sin', 'back'): (348, 178, 443, 206), ('demons-rapture', 'back'): (336, 255, 441, 281), ('demons-bloom', 'back'): (296, 207, 482, 227), ('demons-bloom', 'front'): (324, 668, 453, 690)}
 
 
 def picture_xy(name, side, x, y):
     """Pattern metres to picture pixels (768 x 896). Lettering keeps its true proportions; only artwork that
     runs off the body is eased outwards, so that it still meets the seams of the real panel."""
+    if (name, side) in SMALLER: size, aside, still = SMALLER[name, side]; x, y = (x - aside) / size, still + (y - still) / size
     collar, hem, arm, bottom = LAND[name][0 if side == 'front' else 1]; top = NECK_FRONT if side == 'front' else NECK_BACK
     sy = (hem - collar) / (top - HEM_MID); py = collar + (top - y) * sy; S = sy * (.93 if side == 'front' else .97)
     edge = arm + (bottom - arm) * np.clip((py - 500) / (hem - 500), 0, 1.05) - 11 * np.clip((530 - py) / 40, 0, 1)
