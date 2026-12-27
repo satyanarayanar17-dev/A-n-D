@@ -66,7 +66,7 @@ test.describe('Drops', () => {
     await page.getByRole('link', { name: /Control/ }).first().click();
     await expect(page).toHaveURL(/\/drops\/control$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Control' })).toBeVisible();
-    const lines = page.locator('.ad-drop-section > header p');
+    const lines = page.locator('.ad-drop-lines p');
     await expect(lines.filter({ hasText: 'The side I hold together' })).toHaveCount(1);
     await expect(lines.filter({ hasText: 'The side I let loose' })).toHaveCount(1);
     await expect(page.locator('.ad-pair')).toHaveCount(1);

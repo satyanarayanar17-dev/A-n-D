@@ -18,6 +18,8 @@ html[data-house='live'] .hs-piece:has(.hs-fitting:is([data-view-name='print'], [
 @media (max-aspect-ratio: 105/100) { .hs-fitting { --stand: .47; } }
 .hs-fitting-picture { position: absolute; left: calc(var(--stand) * (175.76% + var(--beside) + 2 * var(--ad-gutter)) - var(--ad-gutter)); top: calc(2.6svh - var(--hs-head) - 12px); width: calc(75.8svh * .8293); height: 75.8svh; translate: -50% 0; pointer-events: none; }
 .hs-fitting-picture img { width: 100%; height: 100%; object-fit: contain; }
+/* a close look without the live room is a photograph between the header and the controls */
+@media (min-width: 821px) and (min-aspect-ratio: 8201/10000) { html[data-house='still'] .hs-fitting:is([data-view-name='print'], [data-view-name='cloth']) .hs-fitting-picture { top: 6px; width: auto; height: calc(100% - 80px); aspect-ratio: 1020 / 1230; } }
 .hs-fitting[data-live='true'] .hs-fitting-picture { opacity: 0; transition: opacity 320ms linear 280ms; }
 .hs-fitting-tools { position: absolute; bottom: 0; display: grid; justify-items: center; gap: 10px; }
 .hs-fitting-hint[data-ready='false'] { visibility: hidden; }

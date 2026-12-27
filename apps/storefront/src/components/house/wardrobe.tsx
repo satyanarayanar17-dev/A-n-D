@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useCart } from '@/components/cart-provider';
-import { useWish } from '@/house/bridge';
+import { useHouse, useWish } from '@/house/bridge';
 import { otherRealm, realmLabel, type Realm } from '@/lib/side';
 import { shopHref } from '@/lib/site-map';
 import type { RailPiece } from '@/lib/rail-pieces';
@@ -36,6 +36,13 @@ export function Wardrobe({ realm, pieces, bays }: { realm: Realm; pieces: RailPi
     if (!touched || !piece) return;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}'), [realm]: piece.id })); } catch { /* Storage is optional. */ }
   }, [piece, realm, touched]);
+
+  // Without the live room a phone shows the wall as a row of pictures that slides: keep the chosen one in its middle.
+  const mode = useHouse(news => news.mode);
+  useEffect(() => {
+    const bay = buttons.current[stand], row = bay?.parentElement; if (mode === 'live' || !bay || !row || row.scrollWidth <= row.clientWidth) return;
+    const at = bay.getBoundingClientRect(), all = row.getBoundingClientRect(); row.scrollLeft += at.left + at.width / 2 - all.left - all.width / 2;
+  }, [stand, mode]);
 
   // Walking away puts the shirt back.
   useEffect(() => {

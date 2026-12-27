@@ -74,7 +74,8 @@ test.describe('the opening is light: no web fonts beyond the declared families',
 
     const fonts = requests.filter(request => request.resourceType() === 'font').map(request => request.url());
     for (const url of fonts) expect(new URL(url).origin, `font ${url} is served by this site, not a font CDN`).toBe('http://127.0.0.1:3000');
-    expect(fonts.length, 'the opening loads at most a handful of font files').toBeLessThanOrEqual(MAX_FONT_FILES);
+    // Counted by address: the development server sends fonts without caching, so a preloaded one is asked for twice there.
+    expect(new Set(fonts).size, 'the opening loads at most a handful of font files').toBeLessThanOrEqual(MAX_FONT_FILES);
 
     const declared = await page.evaluate(() => {
       const families = new Set<string>();

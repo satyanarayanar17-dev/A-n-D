@@ -1,5 +1,5 @@
 /* The wardrobe wall: buttons over seven lit bays, a bar with the chosen piece, and the panel beside a shirt in hand. */
-.hs-wardrobe { position: relative; }
+.hs-wardrobe { --under-header: calc(-1 * (var(--ad-header-h) + 12px)); position: relative; scroll-margin-top: var(--under-header); }
 .hs-wardrobe-pin { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: calc(var(--hs-head) + clamp(8px, 2vh, 26px)) var(--ad-gutter) clamp(20px, 3.6vh, 38px); }
 html[data-house='live'] .hs-wardrobe-pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 56%, transparent) 15%, transparent 32%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 66%, transparent), color-mix(in srgb, var(--ad-bg) 40%, transparent) 14%, transparent 26%); }
 .hs-wardrobe-pin { isolation: isolate; }
@@ -35,7 +35,7 @@ html[data-house='live'] .hs-wardrobe[data-open='true'] .hs-bay--empty { opacity:
 .hs-hand-steps { display: flex; align-items: center; gap: 14px; font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* live: long enough that the wall stays while you choose */
-html[data-house='live'] .hs-wardrobe { height: 150svh; }
+html[data-house='live'] .hs-wardrobe { height: 150svh; scroll-margin-top: calc(var(--under-header) - 15svh); }
 html[data-house='live'] .hs-wardrobe-pin { position: sticky; top: 0; height: 100svh; }
 
 /* without the live room: seven pictures in a row */
@@ -64,6 +64,7 @@ html:not([data-house='live']) .hs-wardrobe[data-open='true'] .hs-bays { visibili
   .hs-hand-close { right: var(--ad-gutter); top: 14px; }
   .hs-hand-picture { position: static; width: 58vw; margin: 0 auto; translate: none; }
   html:not([data-house='live']) .hs-bays { grid-auto-flow: column; grid-auto-columns: 46vw; grid-template-columns: none; overflow-x: auto; }
+  @media (prefers-reduced-motion: no-preference) { html:not([data-house='live']) .hs-bays { scroll-behavior: smooth; } }
   @keyframes hs-hand { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 }
 /* a phone held sideways */

@@ -83,7 +83,8 @@ test('when the graphics processor is lost, the page carries on with pictures', a
   await canvas(page).evaluate(element => (element as HTMLCanvasElement).getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
   await expect.poll(() => state(page)).toBe('still');
   await expect(page.locator('.hs-fitting-picture img')).toBeVisible();
-  await expect(page.getByRole('button', { name: /add to bag/i }).first()).toBeVisible();
+  await page.locator('.buy-box input[type=radio]:enabled').first().check();
+  await expect(page.locator('.buy-box').getByRole('button', { name: 'Add to bag', exact: true })).toBeEnabled();
 });
 
 test('?house=still shows the pictures and never downloads the renderer', async ({ page }) => {

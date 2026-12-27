@@ -18,7 +18,7 @@ const TIERS: Record<Tier, { pixels: number; samples: number; lightmap: 2048 | 40
   middle: { pixels: 2.4e6, samples: 4, lightmap: 2048, shadow: 1536, mirror: .38, particles: 260 },
   low: { pixels: 1.32e6, samples: 2, lightmap: 2048, shadow: 1024, mirror: 0, particles: 120 },
 };
-const VEIL: Record<Place, THREE.Color> = { hall: new THREE.Color(.035, .028, .024), angels: new THREE.Color(1.05, .97, .84), demons: new THREE.Color(.42, .012, .02) };
+const VEIL: Record<Place, THREE.Color> = { hall: new THREE.Color(.035, .028, .024), angels: new THREE.Color(1.05, .97, .84), demons: new THREE.Color(.10, .005, .009) };
 const RIM: Record<Place, THREE.Color> = { hall: new THREE.Color(2, 1.4, .8), angels: new THREE.Color(3.2, 2.2, 1.1), demons: new THREE.Color(4.2, .5, .22) };
 
 /** Seconds for one boutique to turn into the other. */

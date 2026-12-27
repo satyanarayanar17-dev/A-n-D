@@ -71,6 +71,8 @@ html[data-moving] .ad-surface[data-scene] :is(.ad-main, .ad-footer) { opacity: 0
 
 /* the header floats over the room instead of taking a strip of the page: every scene starts at the very top */
 .ad-surface[data-scene] .ad-header { position: fixed; left: 0; right: 0; background: none; border-bottom-color: transparent; backdrop-filter: none; }
+/* a scene reaches from edge to edge, and so does the header over it */
+.ad-surface[data-scene] .ad-header-inner { max-width: none; }
 .ad-surface[data-scene] .ad-header::before { content: ''; position: absolute; inset: 0 0 -34px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 78%, transparent), color-mix(in srgb, var(--ad-bg) 40%, transparent) 55%, transparent); }
 html:is([data-at='quiet'], [data-at='shelf'], [data-at='product-cloth']) .ad-surface[data-scene] .ad-header { background: color-mix(in srgb, var(--ad-bg) 90%, transparent); backdrop-filter: blur(14px); }
 @media (max-width: 720px) { html[data-scrolled]:not([data-at='wardrobe'], [data-at='rail']) .ad-surface[data-scene] .ad-header { background: color-mix(in srgb, var(--ad-bg) 88%, transparent); backdrop-filter: blur(14px); } }
