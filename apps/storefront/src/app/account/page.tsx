@@ -42,7 +42,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
   if (!customer) {
     return (
-      <PageShell side="both" landmark={false}>
+      <PageShell side="both" landmark={false} reads="account">
         <main id="main-content" className="ad-acct ad-acct--auth">
           {notice && <div className="ad-container ad-acct-notice-row">{notice}</div>}
           <AuthExperience next={params.next} initialMode={params.mode === 'register' ? 'register' : 'login'} login={<LoginForm next={params.next} />} register={<RegisterForm />} />

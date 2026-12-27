@@ -1,0 +1,71 @@
+{
+ "note": "All tile sets are CC0 1.0. Geometry, lighting and lightmaps are made by tools/blender/house/build-boutiques.py; no downloaded models.",
+ "textures": {
+  "room-plaster": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/painted_plaster_wall",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_rough_1k.jpg"
+   },
+   "id": "painted_plaster_wall",
+   "processing": "resized to 1024 px, WebP q93; colour rebuilt as neutral luminance from the broad (blurred) trowel variation plus a little fine grain, mean 0.915, so walls stay clean and the manifest tint sets the hue"
+  },
+  "room-travertine": {
+   "source": "ambientCG",
+   "page": "https://ambientcg.com/view?id=Travertine009",
+   "licence": "CC0 1.0",
+   "files": {
+    "zip": "https://ambientcg.com/get?file=Travertine009_1K-JPG.zip"
+   },
+   "id": "Travertine009",
+   "processing": "resized to 1024 px, WebP q93; colour contrast x0.6, saturation x0.8 (quieter veining)"
+  },
+  "room-oak": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/white_oak_veneer",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_oak_veneer/white_oak_veneer_rough_1k.jpg"
+   },
+   "id": "white_oak_veneer",
+   "processing": "resized to 1024 px, WebP q93; colour gain x1.62, contrast x0.85, saturation x0.45 (pale ash / whitewashed oak)"
+  },
+  "room-linen": {
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_linen",
+   "licence": "CC0 1.0",
+   "files": {
+    "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+    "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+    "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg"
+   },
+   "id": "rough_linen",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.85) so the manifest tint sets the hue"
+  },
+  "room-metal": {
+   "source": "ambientCG",
+   "page": "https://ambientcg.com/view?id=Metal009",
+   "licence": "CC0 1.0",
+   "files": {
+    "zip": "https://ambientcg.com/get?file=Metal009_1K-JPG.zip"
+   },
+   "id": "Metal009",
+   "processing": "resized to 1024 px, WebP q93; colour reduced to neutral luminance (mean 0.85) so the manifest tint sets the hue"
+  },
+  "room-limestone": {
+   "source": "Poly Haven + ambientCG",
+   "licence": "CC0 1.0",
+   "id": "painted_plaster_wall + Travertine009",
+   "page": [
+    "https://polyhaven.com/a/painted_plaster_wall",
+    "https://ambientcg.com/view?id=Travertine009"
+   ],
+   "processing": "made here: luminance of painted_plaster_wall (x0.55) plus luminance of Travertine009 (x0.22) and fine speckle, tinted pale warm; normal and roughness from Travertine009"
+  }
+ }
+}

@@ -4,6 +4,8 @@ const config: NextConfig = {
   // A separate build directory lets a second dev server or build run beside the main one.
   distDir: process.env.AD_NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
+  // The development badge sits exactly where the pages put their first words.
+  devIndicators: false,
   transpilePackages: ['@angels-demons/catalog'],
   // The old per-side collection pages are now Shop All (the query string, including ?realm=, carries over).
   async redirects() {

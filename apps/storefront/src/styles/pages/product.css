@@ -1,53 +1,110 @@
-/* Product page: gallery and purchase, the story, THE OTHER SIDE, quality and delivery. */
-.ad-pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: start; padding-block: clamp(20px, 3vw, 44px) clamp(40px, 6vw, 90px); }
-.ad-pdp-info { display: grid; gap: 14px; position: sticky; top: calc(var(--ad-header-h) + 24px); }
-.ad-pdp-title { font-size: clamp(44px, 5vw, 76px); line-height: 1; }
-.ad-pdp-line { font: italic 400 clamp(19px, 1.9vw, 26px) / 1.3 var(--ad-font-serif); color: var(--ad-accent); max-width: 32ch; }
-.ad-printed { font-size: var(--ad-fs-small); color: var(--ad-muted); }
-.ad-printed q { quotes: '“' '”'; color: var(--ad-ink); font-style: italic; }
-.ad-pdp .buy-box { margin-top: 10px; }
+/* The fitting alcove: the garment on the left, everything needed to buy it on the right; then one close look after another. */
+.hs-piece { position: relative; display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 56px); min-height: 100svh; padding: calc(var(--hs-head) + 12px) var(--ad-gutter) clamp(20px, 3.4vh, 40px); }
+/* a close look brings the cloth right up to the words: they get the same soft side light as the chapters below */
+.hs-piece { isolation: isolate; }
+html[data-house='live'] .hs-piece::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 700ms var(--ad-ease); background: linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 86%, transparent), color-mix(in srgb, var(--ad-bg) 72%, transparent) 36%, transparent 54%); }
+html[data-house='live'] .hs-piece:has(.hs-fitting:is([data-view-name='print'], [data-view-name='cloth']))::before { opacity: 1; }
+.hs-fitting { position: relative; display: grid; align-items: end; justify-items: center; min-height: 0; }
+.hs-fitting-hold { position: absolute; inset: 0 0 90px calc(-1 * var(--ad-gutter)); cursor: grab; touch-action: pan-y; user-select: none; outline-offset: -6px; }
+.hs-fitting-hold[data-turning='true'] { cursor: grabbing; }
+/*
+ * The picture of the shirt hangs exactly where the camera will show the shirt itself (measured: 31.5% across, its top 12.9% down,
+ * 58.6% of the screen high), so one becomes the other without a step. `--stand` follows the camera's shift on squarer windows.
+ */
+.hs-fitting { --stand: .3147; --beside: clamp(20px, 3vw, 56px); }
+@media (max-aspect-ratio: 138/100) { .hs-fitting { --stand: .331; } }
+@media (max-aspect-ratio: 129/100) { .hs-fitting { --stand: .36; } }
+@media (max-aspect-ratio: 115/100) { .hs-fitting { --stand: .42; } }
+@media (max-aspect-ratio: 105/100) { .hs-fitting { --stand: .47; } }
+.hs-fitting-picture { position: absolute; left: calc(var(--stand) * (175.76% + var(--beside) + 2 * var(--ad-gutter)) - var(--ad-gutter)); top: calc(2.6svh - var(--hs-head) - 12px); width: calc(75.8svh * .8293); height: 75.8svh; translate: -50% 0; pointer-events: none; }
+.hs-fitting-picture img { width: 100%; height: 100%; object-fit: contain; }
+/* a close look without the live room is a photograph between the header and the controls */
+@media (min-width: 821px) and (min-aspect-ratio: 8201/10000) { html[data-house='still'] .hs-fitting:is([data-view-name='print'], [data-view-name='cloth']) .hs-fitting-picture { top: 6px; width: auto; height: calc(100% - 80px); aspect-ratio: 1020 / 1230; } }
+.hs-fitting[data-live='true'] .hs-fitting-picture { opacity: 0; transition: opacity 320ms linear 280ms; }
+.hs-fitting-tools { position: absolute; bottom: 0; display: grid; justify-items: center; gap: 10px; }
+.hs-fitting-hint[data-ready='false'] { visibility: hidden; }
+.hs-fitting-hint { font-size: 12.5px; color: color-mix(in srgb, var(--ad-ink) 80%, transparent); }
 
-.ad-delivery { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--ad-line); display: grid; gap: 12px; }
+.hs-piece-panel { align-self: center; display: grid; gap: 14px; width: min(100%, 470px); }
+.hs-piece-crumbs a, .hs-piece-other a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13.5px; }
+.hs-piece-crumbs a:hover { color: var(--ad-accent); }
+.hs-piece-panel .ad-eyebrow a:hover { text-decoration: underline; }
+.hs-piece-other a { text-decoration: underline; text-decoration-color: var(--ad-accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ad-pdp-title { font-size: clamp(42px, 4.8vw, 78px); line-height: .96; }
+.ad-pdp-line { font: italic 400 clamp(19px, 1.7vw, 26px) / 1.3 var(--ad-font-serif); max-width: 30ch; }
+.ad-printed { font-size: var(--ad-fs-small); }
+.ad-printed q { quotes: '“' '”'; font-style: italic; }
+.hs-muted { color: color-mix(in srgb, var(--ad-ink) 82%, transparent); }
+
+/* chapters: the camera moves in, the words stand beside what it shows */
+.hs-chapter { display: grid; align-items: center; min-height: 112svh; padding: calc(var(--hs-head) + 20px) var(--ad-gutter) 40px; }
+.hs-chapter-copy { display: grid; gap: 20px; width: min(100%, 470px); margin-left: auto; margin-right: clamp(0px, 3vw, 60px); }
+.hs-chapter--left .hs-chapter-copy { margin-left: clamp(0px, 3vw, 60px); margin-right: auto; }
+.hs-reading { display: grid; gap: 10px; padding: 20px 0 22px; border-top: 1px solid color-mix(in srgb, var(--ad-ink) 26%, transparent); }
+.hs-reading:not([data-current]) { color: color-mix(in srgb, var(--ad-ink) 84%, transparent); }
+.hs-reading .ad-h3 { font-size: clamp(27px, 2.6vw, 40px); }
+.hs-reading-side { display: flex; align-items: center; gap: 10px; font: 500 11px / 1 var(--ad-font-sans); letter-spacing: var(--ad-track-label); text-transform: uppercase; }
+.hs-reading-side::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #c9a15a; }
+.hs-reading[data-realm='demons'] .hs-reading-side::before { background: #c43d52; }
+.hs-reading-side span { margin-left: auto; letter-spacing: .04em; text-transform: none; font-size: 12.5px; }
+.hs-quality { margin: 0; }
+.hs-quality > div { padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--ad-ink) 22%, transparent); }
+.hs-quality dt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font: 400 21px / 1.2 var(--ad-font-serif); }
+.hs-quality dd { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; }
+
+/* a soft side light behind the words, so they never fight the print */
+.hs-chapter { position: relative; isolation: isolate; }
+.hs-chapter::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 70%, transparent) 32%, transparent 56%); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+.hs-chapter--left::before { background: linear-gradient(to right, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 70%, transparent) 32%, transparent 56%); }
+
+/* without the live room each chapter shows a picture of what the camera would show */
+html:not([data-house='live']) .hs-chapter:has(> .hs-chapter-picture) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 110px); min-height: 0; padding-block: clamp(50px, 9vh, 120px); }
+html:not([data-house='live']) .hs-chapter--left > .hs-chapter-picture { order: 2; }
+html:not([data-house='live']) .hs-chapter-copy { margin-inline: 0; }
+html:not([data-house='live']) .hs-chapter::before { content: none; }
+html:not([data-house='live']) .hs-after-grid:has(> .hs-chapter-picture) { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); column-gap: clamp(24px, 6vw, 110px); }
+html:not([data-house='live']) .hs-after-grid > .hs-chapter-picture { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.hs-chapter-picture { justify-self: center; width: min(100%, 70svh); }
+
+/* the doorway to the other side, with delivery and returns beside it */
+.hs-after { display: grid; align-items: center; min-height: 100svh; padding-block: calc(var(--hs-head) + 20px) 60px; }
+.hs-after-grid { display: grid; gap: clamp(36px, 6vh, 70px); }
+.hs-other { position: relative; isolation: isolate; display: grid; justify-items: start; gap: 16px; width: min(100%, 480px); }
+.hs-other .ad-button { width: auto; }
+.hs-other-price { font-variant-numeric: tabular-nums; }
+.ad-otherside-note { font-size: var(--ad-fs-small); color: var(--ad-accent); }
+.ad-delivery { display: grid; gap: 12px; width: min(100%, 480px); padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--ad-ink) 26%, transparent); }
 .ad-delivery dl { display: grid; gap: 8px; margin: 0; }
 .ad-delivery dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; align-items: baseline; font-size: var(--ad-fs-small); }
-.ad-delivery dt { color: var(--ad-muted); }
 .ad-delivery dd { margin: 0; }
 .ad-delivery-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 
-.ad-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 96px); align-items: start; }
-.ad-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ad-line); }
-.ad-reading { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 3vw, 44px); }
-.ad-reading + .ad-reading { border-left: 1px solid var(--ad-line); }
-.ad-reading[data-current] { background: color-mix(in srgb, var(--ad-ink) 5%, transparent); }
-.ad-reading .ad-h3 { max-width: 20ch; }
-.ad-reading p.ad-muted { max-width: 46ch; }
-
-.ad-swap { color: var(--ad-accent); font-style: normal; padding: 0 .12em; }
-.ad-otherside-product .ad-h2 { max-width: 28ch; margin-bottom: clamp(24px, 3.4vw, 48px); }
-.ad-otherside-card { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(22px, 4vw, 64px); align-items: center; padding: clamp(18px, 2.4vw, 32px); border: 1px solid var(--ad-line); background: var(--ad-surface); }
-.ad-otherside-art { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 10%; background: var(--ad-surface-2); }
-.ad-otherside-art img { width: 100%; height: 100%; object-fit: contain; }
-.ad-otherside-emblem { width: 70%; height: auto; }
-.ad-otherside-price { font-variant-numeric: tabular-nums; }
-.ad-otherside-note { font-size: var(--ad-fs-small); color: var(--ad-accent); }
-.ad-otherside-card .ad-button { width: auto; justify-self: start; }
-
-.ad-quality { margin: 0; border-top: 1px solid var(--ad-line); }
-.ad-quality-item { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: clamp(16px, 4vw, 64px); align-items: baseline; padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--ad-line); }
-.ad-quality dt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font: 400 clamp(22px, 2vw, 28px) / 1.1 var(--ad-font-serif); }
-.ad-quality dd { margin: 0; max-width: 62ch; color: var(--ad-muted); }
-
-.ad-signoff { display: grid; gap: 10px; justify-items: start; }
-.ad-signoff .ad-h2 { margin-bottom: 4px; }
-
-@media (max-width: 960px) {
-  .ad-pdp, .ad-story { grid-template-columns: 1fr; }
-  .ad-pdp-info { position: static; }
-  .ad-readings { grid-template-columns: 1fr; }
-  .ad-reading + .ad-reading { border-left: 0; border-top: 1px solid var(--ad-line); }
-  .ad-otherside-card { grid-template-columns: 1fr; }
-  .ad-otherside-art { max-width: 340px; }
-  .ad-otherside-card .ad-button { width: 100%; justify-self: stretch; }
+@media (max-aspect-ratio: 82/100), (max-width: 820px) {
+  /* a phone: the garment fills the upper part, the panel follows under it */
+  .hs-piece { display: block; padding: 0 var(--ad-gutter) 40px; }
+  .hs-fitting { height: 78svh; margin-inline: calc(-1 * var(--ad-gutter)); }
+  .hs-fitting-hold { inset: var(--hs-head) 0 70px; }
+  .hs-fitting-tools { bottom: 14px; }
+  .hs-fitting-picture { left: calc(var(--stand) * 100%); top: 2.6svh; }
+  .hs-piece-panel { width: auto; padding: 22px 0 0; }
+  .hs-piece { background: linear-gradient(to bottom, transparent 66svh, color-mix(in srgb, var(--ad-bg) 88%, transparent) 84svh); }
+  .hs-after { align-items: end; padding-top: 58svh; background: linear-gradient(to bottom, transparent 30svh, color-mix(in srgb, var(--ad-bg) 90%, transparent) 62svh); }
+  .hs-after .hs-pool::before, .hs-chapter::before, html[data-house='live'] .hs-piece::before { content: none; }
+  .hs-chapter { align-items: end; min-height: 130svh; }
+  .hs-chapter-copy, .hs-chapter--left .hs-chapter-copy { width: auto; margin: 0; padding: 60px var(--ad-gutter) 24px; margin-inline: calc(-1 * var(--ad-gutter)); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ad-bg) 86%, transparent) 70px); }
 }
-@media (max-width: 760px) { .ad-quality-item { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 820px) {
+  html:not([data-house='live']) :is(.hs-chapter:has(> .hs-chapter-picture), .hs-after-grid:has(> .hs-chapter-picture)) { grid-template-columns: minmax(0, 1fr); }
+  html:not([data-house='live']) .hs-chapter--left > .hs-chapter-picture { order: 0; }
+  html:not([data-house='live']) .hs-after-grid > .hs-chapter-picture { grid-column: 1; grid-row: auto; }
+  html:not([data-house='live']) .hs-after { min-height: 0; padding-top: 40px; background: none; }
+  html:not([data-house='live']) .hs-chapter-copy { padding-block: 0; background: none; }
+}
 @media (max-width: 560px) { .ad-delivery dl > div { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-aspect-ratio: 82/100) {
+  /* an upright screen: the camera fills the gap between the header and the controls (`fill` in src/house/rig.ts), and so does the picture */
+  .hs-fitting { grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 8px; padding: calc(var(--hs-head) + 8px) 0 14px; }
+  .hs-fitting-tools { position: static; grid-row: 2; }
+  .hs-fitting-picture { position: relative; grid-row: 1; left: auto; top: auto; width: 100%; height: auto; translate: none; container-type: size; }
+  .hs-fitting-picture img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: min(125.1cqh, 105.9cqw); aspect-ratio: 1020 / 1230; translate: -50% -50.9%; }
+}

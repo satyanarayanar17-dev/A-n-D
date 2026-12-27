@@ -1,16 +1,15 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
 
 /**
- * Page weight. Only the two worlds (/angels, /demons) and the product page are allowed to run WebGL.
- * Everything else must stay light: no <canvas>, no .glb/.gltf model request and no JavaScript chunk that carries
- * the three.js renderer. The check fetches every script the page loaded and searches its body for the renderer,
- * so it also catches a bundler moving three.js into a shared chunk.
+ * Page weight. The 3D house is an enhancement: a browser that cannot show it (these tests run without WebGL) must not
+ * pay for it. No model, no light map and no JavaScript chunk with the three.js renderer may be requested, on any page.
+ * The check fetches every script the page loaded and searches its body for the renderer, so it also catches a bundler
+ * moving three.js into a shared chunk. `house.live.spec.ts` checks the opposite: with WebGL the renderer does load.
  *
- * It also pins the opening to its promise: no <img> and no web fonts beyond the declared families.
+ * It also pins the opening to its promise: no web fonts beyond the declared families.
  */
 
-/** Pages that must never load WebGL. */
-const LIGHT_PAGES = ['/', '/shop', '/drops', '/lookbook', '/our-story', '/the-system', '/help/faqs'];
+const PAGES = ['/', '/angels', '/demons', '/products/angels-heaven', '/shop', '/drops', '/lookbook', '/our-story', '/the-system', '/help/faqs'];
 
 /** The only font families the site declares. Adding a family is a deliberate design decision: update this list with it. */
 const DECLARED_FAMILIES = ['Cormorant', 'DM'];
@@ -49,46 +48,34 @@ async function scriptsWithRenderer(page: Page, requests: Request[]): Promise<str
   return offenders;
 }
 
-for (const path of LIGHT_PAGES) {
-  test(`${path} loads no canvas, no .glb model and no WebGL renderer code`, async ({ page }) => {
+for (const path of PAGES) {
+  test(`${path} without WebGL shows pictures and downloads no model and no renderer`, async ({ page }) => {
     test.setTimeout(120_000);
     const requests = await loadAndScroll(page, path);
-    await expect(page.locator('canvas'), `${path} has no <canvas>`).toHaveCount(0);
-    const models = requests.map(request => request.url()).filter(url => /\.(glb|gltf)(\?|$)/i.test(url) || /\/models?\//i.test(new URL(url).pathname));
-    expect(models, `${path} requests no 3D models`).toEqual([]);
+    await expect(page.locator('html')).toHaveAttribute('data-house', 'still');
+    await expect(page.locator('canvas.house-canvas')).toBeHidden();
+    const heavy = requests.map(request => new URL(request.url()).pathname).filter(name => /\.(glb|gltf|bin)$/i.test(name) || /\/media\/house\/(hall|angels|demons|emblem|garment|textures)\//.test(name));
+    expect(heavy, `${path} requests no models, light maps or cloth`).toEqual([]);
     expect(await scriptsWithRenderer(page, requests), `${path}: JavaScript chunks that contain the WebGL renderer`).toEqual([]);
   });
 }
 
-test.describe('where WebGL is allowed', () => {
-  // A positive control: the detector above must be able to see the renderer where it legitimately loads.
-  test('/angels loads the renderer chunk (the detector is not vacuous) and /demons does too', async ({ page }) => {
-    test.setTimeout(150_000);
-    for (const path of ['/angels', '/demons']) {
-      const requests = await loadAndScroll(page, path);
-      expect((await scriptsWithRenderer(page, requests)).length, `${path} loads a chunk with the WebGL renderer`).toBeGreaterThan(0);
-    }
-  });
-});
-
-test.describe('the opening is light: no images and no web fonts beyond the declared families', () => {
-  test('/ requests no image, no model, and only the declared same-origin font files', async ({ page }) => {
+test.describe('the opening is light: no web fonts beyond the declared families', () => {
+  test('/ requests only pictures of the house and the declared same-origin font files', async ({ page }) => {
     const requests: Request[] = [];
     page.on('request', request => requests.push(request));
     await page.goto('/', { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);
 
-    await expect(page.locator('img'), 'no <img> element on the opening').toHaveCount(0);
-    expect(await page.evaluate(() => document.images.length)).toBe(0);
-    // The header's tiny UI icons are CSS-masked SVG files under /media/icons/; they are chrome, not content. Nothing else may load as an image.
+    // Pictures: the room behind the page, the garments on the rail (loaded as they come near) and the header's small SVG icons.
     const images = requests.filter(request => request.resourceType() === 'image').map(request => new URL(request.url()).pathname);
-    expect(images.filter(path => !/^\/media\/icons\/[a-z0-9-]+\.svg$/.test(path)), 'no photograph, poster or other image on the opening (only the SVG icons of the header)').toEqual([]);
-    expect(images.length, 'the opening loads only a few small UI icons').toBeLessThanOrEqual(8);
+    expect(images.filter(path => !/^\/media\/(icons\/[a-z0-9-]+\.svg|house\/(first|still|pieces)\/[a-z-]+\.webp)$/.test(path)), 'nothing but the house and its garments').toEqual([]);
 
     const fonts = requests.filter(request => request.resourceType() === 'font').map(request => request.url());
     for (const url of fonts) expect(new URL(url).origin, `font ${url} is served by this site, not a font CDN`).toBe('http://127.0.0.1:3000');
-    expect(fonts.length, 'the opening loads at most a handful of font files').toBeLessThanOrEqual(MAX_FONT_FILES);
+    // Counted by address: the development server sends fonts without caching, so a preloaded one is asked for twice there.
+    expect(new Set(fonts).size, 'the opening loads at most a handful of font files').toBeLessThanOrEqual(MAX_FONT_FILES);
 
     const declared = await page.evaluate(() => {
       const families = new Set<string>();

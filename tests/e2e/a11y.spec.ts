@@ -201,6 +201,8 @@ test.describe('keyboard only', () => {
     // Focus moves into the drawer (the close button first) and never reaches the page behind while tabbing around.
     // A native modal dialog may hand focus to the browser's own controls between its last and first stop; that is fine.
     await expect.poll(() => where(page, 'dialog.ad-drawer')).toBe('dialog');
+    // While the bag is being fetched, its close button is the only control.
+    await expect(drawer.locator('.ad-drawer-body')).toHaveAttribute('aria-busy', 'false');
     const visited = new Set<string>();
     for (let step = 0; step < 8; step += 1) {
       await page.keyboard.press(step < 5 ? 'Tab' : 'Shift+Tab');
@@ -265,17 +267,24 @@ test.describe('reduced motion', () => {
 
   test.describe('reduce', () => {
     test.use({ reducedMotion: 'reduce' });
+    test('a shirt taken off the rail shows its card at once', async ({ page }) => {
+      await page.goto('/angels');
+      await settle(page);
+      await page.locator('#wardrobe .rail-piece').first().click();
+      expect(await runningAnimations(page)).toEqual([]);
+      await expect(page.locator('.hs-hand')).toHaveCSS('opacity', '1');
+    });
     for (const path of surfaces) {
-      test(`${path}: nothing inside the page surface is animating, and the atmosphere is still`, async ({ page }) => {
+      test(`${path}: nothing inside the page surface is animating`, async ({ page }) => {
         await page.goto(path);
         await settle(page);
         // Give any entrance that is NOT disabled time to start; then nothing may be running.
         await page.waitForTimeout(400);
         expect(await runningAnimations(page), `running CSS animations under .ad-surface on ${path}`).toEqual([]);
-        const moving = await page.evaluate(() => Array.from(document.querySelectorAll('.ad-surface .ad-atmosphere, .ad-surface .ad-atmosphere *, .ad-surface .ad-opening, .ad-surface .ad-opening *'))
+        const moving = await page.evaluate(() => Array.from(document.querySelectorAll('.ad-surface, .ad-surface *'))
           .filter(element => { const style = getComputedStyle(element); return style.animationName !== 'none' && style.animationPlayState === 'running' && parseFloat(style.animationDuration) > 0; })
           .map(element => `${element.tagName.toLowerCase()}.${String(element.className).split(' ')[0]} ${getComputedStyle(element).animationName}`));
-        expect(moving, `elements of the atmosphere / opening that still declare a running animation on ${path}`).toEqual([]);
+        expect(moving, `elements that still declare a running animation on ${path}`).toEqual([]);
         // Content is never left invisible by a disabled entrance.
         await expect(page.getByRole('heading', { level: 1 }).first()).toHaveCSS('opacity', '1');
       });
@@ -284,12 +293,11 @@ test.describe('reduced motion', () => {
 
   test.describe('no preference (control: the check can see motion when it is allowed)', () => {
     test.use({ reducedMotion: 'no-preference' });
-    test('/angels runs its atmosphere animations when motion is allowed', async ({ page }) => {
+    test('a shirt taken off the rail brings its card in with a movement when motion is allowed', async ({ page }) => {
       await page.goto('/angels');
       await settle(page);
-      await page.waitForTimeout(400);
-      const running = await runningAnimations(page);
-      expect(running.length, 'the world atmosphere animates when motion is allowed').toBeGreaterThan(0);
+      await page.locator('#wardrobe .rail-piece').first().click();
+      expect((await runningAnimations(page)).some(name => /hs-hand/.test(name)), 'the card beside the shirt slides in').toBe(true);
     });
   });
 });

@@ -47,12 +47,17 @@
 .ad-main:has(> .ad-acct--auth) + .ad-footer { margin-top: 0; }
 .ad-acct--auth { padding-bottom: 0; }
 
-.ad-auth-art { position: relative; overflow: hidden; isolation: isolate; min-height: 560px; border-right: 1px solid var(--ad-line); background: var(--ad-bg); }
+.ad-auth-art { position: sticky; top: var(--ad-header-h); align-self: start; overflow: hidden; isolation: isolate; height: calc(100svh - var(--ad-header-h)); min-height: 560px; border-right: 1px solid var(--ad-line); background: var(--ad-bg); }
 .ad-auth-art-field { position: absolute; inset: 0; z-index: -1; background:
   radial-gradient(70% 55% at 18% 88%, color-mix(in srgb, var(--ad-accent) 30%, transparent), transparent 70%),
   radial-gradient(70% 55% at 84% 88%, color-mix(in srgb, var(--ad-crimson) 46%, transparent), transparent 70%),
   radial-gradient(60% 40% at 50% 30%, color-mix(in srgb, var(--ad-ink) 7%, transparent), transparent 70%); }
 .ad-auth-art-mark { position: absolute; left: 50%; top: 40%; translate: -50% -50%; width: clamp(150px, 46%, 300px); height: auto; --ad-mark-angel: var(--ad-accent); --ad-mark-dagger: var(--ad-ink); --ad-mark-demon: var(--ad-crimson); filter: drop-shadow(0 14px 34px rgb(0 0 0 / .5)); }
+/* in the live house the sculpture itself stands here */
+html[data-house='live'] .ad-auth-art { background: none; border-right-color: transparent; }
+html[data-house='live'] .ad-auth-art-mark { display: none; }
+html[data-house='live'] .ad-auth-art-field { background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 82%, transparent), transparent 46%); }
+.ad-surface[data-reads='account']::before { mask-image: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 66%, transparent), transparent 150px), linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 90%, transparent) 38%, transparent 62%); }
 .ad-auth-art-caption { position: absolute; left: var(--ad-gutter); right: var(--ad-gutter); bottom: clamp(32px, 5vw, 64px); display: grid; gap: 14px; }
 .ad-auth-art-line { font: 400 clamp(38px, 4vw, 64px) / 1 var(--ad-font-serif); }
 .ad-auth-art-line em { font-style: italic; color: var(--ad-accent); }
@@ -132,6 +137,7 @@
 @media (max-width: 960px) {
   .ad-auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .ad-auth-art { display: none; }
+  .ad-surface[data-reads='account']::before { background: color-mix(in srgb, var(--ad-bg) 76%, transparent); }
   .ad-auth-side { padding: 36px var(--ad-gutter) 56px; }
   .ad-auth-inner { max-width: 520px; }
   .ad-acct-cols { grid-template-columns: minmax(0, 1fr); }

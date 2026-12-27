@@ -17,7 +17,7 @@ export type Chrome = 'full' | 'minimal';
  * Shared header. `full`: brand, primary navigation, ANGELS | DEMONS, account and bag.
  * `minimal` (checkout and confirmation): brand and bag only, to keep the point of purchase quiet.
  */
-export function SiteHeader({ side, chrome = 'full', counterpartHref, variant }: { side: Side; chrome?: Chrome; counterpartHref?: string | null; variant?: 'overlay' }) {
+export function SiteHeader({ side, chrome = 'full', counterpartHref }: { side: Side; chrome?: Chrome; counterpartHref?: string | null }) {
   const { cart, openBag } = useCart();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,7 +40,7 @@ export function SiteHeader({ side, chrome = 'full', counterpartHref, variant }: 
     );
   }
   return (
-    <header className="ad-header" data-chrome="full" data-variant={variant}>
+    <header className="ad-header" data-chrome="full">
       <div className="ad-header-inner">
         <button type="button" className="ad-menu-toggle" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog"><UiIcon name="menu" /></button>
         <Link className="ad-brand" href="/" aria-label="Angels &amp; Demons, home"><BrandMark />{wordmark}</Link>

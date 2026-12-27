@@ -1,0 +1,68 @@
+{
+ "hall-limestone": {
+  "asset": "Travertine009",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Travertine009",
+  "download": "https://ambientcg.com/get?file=Travertine009_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "maps": [
+   "Color",
+   "NormalGL",
+   "Roughness"
+  ],
+  "resolution": 1024,
+  "changes": [
+   "roughness stretched to 0..1 variation (the site remaps it around the material roughness)",
+   "colour re-centred on linear albedo (0.80, 0.75, 0.68), contrast 30%, saturation 60%: calm ivory travertine"
+  ]
+ },
+ "hall-basalt": {
+  "asset": "Concrete034",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Concrete034",
+  "download": "https://ambientcg.com/get?file=Concrete034_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "maps": [
+   "Color",
+   "NormalGL",
+   "Roughness"
+  ],
+  "resolution": 1024,
+  "changes": [
+   "cropped square",
+   "roughness stretched to 0..1 variation (the site remaps it around the material roughness)"
+  ]
+ },
+ "hall-steel": {
+  "asset": "Metal046B",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Metal046B",
+  "download": "https://ambientcg.com/get?file=Metal046B_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "maps": [
+   "Color",
+   "NormalGL",
+   "Roughness"
+  ],
+  "resolution": 1024,
+  "changes": [
+   "roughness stretched to 0..1 variation (the site remaps it around the material roughness)"
+  ]
+ },
+ "hall-floor": {
+  "asset": "Marble016",
+  "source": "ambientCG",
+  "url": "https://ambientcg.com/view?id=Marble016",
+  "download": "https://ambientcg.com/get?file=Marble016_1K-JPG.zip",
+  "licence": "CC0 1.0 Universal",
+  "maps": [
+   "Color",
+   "NormalGL",
+   "Roughness"
+  ],
+  "resolution": 1024,
+  "changes": [
+   "roughness stretched to 0..1 variation (the site remaps it around the material roughness)"
+  ]
+ }
+}

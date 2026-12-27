@@ -37,7 +37,7 @@
     "test": "node --test tools/tests/*.test.mjs && npm run test --workspaces --if-present && node --experimental-strip-types --test apps/commerce/src/plugins/operations-dashboard/operations-model.test.mjs apps/commerce/src/plugins/operations-dashboard/community-model.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:api": "playwright test tests/e2e/commerce-api.spec.ts tests/e2e/guest-checkout.spec.ts tests/e2e/razorpay-mock.spec.ts tests/e2e/mail-marketing.spec.ts tests/e2e/community.spec.ts tests/e2e/community-moderation.spec.ts",
-    "test:wardrobe": "playwright test tests/e2e/worlds.spec.ts tests/e2e/product-four-views.spec.ts --project=desktop",
+    "test:wardrobe": "playwright test tests/e2e/worlds.spec.ts tests/e2e/product-fitting.spec.ts tests/e2e/house.live.spec.ts --project=desktop --project=live",
     "test:wardrobe:offline": "node tools/check-offline-wardrobe.mjs",
     "db:migrate": "npm run db:migrate --workspace @angels-demons/commerce",
     "db:check-drift": "npm run db:check-drift --workspace @angels-demons/commerce",
@@ -53,9 +53,16 @@
   },
   "overrides": {
     "@graphql-tools/utils": "12.1.0",
+    "@nestjs/graphql@14.0.3": {
+      "es-toolkit": "1.54.0",
+      "ws": "8.23.4"
+    },
     "@vendure/core@3.8.1": {
       "graphql-scalars": "2.0.1",
       "csv-parse": "7.0.3"
+    },
+    "re2@1.23.3": {
+      "node-gyp": "13.2.0"
     }
   }
 }

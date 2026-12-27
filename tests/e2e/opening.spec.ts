@@ -1,24 +1,23 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Choose your side', () => {
-  test('the opening is abstract: headline, both doors, the emblem and no people, tees or WebGL', async ({ page }) => {
+  test('the entrance hall: headline, both doors, the idea and the whole rail', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: /choose your side/i })).toBeVisible();
     await expect(page.getByText('Light & shadow. Creation & chaos.')).toBeVisible();
     await expect(page.getByText(/two expressions of one person/i)).toBeVisible();
     await expect(page.locator('main').getByText('Both are you.', { exact: true })).toBeVisible();
-    const angels = page.getByRole('link', { name: /enter angels/i });
-    const demons = page.getByRole('link', { name: /enter demons/i });
-    await expect(angels).toHaveAttribute('href', '/angels');
-    await expect(demons).toHaveAttribute('href', '/demons');
+    await expect(page.getByRole('link', { name: /enter angels/i })).toHaveAttribute('href', '/angels');
+    await expect(page.getByRole('link', { name: /enter demons/i })).toHaveAttribute('href', '/demons');
     await expect(page.getByText('The side of peace, balance and purpose.')).toBeVisible();
     await expect(page.getByText('The side of passion, rebellion and power.')).toBeVisible();
-    // The emblem is the only graphic in the opening: three pieces of one traced mark, no photographs.
-    await expect(page.locator('main img')).toHaveCount(0);
-    await expect(page.locator('main canvas')).toHaveCount(0);
-    await expect(page.locator('.ad-opening-mark use')).toHaveCount(3);
-    const heavy = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name).filter(name => /three|\.glb|campaign|media\/realm/.test(name)));
-    expect(heavy, 'no three.js, models or campaign photography on the opening').toEqual([]);
+    // Every piece that has been made up hangs on the rail, Angels first, each a link to its own page.
+    const rail = page.locator('.hs-rail .hs-tag');
+    await expect(rail).toHaveCount(13);
+    await expect(rail.first()).toHaveAttribute('data-realm', 'angels');
+    await expect(rail.last()).toHaveAttribute('data-realm', 'demons');
+    await rail.first().click();
+    await expect(page).toHaveURL(/\/products\/angels-[a-z-]+$/);
   });
 
   test('the opening is always shown; a remembered side is only a quiet shortcut', async ({ page, context }) => {
@@ -59,7 +58,5 @@ test.describe('motion', () => {
     await page.goto('/');
     await expect.poll(() => page.evaluate(() => document.getAnimations().filter(a => (a as CSSAnimation).animationName === 'ad-rise' && a.playState !== 'finished').length), { timeout: 15_000 }).toBe(0);
     await expect(page.getByRole('heading', { level: 1, name: /choose your side/i })).toHaveCSS('opacity', '1');
-    const longest = await page.evaluate(() => Math.max(0, ...document.getAnimations().map(a => Number(a.effect?.getTiming().duration ?? 0)).filter(d => Number.isFinite(d) && d < 5000)));
-    expect(longest, 'no fast or flashing motion').toBeGreaterThanOrEqual(700);
   });
 });

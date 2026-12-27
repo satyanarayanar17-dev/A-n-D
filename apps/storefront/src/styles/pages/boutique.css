@@ -1,0 +1,88 @@
+/* The wardrobe wall: buttons over seven lit bays, a bar with the chosen piece, and the panel beside a shirt in hand. */
+.hs-wardrobe { --under-header: calc(-1 * (var(--ad-header-h) + 12px)); position: relative; scroll-margin-top: var(--under-header); }
+.hs-wardrobe-pin { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: calc(var(--hs-head) + clamp(8px, 2vh, 26px)) var(--ad-gutter) clamp(20px, 3.6vh, 38px); }
+html[data-house='live'] .hs-wardrobe-pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 56%, transparent) 15%, transparent 32%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 66%, transparent), color-mix(in srgb, var(--ad-bg) 40%, transparent) 14%, transparent 26%); }
+.hs-wardrobe-pin { isolation: isolate; }
+.hs-wardrobe-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; transition: opacity var(--ad-dur) var(--ad-ease); }
+.hs-wardrobe-head h2 { order: -1; font-size: clamp(30px, 3.3vw, 52px); }
+.hs-bay { padding: 0; }
+.hs-bay--empty { display: grid; place-items: end center; font: italic 400 16px / 1.3 var(--ad-font-serif); text-align: center; color: var(--ad-ink); pointer-events: none; }
+html[data-house='live'] .hs-bay--empty span { translate: 0 -62%; }
+html[data-house='live'] .hs-wardrobe[data-open='true'] .hs-bay--empty { opacity: 0; }
+
+.hs-wardrobe-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px 40px; transition: opacity var(--ad-dur) var(--ad-ease); }
+.selected-piece h3 { font-size: clamp(28px, 2.7vw, 42px); }
+.selected-piece .ad-eyebrow { margin-bottom: 8px; }
+.selected-piece > p:last-child { margin-top: 6px; font-variant-numeric: tabular-nums; }
+.hs-wardrobe-controls { display: flex; align-items: center; gap: 16px; }
+.hs-wardrobe-go { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 26px; }
+.rail-scrubber { display: grid; gap: 4px; justify-items: center; width: clamp(150px, 16vw, 240px); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rail-scrubber input { appearance: none; -webkit-appearance: none; width: 100%; height: 28px; margin: 0; background: linear-gradient(currentcolor, currentcolor) 50% / 100% 1px no-repeat; cursor: pointer; }
+.rail-scrubber input::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--ad-ink); border: 0; }
+.rail-scrubber input::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--ad-ink); border: 0; }
+.hs-wardrobe[data-open='true'] :is(.hs-wardrobe-head, .hs-wardrobe-bar) { opacity: 0; pointer-events: none; }
+
+/* the shirt in hand: the wall beside it sinks into the room's own light or dark, so its story can be read */
+.hs-hand::before { content: ''; position: absolute; z-index: -1; inset: -40vh calc(-1 * var(--ad-gutter)) -40vh -12vw; pointer-events: none; background: linear-gradient(to left, color-mix(in srgb, var(--ad-bg) 86%, transparent), color-mix(in srgb, var(--ad-bg) 74%, transparent) 58%, transparent); }
+.hs-hand { position: absolute; right: var(--ad-gutter); top: calc(50% + var(--hs-head) / 2); z-index: 3; display: grid; justify-items: start; gap: 14px; width: min(38vw, 430px); translate: 0 -50%; outline: none; animation: hs-hand 620ms var(--ad-ease) both; }
+@keyframes hs-hand { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.hs-hand .ad-h1 { font-size: clamp(38px, 4.4vw, 70px); line-height: .98; }
+.hs-hand-line { font: italic 400 clamp(18px, 1.7vw, 25px) / 1.32 var(--ad-font-serif); }
+.hs-hand-price { font-size: 17px; font-variant-numeric: tabular-nums; }
+.hs-hand .ad-button { width: auto; margin-top: 4px; }
+.hs-hand-close { position: absolute; right: 0; top: -8px; font-size: 22px; }
+.rail-pair a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--ad-accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.hs-hand-steps { display: flex; align-items: center; gap: 14px; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* live: long enough that the wall stays while you choose */
+html[data-house='live'] .hs-wardrobe { height: 150svh; scroll-margin-top: calc(var(--under-header) - 15svh); }
+html[data-house='live'] .hs-wardrobe-pin { position: sticky; top: 0; height: 100svh; }
+
+/* without the live room: seven pictures in a row */
+html:not([data-house='live']) .hs-bays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 18px); align-items: center; margin-block: clamp(20px, 4vh, 44px); }
+html:not([data-house='live']) .hs-bay { transition: transform var(--ad-dur-slow) var(--ad-ease); }
+html:not([data-house='live']) .hs-bay[data-active='true'] { transform: translateY(-10px) scale(1.06); }
+html:not([data-house='live']) .hs-wardrobe[data-open='true'] .hs-bays { visibility: hidden; }
+.hs-hand-picture { position: absolute; right: calc(100% + 5vw); top: 50%; width: min(44vw, 620px); translate: 0 -50%; }
+
+@media (max-width: 1060px) { .hs-wardrobe-bar { grid-template-columns: 1fr auto; } .hs-wardrobe-go { grid-column: 1 / -1; justify-content: space-between; } }
+@media (max-aspect-ratio: 82/100), (max-width: 720px) {
+  .hs-wardrobe-bar { grid-template-columns: 1fr; gap: 12px; }
+  .hs-wardrobe-controls { justify-content: space-between; }
+  .rail-scrubber { flex: 1; width: auto; }
+  .hs-wardrobe-head .ad-eyebrow { display: none; }
+  /* here the heading stands inside the arch: its metal fades out behind the words */
+  html[data-house='live'] .hs-wardrobe-pin::before { background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 84%, transparent), color-mix(in srgb, var(--ad-bg) 56%, transparent) 22%, transparent 36%), linear-gradient(to bottom, color-mix(in srgb, var(--ad-bg) 94%, transparent) calc(var(--hs-head) + 24px), color-mix(in srgb, var(--ad-bg) 80%, transparent) calc(var(--hs-head) + 66px), transparent calc(var(--hs-head) + 150px)); }
+  .hs-hand { inset: auto 0 0; top: auto; grid-template-columns: 1fr auto; align-items: center; width: auto; translate: none; gap: 9px; padding: 22px var(--ad-gutter) 24px; background: linear-gradient(to top, color-mix(in srgb, var(--ad-bg) 94%, transparent) 72%, transparent); }
+  .hs-hand::before { content: none; }
+  .hs-hand > * { grid-column: 1 / -1; }
+  .hs-hand .hs-choice { grid-column: 1; }
+  .hs-hand .ad-h1 { font-size: 36px; }
+  .hs-hand .ad-button { width: 100%; }
+  .hs-hand .hs-hand-steps { grid-column: 2; grid-row: 5; gap: 8px; }
+  .hs-hand-steps span { display: none; }
+  .hs-hand-close { right: var(--ad-gutter); top: 14px; }
+  .hs-hand-picture { position: static; width: 58vw; margin: 0 auto; translate: none; }
+  html:not([data-house='live']) .hs-bays { grid-auto-flow: column; grid-auto-columns: 46vw; grid-template-columns: none; overflow-x: auto; }
+  @media (prefers-reduced-motion: no-preference) { html:not([data-house='live']) .hs-bays { scroll-behavior: smooth; } }
+  @keyframes hs-hand { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+}
+/* a phone held sideways */
+@media (max-height: 520px) and (min-aspect-ratio: 82/100) {
+  .hs-wardrobe-pin { padding-bottom: 10px; }
+  .hs-wardrobe-head h2 { font-size: 24px; }
+  .hs-wardrobe-head .ad-eyebrow, .selected-piece .ad-eyebrow { display: none; }
+  .hs-wardrobe-bar { gap: 0 24px; }
+  .selected-piece h3 { font-size: 24px; }
+  .hs-hand { gap: 9px; }
+  .hs-hand :is(.hs-hand-line, .hs-hand-steps) { display: none; }
+  .hs-hand .ad-h1 { font-size: 34px; }
+  .hs-hand-close { top: 0; }
+}
+/* a short phone: only what is needed to choose, so the shirt keeps the upper half */
+@media (max-aspect-ratio: 82/100) and (max-height: 720px) {
+  .hs-hand :is(.hs-hand-line, .rail-pair) { display: none; }
+  .hs-hand { padding-bottom: 16px; }
+  .hs-hand .ad-h1 { font-size: 31px; }
+  .hs-hand .hs-hand-steps { grid-row: 4; }
+}

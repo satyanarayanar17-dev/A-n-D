@@ -1,0 +1,31 @@
+{
+  "note": "Shared floor plan. World axes as in glTF/three.js: +X right, +Y up, visitor walks toward -Z. Metres. Blender: (X, Y, Z) = (x, -z, y), so walking in is Blender +Y.",
+  "boutique": {
+    "bounds": { "x": [-4.2, 4.2], "zBack": 7.5, "zWardrobeFace": -9.0, "ceiling": 4.6 },
+    "arrivalCamera": { "position": [0, 1.55, 6.2], "target": [0, 1.75, -1.2], "fovY": 36 },
+    "plinth": { "center": [0, 0, -1.2], "radius": 1.05, "height": 0.38, "keepClear": { "x": [-1.9, 1.9], "y": [0.4, 3.3], "z": [-2.0, -0.4] } },
+    "wardrobe": {
+      "bays": 7, "pitch": 1.16, "firstX": -3.48, "openingWidth": 1.0, "openingBottom": 0.70, "springline": 2.15, "apex": 2.65,
+      "depth": 0.62, "rail": { "y": 2.08, "z": -9.28, "radius": 0.012 },
+      "camera": { "z": -5.6, "y": 1.5 }
+    },
+    "fittingAlcove": { "wallX": 4.2, "centerZ": -4.2, "openingWidth": 3.2, "openingHeight": 3.3, "recessRadius": 1.6, "step": { "center": [4.35, 0, -4.2], "radius": 0.85, "height": 0.10 }, "garmentCenter": [4.35, 1.42, -4.2], "camera": [1.5, 1.45, -4.2] },
+    "otherSidePortal": { "wallX": -4.2, "centerZ": -4.2, "width": 1.7, "height": 3.1, "passageDepth": 1.2 },
+    "leftWallOpenings": { "z": [4.6, 2.4, 0.2], "angels": "tall round-headed windows 1.3 x 3.3, sill 0.4, sheer linen", "demons": "vertical light slots 0.28 x 3.6" },
+    "ceilingSlot": { "width": 0.8, "z": [-7.0, 5.0] }
+  },
+  "hall": {
+    "bounds": { "x": [-8, 8], "zBack": -5.0, "zFront": 11.0, "ceiling": 8.0 },
+    "camera": { "position": [0, 1.75, 8.6], "target": [0, 2.35, 0], "fovY": 38 },
+    "emblem": { "center": [0, 2.6, 0], "width": 3.6 },
+    "basin": { "center": [0, 0, 0], "radius": 1.5, "height": 0.16 },
+    "portals": { "angels": { "x": -3.7, "width": 2.3, "height": 4.6, "top": "round arch" }, "demons": { "x": 3.7, "width": 2.3, "height": 4.6, "top": "sharp angular, chamfered" }, "depth": 1.6 },
+    "seam": "x = 0: limestone left, basalt right, a 2 cm brass inlay between them across floor, wall and ceiling"
+  },
+  "lightmap": {
+    "uv": "second UV layer, named Light (exported as TEXCOORD_1), unique, no overlaps, at least 4 px padding",
+    "uv0": "first UV layer, named Tile, in metres: 1 UV unit = 1 m of surface",
+    "content": "Cycles DIFFUSE bake, direct + indirect, WITHOUT colour: the light a white surface would show",
+    "encoding": "stored = sRGB_encode(clamp(L / range, 0, 1)), 8-bit with dithering noise added before rounding; range per map goes in the manifest"
+  }
+}

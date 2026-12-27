@@ -1,0 +1,50 @@
+{
+ "guard": [
+  294.51467349367664,
+  203.125
+ ],
+ "unit": 0.005,
+ "iou2d": {
+  "angel-wing": 0.7561097854411486,
+  "demon-wing": 0.7745489786176359,
+  "dagger": 0.9172966366393553
+ },
+ "iou2d_outer": {
+  "angel-wing": 0.8976631702410948,
+  "demon-wing": 0.8925589635471944,
+  "dagger": 0.9222522775179351
+ },
+ "feather_names": {
+  "B": "feather_01",
+  "covA": "feather_02",
+  "E": "feather_03",
+  "covD": "feather_04",
+  "F": "feather_05",
+  "covC": "feather_06",
+  "A": "feather_07",
+  "A2": "feather_08",
+  "covH2": "feather_09",
+  "covG": "feather_10",
+  "C": "feather_11",
+  "D": "feather_12",
+  "covI": "feather_13",
+  "G": "feather_14",
+  "H2": "feather_15",
+  "H": "feather_16",
+  "covJ": "feather_17",
+  "covL": "feather_18",
+  "covK": "feather_19",
+  "I": "feather_20",
+  "I2": "feather_21",
+  "J": "feather_22",
+  "covM": "feather_23",
+  "K": "feather_24",
+  "L": "feather_25",
+  "covN": "feather_26",
+  "M": "feather_27",
+  "N": "feather_28",
+  "covO": "feather_29",
+  "O": "feather_30"
+ },
+ "triangles": 134850
+}

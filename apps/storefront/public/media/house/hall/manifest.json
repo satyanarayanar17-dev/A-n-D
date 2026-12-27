@@ -1,0 +1,1343 @@
+{
+ "room": "hall",
+ "quality": "final",
+ "axes": "glTF / three.js: +X right, +Y up, visitor walks toward -Z; metres; see assets/3d/house/plan.json",
+ "glb": "hall.glb (meshopt; TEXCOORD_0 = Tile in metres, TEXCOORD_1 = Light; no textures embedded; the emblem is not in it)",
+ "lightmapContract": {
+  "uv": "TEXCOORD_1, flipY = false (as any glTF texture)",
+  "decode": "L = range * sRGB_decode(texel); L is the light a white surface shows (Cycles diffuse direct + indirect, no colour); multiply by albedo",
+  "note": "emit_ materials and metals take no lightmap; baked with the emblem in place (gilt + crimson, diffuse stand-ins) as a soft occluder; review renders: AgX, exposure 0.0"
+ },
+ "lightmaps": {
+  "architecture": {
+   "files": {
+    "4096": "lightmap-architecture-4096.webp",
+    "2048": "lightmap-architecture-2048.webp"
+   },
+   "range": 6.0,
+   "bakedResolution": 4096,
+   "mean": 0.5142,
+   "median": 0.3177,
+   "pixelsPerMetre": 109.5
+  }
+ },
+ "meshes": {
+  "arch_limestone": {
+   "material": "limestone",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 1152
+  },
+  "arch_joint_pale": {
+   "material": "joint_pale",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 724
+  },
+  "arch_basalt": {
+   "material": "basalt",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 860
+  },
+  "arch_joint_dark": {
+   "material": "joint_dark",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 728
+  },
+  "portal_angels_glow": {
+   "material": "emit_angels",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 30
+  },
+  "arch_steel": {
+   "material": "steel",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 208
+  },
+  "portal_demons_glow": {
+   "material": "emit_demons",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 19
+  },
+  "floor_mirror_angels": {
+   "material": "floor_pale",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 2
+  },
+  "floor_mirror_demons": {
+   "material": "floor",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 2
+  },
+  "emit_wash_ember": {
+   "material": "emit_wash_ember",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 4
+  },
+  "emit_wash_warm": {
+   "material": "emit_wash_warm",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 2
+  },
+  "emit_cove_warm": {
+   "material": "emit_cove_warm",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 16
+  },
+  "emit_oculus": {
+   "material": "emit_oculus",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 4
+  },
+  "emit_cove_ember": {
+   "material": "emit_cove_ember",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 18
+  },
+  "arch_brass": {
+   "material": "brass",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 14
+  },
+  "emit_seam": {
+   "material": "emit_seam",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 4
+  },
+  "basin_water": {
+   "material": "water",
+   "lightmap": "architecture",
+   "range": 6.0,
+   "triangles": 96
+  }
+ },
+ "materials": {
+  "limestone": {
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 0.62,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/hall-limestone-color.webp",
+    "normal": "/media/house/textures/hall-limestone-normal.webp",
+    "rough": "/media/house/textures/hall-limestone-rough.webp"
+   },
+   "metresPerRepeat": 5.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.8,
+    0.75,
+    0.68
+   ],
+   "normalScale": 0.5
+  },
+  "joint_pale": {
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "textures": null,
+   "metresPerRepeat": 1.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.36,
+    0.33,
+    0.29
+   ],
+   "normalScale": 0.5
+  },
+  "floor_pale": {
+   "tint": [
+    0.8,
+    0.795,
+    0.79
+   ],
+   "roughness": 0.22,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/hall-limestone-color.webp",
+    "normal": "/media/house/textures/hall-limestone-normal.webp",
+    "rough": "/media/house/textures/hall-limestone-rough.webp"
+   },
+   "metresPerRepeat": 5.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.64,
+    0.6,
+    0.54
+   ],
+   "normalScale": 0.3
+  },
+  "basalt": {
+   "tint": [
+    0.135,
+    0.125,
+    0.125
+   ],
+   "roughness": 0.5,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/hall-basalt-color.webp",
+    "normal": "/media/house/textures/hall-basalt-normal.webp",
+    "rough": "/media/house/textures/hall-basalt-rough.webp"
+   },
+   "metresPerRepeat": 2.4,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.06,
+    0.055,
+    0.055
+   ],
+   "normalScale": 0.2
+  },
+  "joint_dark": {
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "textures": null,
+   "metresPerRepeat": 1.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.012,
+    0.011,
+    0.011
+   ],
+   "normalScale": 0.5
+  },
+  "floor": {
+   "tint": [
+    0.42,
+    0.41,
+    0.42
+   ],
+   "roughness": 0.1,
+   "metalness": 0.0,
+   "textures": {
+    "color": "/media/house/textures/hall-floor-color.webp",
+    "normal": "/media/house/textures/hall-floor-normal.webp",
+    "rough": "/media/house/textures/hall-floor-rough.webp"
+   },
+   "metresPerRepeat": 3.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.022,
+    0.021,
+    0.022
+   ],
+   "normalScale": 0.3
+  },
+  "steel": {
+   "tint": [
+    0.75,
+    0.72,
+    0.7
+   ],
+   "roughness": 0.38,
+   "metalness": 1.0,
+   "textures": {
+    "color": "/media/house/textures/hall-steel-color.webp",
+    "normal": "/media/house/textures/hall-steel-normal.webp",
+    "rough": "/media/house/textures/hall-steel-rough.webp"
+   },
+   "metresPerRepeat": 1.5,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.045,
+    0.042,
+    0.04
+   ],
+   "normalScale": 0.5
+  },
+  "brass": {
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "roughness": 0.28,
+   "metalness": 1.0,
+   "textures": null,
+   "metresPerRepeat": 1.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.78,
+    0.57,
+    0.26
+   ],
+   "normalScale": 0.5
+  },
+  "water": {
+   "tint": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "roughness": 0.03,
+   "metalness": 0.0,
+   "textures": null,
+   "metresPerRepeat": 1.0,
+   "roughnessFromTexture": "remap texture 0..1 to roughness-0.12 .. roughness+0.12",
+   "color": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "normalScale": 0.5
+  }
+ },
+ "emissive": {
+  "emit_angels": {
+   "color": [
+    1.0,
+    0.92,
+    0.78
+   ],
+   "intensity": 1.2,
+   "bakeStrength": 1.2,
+   "veil": "planar UV 0..1 (u right, v up); exported alpha-blended at 0.35; animate freely"
+  },
+  "emit_demons": {
+   "color": [
+    1.0,
+    0.035,
+    0.04
+   ],
+   "intensity": 1.2,
+   "bakeStrength": 1.2,
+   "veil": "planar UV 0..1 (u right, v up); exported alpha-blended at 0.35; animate freely"
+  },
+  "emit_cove_warm": {
+   "color": [
+    1.0,
+    0.92,
+    0.78
+   ],
+   "intensity": 2.0,
+   "bakeStrength": 2.0
+  },
+  "emit_cove_ember": {
+   "color": [
+    1.0,
+    0.07,
+    0.05
+   ],
+   "intensity": 6.0,
+   "bakeStrength": 34.0
+  },
+  "emit_wash_warm": {
+   "color": [
+    1.0,
+    0.92,
+    0.78
+   ],
+   "intensity": 6.0,
+   "bakeStrength": 16.0
+  },
+  "emit_wash_ember": {
+   "color": [
+    1.0,
+    0.06,
+    0.05
+   ],
+   "intensity": 6.0,
+   "bakeStrength": 30.0
+  },
+  "emit_oculus": {
+   "color": [
+    1.0,
+    0.93,
+    0.84
+   ],
+   "intensity": 0.8,
+   "bakeStrength": 0.8
+  },
+  "emit_seam": {
+   "color": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "intensity": 6.0,
+   "bakeStrength": 9.0
+  }
+ },
+ "lights": [
+  {
+   "name": "L_spill_angels",
+   "type": "area",
+   "position": [
+    -3.7,
+    2.6,
+    -7.8
+   ],
+   "direction": [
+    0.1402,
+    -0.1971,
+    0.9703
+   ],
+   "size": [
+    1.6,
+    2.6
+   ],
+   "color": [
+    1.0,
+    0.92,
+    0.78
+   ],
+   "watts": 240.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_spill_demons",
+   "type": "area",
+   "position": [
+    3.7,
+    2.6,
+    -7.8
+   ],
+   "direction": [
+    -0.1402,
+    -0.1971,
+    0.9703
+   ],
+   "size": [
+    1.6,
+    2.6
+   ],
+   "color": [
+    1.0,
+    0.035,
+    0.04
+   ],
+   "watts": 900.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_room_angels",
+   "type": "area",
+   "position": [
+    -3.7,
+    5.1,
+    -7.7
+   ],
+   "direction": [
+    0.0,
+    -0.9969,
+    -0.0782
+   ],
+   "size": [
+    2.4,
+    1.0
+   ],
+   "color": [
+    1.0,
+    0.92,
+    0.78
+   ],
+   "watts": 26.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_room_demons",
+   "type": "area",
+   "position": [
+    3.7,
+    5.1,
+    -7.7
+   ],
+   "direction": [
+    0.0,
+    -0.9969,
+    -0.0782
+   ],
+   "size": [
+    2.4,
+    1.0
+   ],
+   "color": [
+    1.0,
+    0.035,
+    0.04
+   ],
+   "watts": 60.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_demons_back_1",
+   "type": "area",
+   "position": [
+    1.75,
+    7.75,
+    -4.6
+   ],
+   "direction": [
+    0.0,
+    -0.9993,
+    -0.0387
+   ],
+   "size": [
+    0.9,
+    0.12
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 70.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_demons_back_2",
+   "type": "area",
+   "position": [
+    6.3,
+    7.75,
+    -4.6
+   ],
+   "direction": [
+    0.0,
+    -0.9993,
+    -0.0387
+   ],
+   "size": [
+    0.9,
+    0.12
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 70.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_demons_side_1",
+   "type": "area",
+   "position": [
+    7.55,
+    7.75,
+    -1.5
+   ],
+   "direction": [
+    0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 70.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_angels_side_1",
+   "type": "area",
+   "position": [
+    -7.55,
+    7.75,
+    -1.5
+   ],
+   "direction": [
+    -0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 16.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_demons_side_2",
+   "type": "area",
+   "position": [
+    7.55,
+    7.75,
+    3.0
+   ],
+   "direction": [
+    0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 70.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_angels_side_2",
+   "type": "area",
+   "position": [
+    -7.55,
+    7.75,
+    3.0
+   ],
+   "direction": [
+    -0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 16.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_demons_side_3",
+   "type": "area",
+   "position": [
+    7.55,
+    7.75,
+    7.5
+   ],
+   "direction": [
+    0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 70.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_wash_angels_side_3",
+   "type": "area",
+   "position": [
+    -7.55,
+    7.75,
+    7.5
+   ],
+   "direction": [
+    -0.0425,
+    -0.9991,
+    0.0
+   ],
+   "size": [
+    0.12,
+    0.9
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 16.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_graze_angels_side",
+   "type": "area",
+   "position": [
+    -7.7,
+    7.94,
+    3.0
+   ],
+   "direction": [
+    -0.0176,
+    -0.9998,
+    0.0
+   ],
+   "size": [
+    0.1,
+    15.4
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 44.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_graze_angels_front",
+   "type": "area",
+   "position": [
+    -4.0,
+    7.94,
+    10.7
+   ],
+   "direction": [
+    0.0,
+    -0.9998,
+    0.0176
+   ],
+   "size": [
+    7.4,
+    0.1
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 13.2,
+   "note": "bake only"
+  },
+  {
+   "name": "L_up_angels",
+   "type": "area",
+   "position": [
+    -7.5,
+    7.5,
+    3.0
+   ],
+   "direction": [
+    0.9662,
+    0.2577,
+    0.0
+   ],
+   "size": [
+    0.15,
+    15.0
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 16.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_graze_demons_back",
+   "type": "area",
+   "position": [
+    4.0,
+    7.94,
+    -4.7
+   ],
+   "direction": [
+    0.0,
+    -0.9998,
+    -0.0176
+   ],
+   "size": [
+    7.4,
+    0.1
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 115.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_graze_demons_side",
+   "type": "area",
+   "position": [
+    7.7,
+    7.94,
+    3.0
+   ],
+   "direction": [
+    0.0176,
+    -0.9998,
+    0.0
+   ],
+   "size": [
+    0.1,
+    15.4
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 230.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_graze_demons_front",
+   "type": "area",
+   "position": [
+    4.0,
+    7.94,
+    10.7
+   ],
+   "direction": [
+    0.0,
+    -0.9998,
+    0.0176
+   ],
+   "size": [
+    7.4,
+    0.1
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 69.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_up_demons",
+   "type": "area",
+   "position": [
+    7.5,
+    7.5,
+    3.0
+   ],
+   "direction": [
+    -0.9662,
+    0.2577,
+    0.0
+   ],
+   "size": [
+    0.15,
+    15.0
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.17
+   ],
+   "watts": 160.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_base_angels_back",
+   "type": "area",
+   "position": [
+    -4.0,
+    0.05,
+    -4.55
+   ],
+   "direction": [
+    0.0,
+    0.8575,
+    -0.5145
+   ],
+   "size": [
+    7.2,
+    0.06
+   ],
+   "color": [
+    1.0,
+    0.9,
+    0.74
+   ],
+   "watts": 340.0,
+   "note": "bake only"
+  },
+  {
+   "name": "L_emblem",
+   "type": "spot",
+   "position": [
+    -1.6,
+    7.2,
+    5.6
+   ],
+   "direction": [
+    0.2156,
+    -0.6198,
+    -0.7546
+   ],
+   "target": [
+    0,
+    2.6,
+    0
+   ],
+   "angleDeg": 40.0,
+   "color": [
+    1.0,
+    0.94,
+    0.86
+   ],
+   "watts": 1400.0,
+   "note": "in the bake as a soft occluder shadow and bounce; replace with the live key light"
+  }
+ ],
+ "triangles": 3883,
+ "portals": {
+  "angels": {
+   "z": -6.6,
+   "x": -3.7,
+   "width": 1.9,
+   "height": 4.3984,
+   "sill": 0.0
+  },
+  "demons": {
+   "z": -6.6,
+   "x": 3.7,
+   "width": 1.9,
+   "height": 4.4,
+   "sill": 0.0
+  }
+ },
+ "places": {
+  "portal_angels_glow": {
+   "name": "portal_angels_glow",
+   "z": -6.6,
+   "x": -3.7,
+   "width": 1.9,
+   "height": 4.3984,
+   "sill": 0.0,
+   "center": [
+    -3.7,
+    2.199196383877043,
+    -6.6
+   ],
+   "shape": "round arch, springline 3.450",
+   "uv": "planar 0..1 over the bounding rectangle, u right, v up",
+   "outerOpening": {
+    "width": 2.3,
+    "height": 4.6
+   },
+   "passageDepth": 1.6
+  },
+  "portal_demons_glow": {
+   "name": "portal_demons_glow",
+   "z": -6.6,
+   "x": 3.7,
+   "width": 1.9,
+   "height": 4.4,
+   "sill": 0.0,
+   "center": [
+    3.7,
+    2.1999999999999997,
+    -6.6
+   ],
+   "shape": "chamfered: jambs to 3.533, top flat 0.628 wide",
+   "uv": "planar 0..1 over the bounding rectangle, u right, v up",
+   "outerOpening": {
+    "width": 2.3,
+    "height": 4.6
+   },
+   "passageDepth": 1.6
+  },
+  "roomBeyond": {
+   "note": "not in hall.glb: stand-in rooms behind the doorway planes, only in the bake (light spill) and review renders",
+   "depth": 2.0,
+   "halfWidth": 2.2,
+   "height": 5.2
+  },
+  "basin_water": {
+   "center": [
+    0,
+    0.11,
+    0
+   ],
+   "radius": 1.25,
+   "note": "still black water: give it the live reflection"
+  },
+  "seam_slot": {
+   "material": "emit_seam",
+   "y": 7.997,
+   "z": [
+    -4.7,
+    10.7
+   ],
+   "note": "two 5 cm slots of light in the ceiling spine, either side of the brass"
+  },
+  "basin": {
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "radius": 1.5,
+   "height": 0.16
+  },
+  "emblem": {
+   "position": [
+    0,
+    2.6,
+    0
+   ],
+   "width": 3.6,
+   "scale": 1.2121,
+   "note": "emblem.glb origin is the dagger guard centre; add +0.06 m in y to centre its frame on this point"
+  },
+  "coves": [
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     -4.1
+    ],
+    "size": [
+     0.22,
+     1.64
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     -2.0
+    ],
+    "size": [
+     0.22,
+     1.44
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     0.0
+    ],
+    "size": [
+     0.22,
+     1.4400000000000002
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     2.0
+    ],
+    "size": [
+     0.22,
+     1.44
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     4.0
+    ],
+    "size": [
+     0.22,
+     1.4399999999999997
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     6.0
+    ],
+    "size": [
+     0.22,
+     1.4399999999999997
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     8.0
+    ],
+    "size": [
+     0.22,
+     1.4400000000000006
+    ]
+   },
+   {
+    "material": "emit_cove_warm",
+    "center": [
+     -7.85,
+     8.692,
+     10.1
+    ],
+    "size": [
+     0.22,
+     1.6400000000000008
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     -4.1
+    ],
+    "size": [
+     0.22,
+     1.64
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     -2.0
+    ],
+    "size": [
+     0.22,
+     1.44
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     0.0
+    ],
+    "size": [
+     0.22,
+     1.4400000000000002
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     2.0
+    ],
+    "size": [
+     0.22,
+     1.44
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     4.0
+    ],
+    "size": [
+     0.22,
+     1.4399999999999997
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     6.0
+    ],
+    "size": [
+     0.22,
+     1.4399999999999997
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     8.0
+    ],
+    "size": [
+     0.22,
+     1.4400000000000006
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     7.8500000000000005,
+     8.692,
+     10.1
+    ],
+    "size": [
+     0.22,
+     1.6400000000000008
+    ]
+   },
+   {
+    "material": "emit_cove_ember",
+    "center": [
+     4.075,
+     8.692,
+     -4.85
+    ],
+    "size": [
+     7.25,
+     0.22
+    ]
+   }
+  ],
+  "wash_slots": [
+   {
+    "material": "emit_wash_ember",
+    "line": [
+     [
+      0.5,
+      0.002,
+      -4.65
+     ],
+     [
+      2.2500000000000004,
+      0.002,
+      -4.65
+     ]
+    ]
+   },
+   {
+    "material": "emit_wash_warm",
+    "line": [
+     [
+      -2.2500000000000004,
+      0.002,
+      -4.65
+     ],
+     [
+      -0.5,
+      0.002,
+      -4.65
+     ]
+    ]
+   },
+   {
+    "material": "emit_wash_ember",
+    "line": [
+     [
+      7.4,
+      0.002,
+      10.4
+     ],
+     [
+      7.4,
+      0.002,
+      -3.4
+     ]
+    ]
+   }
+  ],
+  "benches": [
+   {
+    "center": [
+     -6.7,
+     0.225,
+     -4.75
+    ],
+    "size": [
+     2.0,
+     0.45,
+     0.5
+    ],
+    "material": "limestone"
+   },
+   {
+    "center": [
+     6.7,
+     0.225,
+     -4.75
+    ],
+    "size": [
+     2.0,
+     0.45,
+     0.5
+    ],
+    "material": "basalt"
+   }
+  ],
+  "oculus": {
+   "center": [
+    0,
+    8.69,
+    0
+   ],
+   "note": "two panels either side of the seam, above the emblem"
+  },
+  "brass_seam": {
+   "x": 0,
+   "width": 0.028
+  },
+  "steel_fins": {
+   "x": 7.68,
+   "z": [
+    -4.0,
+    -2.0,
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ]
+  },
+  "floor": {
+   "angels": "floor_mirror_angels (x < 0, pale honed travertine)",
+   "demons": "floor_mirror_demons (x > 0, black marble)",
+   "joints": "2 m grid, separate meshes arch_joint_*"
+  },
+  "camera": {
+   "position": [
+    0,
+    1.75,
+    8.6
+   ],
+   "target": [
+    0,
+    2.35,
+    0
+   ],
+   "fovY": 38
+  }
+ }
+}

@@ -1,5 +1,7 @@
 # Instinct storefront, interactive wardrobe and Blender assets
 
+> **Historical.** The storefront described here was replaced on 27 December 2026 by the House of A&D, one 3D building behind every page. Read [the house design](../house/design.md) instead. The Blender masters and the models in `public/media/wardrobe` are kept, but the storefront no longer loads them.
+
 Updated 1 November 2026 for the Instinct rebuild. The current validation record is Instinct storefront validation (`eed/docs/validation/instinct-validation-2026-11-01.md`, local-only archive). Earlier After Hours and Eclipse records describe historical releases.
 
 The customer storefront now opens with the approved male-and-female campaign direction, one realm at a time. Angels uses warm ivory, stone and bronze; Demons uses near-black, wine and muted crimson. Cormorant Garamond 500 and a restrained italic accent form the display hierarchy; DM Sans carries controls, prices and forms. Vendure remains authoritative for published products, variants, prices, stock, accounts and orders. The staff dashboard is unchanged.
